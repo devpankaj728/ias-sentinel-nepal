@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --bg-charcoal: #111614;
+    --bg-panel: #18201c;
+    --bg-forest: #14281f;
+    --border-earth: #2c3831;
+    --text-primary: #ece9e1;
+    --text-muted: #9da89f;
+    --accent-green: #4c9a68;
+    --accent-earth: #b8a88a;
+    --warn-amber: #d98a2b;
+    --warn-red: #c94a4a;
+  }
+
+  body {
+    background-color: var(--bg-charcoal);
+    color: var(--text-primary);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Custom scrollbar for scientific console feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111614;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2c3831;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d5246;
+}

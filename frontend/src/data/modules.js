@@ -1,0 +1,31 @@
+export const MODULE_ROUTES = [
+  { id: 1, slug: 'overview', path: '/', name: 'Overview Dashboard', group: 'Core & Governance' },
+  { id: 2, slug: 'plant-identification', path: '/plant-identification', name: 'AI Plant Identification', group: 'AI & Species' },
+  { id: 3, slug: 'species-explorer', path: '/species-explorer', name: 'Invasive Species Explorer', group: 'AI & Species' },
+  { id: 4, slug: 'climate-analysis', path: '/climate-analysis', name: 'Climate Change Analysis', group: 'Climate & Modelling' },
+  { id: 5, slug: 'current-suitability', path: '/current-suitability', name: 'Current Habitat Suitability', group: 'Climate & Modelling' },
+  { id: 6, slug: 'future-scenarios', path: '/future-scenarios', name: 'Future Climate Scenarios', group: 'Climate & Modelling' },
+  { id: 7, slug: 'newly-suitable-areas', path: '/newly-suitable-areas', name: 'Newly Suitable Areas', group: 'Climate & Modelling' },
+  { id: 8, slug: 'distribution-map', path: '/distribution-map', name: 'Nepal Distribution Map', group: 'Geospatial & Field' },
+  { id: 9, slug: 'protected-areas', path: '/protected-areas', name: 'Protected Area Monitoring', group: 'Geospatial & Field' },
+  { id: 10, slug: 'citizen-reporting', path: '/citizen-reporting', name: 'Citizen Reporting', group: 'Geospatial & Field' },
+  { id: 11, slug: 'early-warning', path: '/early-warning', name: 'Early Warning System', group: 'Decision Support' },
+  { id: 12, slug: 'priority-ranking', path: '/priority-ranking', name: 'Investigation Priority Ranking', group: 'Decision Support' },
+  { id: 13, slug: 'environmental-data', path: '/environmental-data', name: 'Environmental Data Explorer', group: 'Data & Monitoring' },
+  { id: 14, slug: 'historical-trends', path: '/historical-trends', name: 'Historical Trend Analysis', group: 'Data & Monitoring' },
+  { id: 15, slug: 'satellite-monitoring', path: '/satellite-monitoring', name: 'Satellite Vegetation Monitoring', group: 'Data & Monitoring' },
+  { id: 16, slug: 'spread-pathways', path: '/spread-pathways', name: 'Spread Pathway Analysis', group: 'Data & Monitoring' },
+  { id: 17, slug: 'knowledge-centre', path: '/knowledge-centre', name: 'Research and Knowledge Centre', group: 'Research & Reports' },
+  { id: 18, slug: 'reports-downloads', path: '/reports-downloads', name: 'Reports and Downloads', group: 'Research & Reports' },
+  { id: 19, slug: 'about', path: '/about', name: 'About the Project', group: 'Core & Governance' },
+]
+
+export const MODULE_GROUPS = [
+  'Core & Governance',
+  'AI & Species',
+  'Climate & Modelling',
+  'Geospatial & Field',
+  'Decision Support',
+  'Data & Monitoring',
+  'Research & Reports',
+]
