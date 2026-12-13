@@ -4,6 +4,7 @@ from app.models.ai_models import IdentificationResult, ModelVersion, UploadedIma
 from app.models.citizen import CitizenReport, VerificationRecord
 from app.models.climate import ClimateDataset, ClimateScenario, EnvironmentalRecord
 from app.models.data_source import DataSource
+from app.models.dataset_inventory import DataQualityReport, DatasetInventory
 from app.models.observation import Observation
 from app.models.species import Species
 
@@ -19,4 +20,6 @@ __all__ = [
     "EnvironmentalRecord",
     "CitizenReport",
     "VerificationRecord",
+    "DatasetInventory",
+    "DataQualityReport",
 ]

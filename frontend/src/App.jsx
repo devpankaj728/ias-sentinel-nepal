@@ -86,7 +86,12 @@ export default function App() {
           />
           <Route
             path="/environmental-data"
-            element={<EnvironmentalDataExplorer dataSources={dataSources} />}
+            element={
+              <EnvironmentalDataExplorer
+                dataSources={dataSources}
+                onDataMutated={loadAll}
+              />
+            }
           />
           <Route
             path="/about"

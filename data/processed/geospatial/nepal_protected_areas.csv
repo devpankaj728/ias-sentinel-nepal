@@ -1,0 +1,12 @@
+osm_id,name,protection_title,iucn_level,center_lat,center_lon,wikidata,license
+3531450,Sagarmatha National Park,national_park,2,27.9424115,86.7472355,Q2211959,ODbL (OpenStreetMap contributors)
+4497739,Annapurna Conservation Area,Conservation Area,5,28.7864796,83.9658802,Q2982581,ODbL (OpenStreetMap contributors)
+4497740,Manaslu Conservation Area,Conservation Area,5,28.5458943,84.8423046,Q6747003,ODbL (OpenStreetMap contributors)
+4815272,Parsa National Park,national_park,2,27.3992446,84.8232211,Q4351857,ODbL (OpenStreetMap contributors)
+7569314,Koshi Tappu Wildlife Reserve,nature_reserve,4,26.6478504,86.9972969,Q6433109,ODbL (OpenStreetMap contributors)
+9284290,Barsey Rhododendron WLS,protected_area,4,27.2101336,88.1088924,Q16902550,ODbL (OpenStreetMap contributors)
+9302654,Sohelwa WLS,protected_area,4,27.7415953,82.3366224,Q7635241,ODbL (OpenStreetMap contributors)
+9474607,Dudhwa Tiger Reserve,protected_area,4,28.2898371,80.8583277,,ODbL (OpenStreetMap contributors)
+11480093,Welfare Area,protected_area,,27.9746201,84.2772542,,ODbL (OpenStreetMap contributors)
+15046246,Kanchanjunga Conservation Area,Conservation Area,5,27.7169097,87.9256922,Q11060571,ODbL (OpenStreetMap contributors)
+15046524,Gaurishankar Conservation Area,protected_area,,27.8714392,86.1702112,,ODbL (OpenStreetMap contributors)

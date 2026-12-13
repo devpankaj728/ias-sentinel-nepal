@@ -6,9 +6,11 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import func, text
 from sqlalchemy.orm import Session, joinedload
 
+from app.api.v1.data_routes import data_router
 from app.core.config import settings
 from app.core.registry import INTEGRITY_PRINCIPLES, MODULES_REGISTRY
 from app.db.session import get_db
+from app.models.climate import EnvironmentalRecord
 from app.models.data_source import DataSource
 from app.models.observation import Observation
 from app.models.species import Species
@@ -22,6 +24,7 @@ from app.schemas.species import SpeciesCreate, SpeciesListResponse, SpeciesRead
 from app.schemas.system import HealthResponse, OverviewResponse
 
 router = APIRouter()
+router.include_router(data_router)
 
 
 def _serialize_species(sp: Species, obs_count: int) -> SpeciesRead:
@@ -122,12 +125,18 @@ def get_overview(db: Session = Depends(get_db)) -> OverviewResponse:
         or 0
     )
     sources_count = db.query(func.count(DataSource.id)).scalar() or 0
+    env_count = db.query(func.count(EnvironmentalRecord.id)).scalar() or 0
 
     total_obs = verified_obs + unverified_obs
     obs_label = (
         f"{verified_obs} verified / {unverified_obs} unverified citizen"
         if total_obs > 0
         else "Data unavailable — awaiting GBIF/iNaturalist & citizen records"
+    )
+    climate_status = (
+        f"{env_count} Nepal baseline station record(s) ingested (NASA POWER / DEM)"
+        if env_count > 0
+        else "Data unavailable — climate raster & station ingestion pending"
     )
 
     return OverviewResponse(
@@ -137,16 +146,16 @@ def get_overview(db: Session = Depends(get_db)) -> OverviewResponse:
             "of invasive alien plants in Nepal, and which locations should be monitored?"
         ),
         current_phase=settings.current_phase,
-        phase_label="Phase 1 — Foundation, Database Schema, API & Scientific Shell",
+        phase_label="Phase 2 — Real Data Collection, Cleaning & Inventory Management",
         database_connected=db_ok,
         target_species_count=target_species,
         total_species_count=total_species,
         verified_observations_count=verified_obs if total_obs > 0 else None,
         unverified_citizen_reports_count=unverified_obs if total_obs > 0 else None,
         observation_status_label=obs_label,
-        climate_baseline_status="Data unavailable — climate raster & station ingestion begins in Phase 4",
-        future_scenarios_status="Data unavailable — CMIP6/SSP comparison begins in Phase 5",
-        ai_model_status="Not initialized — AI plant identification pipeline begins in Phase 2",
+        climate_baseline_status=climate_status,
+        future_scenarios_status="Data unavailable — CMIP6/SSP suitability comparisons begin in Phase 5",
+        ai_model_status="Not trained — Pl@ntNet-300K audited; model training begins in later phase",
         ai_model_accuracy_label="Data unavailable (no trained or evaluated model yet)",
         data_sources_catalogued=sources_count,
         modules=MODULES_REGISTRY,

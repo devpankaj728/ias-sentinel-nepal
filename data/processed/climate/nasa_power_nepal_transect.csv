@@ -1,0 +1,7 @@
+location_label,latitude,longitude,elevation_m,mean_temp_c,min_temp_c,max_temp_c,temp_seasonality_c_sd,annual_precip_mm,monsoon_jjas_precip_mm,recorded_period,source
+Biratnagar (Eastern Terai),26.4525,87.2718,71.0,24.41,2.54,42.7,4.745,1395.25,1100.03,2001-2020 climatology,NASA POWER AG Climatology API
+Chitwan / Bharatpur (Inner Terai),27.6833,84.4333,213.0,24.5,1.8,44.87,5.43,1333.16,1066.28,2001-2020 climatology,NASA POWER AG Climatology API
+Kathmandu Valley (Central Mid-Hills),27.7172,85.324,1301.0,19.08,-0.12,35.93,4.643,1084.79,857.63,2001-2020 climatology,NASA POWER AG Climatology API
+Pokhara (High-Rainfall Mid-Hills),28.2096,83.9856,850.0,19.32,-1.22,38.28,4.773,1471.96,1187.89,2001-2020 climatology,NASA POWER AG Climatology API
+Ilam (Eastern Hills),26.9112,87.9261,1215.0,18.42,1.21,33.23,4.122,1545.01,1212.04,2001-2020 climatology,NASA POWER AG Climatology API
+Jomsom (Trans-Himalayan Mustang),28.7806,83.723,2736.0,-4.1,-36.11,16.24,6.996,949.65,713.86,2001-2020 climatology,NASA POWER AG Climatology API

@@ -1,0 +1,7 @@
+location_label,latitude,longitude,elevation_m,source
+Biratnagar (Eastern Terai),26.4525,87.2718,71.0,Open-Meteo DEM Elevation API
+Chitwan / Bharatpur (Inner Terai),27.6833,84.4333,213.0,Open-Meteo DEM Elevation API
+Kathmandu Valley (Central Mid-Hills),27.7172,85.324,1301.0,Open-Meteo DEM Elevation API
+Pokhara (High-Rainfall Mid-Hills),28.2096,83.9856,850.0,Open-Meteo DEM Elevation API
+Ilam (Eastern Hills),26.9112,87.9261,1215.0,Open-Meteo DEM Elevation API
+Jomsom (Trans-Himalayan Mustang),28.7806,83.723,2736.0,Open-Meteo DEM Elevation API

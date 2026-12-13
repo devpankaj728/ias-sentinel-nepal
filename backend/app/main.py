@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1.router import router as api_router
 from app.core.config import settings
+from app.db.migrations import ensure_schema_upgrades
 from app.db.seed import seed_reference_data
 from app.db.session import Base, SessionLocal, engine
 import app.models  # noqa: F401  # Ensure all ORM models are registered on Base.metadata
@@ -14,8 +15,9 @@ import app.models  # noqa: F401  # Ensure all ORM models are registered on Base.
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    """Initialize database schema and factual reference seed data on startup."""
+    """Initialize database schema, safe upgrades, and factual reference seed data on startup."""
     Base.metadata.create_all(bind=engine)
+    ensure_schema_upgrades(engine)
     db = SessionLocal()
     try:
         seed_reference_data(db)

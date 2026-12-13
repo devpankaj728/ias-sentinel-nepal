@@ -1,0 +1,39 @@
+{
+  "dataset_code": "inaturalist_occurrences",
+  "dataset_name": "iNaturalist Target Invasive Flora Observations (Nepal + Broader Sample)",
+  "total_raw_records": 380,
+  "valid_cleaned_records": 374,
+  "duplicates_removed": 6,
+  "invalid_coordinates_removed": 0,
+  "taxonomic_mismatches": 0,
+  "missing_date_count": 4,
+  "missing_coord_count": 0,
+  "nepal_records": 228,
+  "broader_records": 146,
+  "geographic_coverage": {
+    "min_lat": -37.7655,
+    "max_lat": 41.84074,
+    "min_lon": -159.81856,
+    "max_lon": 176.13736,
+    "nepal_records": 228,
+    "broader_records": 146
+  },
+  "license_breakdown": {
+    "cc-by-nc": 257,
+    "All rights reserved / Unspecified": 75,
+    "cc-by": 35,
+    "cc-by-nc-sa": 3,
+    "cc0": 3,
+    "cc-by-nc-nd": 1
+  },
+  "missing_values": {
+    "latitude_missing": 0,
+    "longitude_missing": 0,
+    "observed_at_missing": 1,
+    "elevation_m_missing": 380,
+    "coordinate_uncertainty_m_missing": 137,
+    "license_missing": 0
+  },
+  "cleaning_summary": "Processed 380 raw rows -> 374 valid cleaned records (228 Nepal, 146 broader); removed 0 invalid-coordinate, 0 unmatched-taxon, and 6 duplicate rows.",
+  "generated_at": "2026-12-13T07:34:55.907537+00:00"
+}

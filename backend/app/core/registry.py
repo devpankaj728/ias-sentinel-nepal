@@ -117,8 +117,8 @@ MODULES_REGISTRY: list[ModuleDescriptor] = [
         name="Environmental Data Explorer",
         category="Data & GIS",
         status="active",
-        phase_target="Phase 1 / 4",
-        summary="Dataset catalog, licensing verification, coverage assessment, and raw layer inspection.",
+        phase_target="Phase 2",
+        summary="Dataset inventory, GBIF/iNaturalist/climate import controls, quality reports, CSV/XLSX upload & export.",
     ),
     ModuleDescriptor(
         id=14,

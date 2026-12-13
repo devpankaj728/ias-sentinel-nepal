@@ -1,0 +1,35 @@
+{
+  "inspected_at": "2026-12-13T07:36:44.546310+00:00",
+  "zenodo_record_id": 10419064,
+  "doi": "10.5281/zenodo.10419064",
+  "title": "Pl@ntNet-300K-v2 image dataset",
+  "license": {
+    "id": "cc-by-4.0"
+  },
+  "files": [
+    {
+      "key": "images.zip",
+      "size_bytes": 41819638938,
+      "size_gb": 41.82,
+      "checksum": "md5:459b90c81cd8798e15e6f12a0ea56f64"
+    },
+    {
+      "key": "README.md",
+      "size_bytes": 5029,
+      "size_gb": 0.0,
+      "checksum": "md5:998a460db326260a32826104cca21a65"
+    },
+    {
+      "key": "species_metadata.csv",
+      "size_bytes": 106651,
+      "size_gb": 0.0,
+      "checksum": "md5:106b21ebc7bdde38725ad49e299ebc74"
+    },
+    {
+      "key": "plantnet300K_metadata.csv",
+      "size_bytes": 27738434,
+      "size_gb": 0.028,
+      "checksum": "md5:87e7d4b94f2b709524a7e90c7e9060ba"
+    }
+  ]
+}

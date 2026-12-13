@@ -120,7 +120,11 @@ export default function OverviewDashboard({
             <span>Climate &amp; Suitability Layers</span>
             <Database className="h-4 w-4 text-[#b8a88a]" />
           </div>
-          <p className="mt-2 text-lg font-semibold text-[#e6c38d]">Data unavailable</p>
+          <p className="mt-2 text-lg font-semibold text-[#e6c38d]">
+            {overview?.climate_baseline_status?.includes('Data unavailable')
+              ? 'Data unavailable'
+              : 'Baseline Ready (Suitability Pending)'}
+          </p>
           <p className="mt-1 text-xs text-[#89968c]">
             {overview?.climate_baseline_status}
           </p>

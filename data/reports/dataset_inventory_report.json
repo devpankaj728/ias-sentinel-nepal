@@ -1,0 +1,285 @@
+{
+  "generated_at": "2026-12-13T07:44:13.483978+00:00",
+  "storage": {
+    "total_gb": 510.85,
+    "free_gb": 327.3
+  },
+  "database_totals": {
+    "total_observations": 735,
+    "nepal_observations": 516,
+    "environmental_records": 6,
+    "climate_datasets": 5,
+    "climate_scenarios": 3
+  },
+  "species_observation_breakdown": [
+    {
+      "scientific_name": "Ageratina adenophora",
+      "common_name": "Banmara (Crofton weed)",
+      "total_observations": 270,
+      "nepal_observations": 196,
+      "broader_observations": 74,
+      "verified_observations": 220,
+      "unverified_observations": 50
+    },
+    {
+      "scientific_name": "Mikania micrantha",
+      "common_name": "Mikania (Mile-a-minute weed)",
+      "total_observations": 197,
+      "nepal_observations": 122,
+      "broader_observations": 75,
+      "verified_observations": 179,
+      "unverified_observations": 18
+    },
+    {
+      "scientific_name": "Lantana camara",
+      "common_name": "Lantana (Common lantana)",
+      "total_observations": 268,
+      "nepal_observations": 198,
+      "broader_observations": 70,
+      "verified_observations": 240,
+      "unverified_observations": 28
+    }
+  ],
+  "successful_datasets": [
+    {
+      "code": "gbif_occurrences",
+      "name": "GBIF Plant Occurrences (Cleaned)",
+      "domain": "Plant Observations",
+      "status": "cleaned",
+      "record_count": 361,
+      "nepal_record_count": 288,
+      "broader_record_count": 73,
+      "license": "Record-level CC0 / CC-BY / CC-BY-NC (tracked per observation)",
+      "file_path": "data/processed/occurrences/gbif_cleaned.csv"
+    },
+    {
+      "code": "inaturalist_occurrences",
+      "name": "iNaturalist Plant Observations (Cleaned)",
+      "domain": "Plant Observations",
+      "status": "cleaned",
+      "record_count": 374,
+      "nepal_record_count": 228,
+      "broader_record_count": 146,
+      "license": "Observer-level CC0 / CC-BY / CC-BY-NC / All rights reserved",
+      "file_path": "data/processed/occurrences/inaturalist_cleaned.csv"
+    },
+    {
+      "code": "plantnet_300k_audit",
+      "name": "Pl@ntNet-300K-v2 Coverage, Class Balance & License Audit",
+      "domain": "Plant Image Datasets",
+      "status": "inspected_metadata_only",
+      "record_count": 306087,
+      "nepal_record_count": 0,
+      "broader_record_count": 306087,
+      "license": "cc-by-4.0 (per-image: cc-by-sa / cc-by-nc / cc-by-nc-sa)",
+      "file_path": "data/processed/images/plantnet300k_audit.json"
+    },
+    {
+      "code": "nasa_power_transect",
+      "name": "NASA POWER Historical Climate (Nepal Transect)",
+      "domain": "Historical Climate",
+      "status": "cleaned",
+      "record_count": 6,
+      "nepal_record_count": 6,
+      "broader_record_count": 0,
+      "license": "US Federal Public Domain (17 U.S.C. \u00a7 105)",
+      "file_path": "data/processed/climate/nasa_power_nepal_transect.csv"
+    },
+    {
+      "code": "nepal_transect_elevation",
+      "name": "Nepal Station Elevation Profile (DEM)",
+      "domain": "Elevation",
+      "status": "cleaned",
+      "record_count": 6,
+      "nepal_record_count": 6,
+      "broader_record_count": 0,
+      "license": "CC BY 4.0 (Open-Meteo / Copernicus DEM)",
+      "file_path": "data/processed/geospatial/nepal_transect_elevation.csv"
+    },
+    {
+      "code": "osm_nepal_protected_areas",
+      "name": "Nepal Protected Areas Index (OpenStreetMap)",
+      "domain": "Protected Areas",
+      "status": "cleaned",
+      "record_count": 11,
+      "nepal_record_count": 11,
+      "broader_record_count": 0,
+      "license": "ODbL (Open Database License)",
+      "file_path": "data/processed/geospatial/nepal_protected_areas.csv"
+    },
+    {
+      "code": "worldclim_v21_10m_bio",
+      "name": "WorldClim v2.1 Historical Bioclimatic Variables (10m)",
+      "domain": "Historical Climate",
+      "status": "accessible_remote_raster",
+      "record_count": 0,
+      "nepal_record_count": 0,
+      "broader_record_count": 0,
+      "license": "Free for academic/non-commercial research (commercial redistribution restricted)",
+      "file_path": "data/metadata/environmental_raster_probes.json"
+    },
+    {
+      "code": "worldclim_cmip6_ssp245_10m",
+      "name": "WorldClim CMIP6 MIROC6 SSP2-4.5 (2041-2060, 10m)",
+      "domain": "Future Climate (CMIP6)",
+      "status": "accessible_remote_raster",
+      "record_count": 0,
+      "nepal_record_count": 0,
+      "broader_record_count": 0,
+      "license": "WorldClim Academic / Non-Commercial + CMIP6 Attribution",
+      "file_path": "data/metadata/environmental_raster_probes.json"
+    },
+    {
+      "code": "worldclim_cmip6_ssp585_10m",
+      "name": "WorldClim CMIP6 MIROC6 SSP5-8.5 (2041-2060, 10m)",
+      "domain": "Future Climate (CMIP6)",
+      "status": "accessible_remote_raster",
+      "record_count": 0,
+      "nepal_record_count": 0,
+      "broader_record_count": 0,
+      "license": "WorldClim Academic / Non-Commercial + CMIP6 Attribution",
+      "file_path": "data/metadata/environmental_raster_probes.json"
+    },
+    {
+      "code": "chelsa_v21_bio1",
+      "name": "CHELSA v2.1 Mean Annual Air Temperature (BIO1, 1km)",
+      "domain": "Historical Climate",
+      "status": "accessible_remote_raster",
+      "record_count": 0,
+      "nepal_record_count": 0,
+      "broader_record_count": 0,
+      "license": "CC BY 4.0",
+      "file_path": "data/metadata/environmental_raster_probes.json"
+    },
+    {
+      "code": "esa_worldcover_catalog",
+      "name": "ESA WorldCover 10m Land Cover (Central Nepal Tile N27E084, v200)",
+      "domain": "Land Cover",
+      "status": "accessible_remote_raster",
+      "record_count": 0,
+      "nepal_record_count": 0,
+      "broader_record_count": 0,
+      "license": "CC BY 4.0",
+      "file_path": "data/metadata/environmental_raster_probes.json"
+    }
+  ],
+  "failed_or_partial_datasets": [],
+  "plantnet_audit_summary": {
+    "dataset": "Pl@ntNet-300K-v2",
+    "zenodo_url": "https://zenodo.org/records/10419064",
+    "github_url": "https://github.com/plantnet/PlantNet-300K",
+    "inspected_at": "2026-12-13T07:36:44.550399+00:00",
+    "total_species_in_dataset": 1000,
+    "archive_files": [
+      {
+        "key": "images.zip",
+        "size_bytes": 41819638938,
+        "size_gb": 41.82,
+        "checksum": "md5:459b90c81cd8798e15e6f12a0ea56f64"
+      },
+      {
+        "key": "README.md",
+        "size_bytes": 5029,
+        "size_gb": 0.0,
+        "checksum": "md5:998a460db326260a32826104cca21a65"
+      },
+      {
+        "key": "species_metadata.csv",
+        "size_bytes": 106651,
+        "size_gb": 0.0,
+        "checksum": "md5:106b21ebc7bdde38725ad49e299ebc74"
+      },
+      {
+        "key": "plantnet300K_metadata.csv",
+        "size_bytes": 27738434,
+        "size_gb": 0.028,
+        "checksum": "md5:87e7d4b94f2b709524a7e90c7e9060ba"
+      }
+    ],
+    "total_archive_size_gb": 41.85,
+    "images_zip_size_gb": 41.82,
+    "local_free_storage_gb": 327.35,
+    "full_archive_downloaded": false,
+    "download_decision_reason": "Downloaded official species_metadata.csv and plantnet300K_metadata.csv to audit all 1000 species and 306087 image rows without downloading the 41.82 GB images.zip archive in Phase 2 (no model training yet).",
+    "license_assessment": "Zenodo record metadata license: cc-by-4.0. Per-image metadata licenses across 306,087 rows: {\"cc-by-sa\": 305614, \"cc-by-nc\": 376, \"cc-by-nc-sa\": 97}. All NC/SA restrictions apply to redistribution and training.",
+    "class_balance_stats": {
+      "total_images": 306087,
+      "total_classes_with_images": 1000,
+      "min_images_per_species": 4,
+      "median_images_per_species": 28.0,
+      "mean_images_per_species": 306.09,
+      "max_images_per_species": 9010,
+      "classes_with_under_20_images": 429,
+      "classes_with_over_1000_images": 76
+    },
+    "organ_breakdown": {
+      "flower": 176501,
+      "leaf": 110760,
+      "fruit": 11275,
+      "habit": 4442,
+      "bark": 2076,
+      "other": 993,
+      "branch": 37,
+      "scan": 2,
+      "none": 1
+    },
+    "split_breakdown": {
+      "train": 243866,
+      "val": 31115,
+      "test": 31106
+    },
+    "license_breakdown": {
+      "cc-by-sa": 305614,
+      "cc-by-nc": 376,
+      "cc-by-nc-sa": 97
+    },
+    "class_balance_and_quality_notes": "Pl@ntNet-300K-v2 contains improved image resolution over v1 but remains strongly long-tailed (many rare species have <20 images while top species have thousands) and consists of unconstrained crowd-sourced field photographs across multiple plant organs (flower, leaf, habit, fruit).",
+    "target_invasive_species_coverage": [
+      {
+        "scientific_name": "Ageratina adenophora",
+        "common_name": "Banmara (Crofton weed)",
+        "exact_match_in_plantnet300k": false,
+        "matched_plantnet_id": null,
+        "matched_plantnet_label": null,
+        "image_count_in_dataset": 0,
+        "same_genus_species_count": 0,
+        "same_genus_examples": []
+      },
+      {
+        "scientific_name": "Mikania micrantha",
+        "common_name": "Mikania (Mile-a-minute weed)",
+        "exact_match_in_plantnet300k": false,
+        "matched_plantnet_id": null,
+        "matched_plantnet_label": null,
+        "image_count_in_dataset": 0,
+        "same_genus_species_count": 0,
+        "same_genus_examples": []
+      },
+      {
+        "scientific_name": "Lantana camara",
+        "common_name": "Lantana (Common lantana)",
+        "exact_match_in_plantnet300k": false,
+        "matched_plantnet_id": null,
+        "matched_plantnet_label": null,
+        "image_count_in_dataset": 0,
+        "same_genus_species_count": 0,
+        "same_genus_examples": []
+      }
+    ],
+    "target_species_covered_count": 0,
+    "target_species_total_checked": 3,
+    "errors": []
+  },
+  "quality_reports_count": 2,
+  "missing_data_gaps": [
+    "Full national 30m DEM (USGS SRTM GeoTIFF tiles) not yet downloaded; transect point elevations collected via Open-Meteo DEM.",
+    "Full global/Nepal clipped WorldClim v2.1 & CHELSA GeoTIFF raster stacks probed for access & size; clipping to Nepal boundary scheduled prior to Phase 5 SDM.",
+    "Land-cover raster classification (ESA WorldCover 10m tiles for Nepal) requires bounding-box tile download.",
+    "Full Pl@ntNet-300K-v2 image archive (images.zip = 41.82 GB) was inspected for taxonomy, coverage, class balance, and licensing without downloading the bulk ZIP because no model is trained in Phase 2."
+  ],
+  "manual_tasks": [
+    "Review Pl@ntNet-300K target invasive species coverage gaps (especially species absent from Pl@ntNet-300K) and plan targeted GBIF/iNaturalist image curation if needed in Phase 3.",
+    "If official government protected-area polygons beyond OpenStreetMap boundaries are required, download Nepal DNPWC / WDPA Protected Planet boundary shapefiles after free portal registration and place them under data/raw/protected_areas/.",
+    "If USGS EarthExplorer bulk SRTM/Landsat tiles are needed, supply USGS M2M credentials or download Nepal tiles manually into data/raw/elevation/ and data/raw/landcover/."
+  ]
+}

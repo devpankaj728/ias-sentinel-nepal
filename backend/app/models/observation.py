@@ -26,6 +26,11 @@ class Observation(Base):
     coordinate_uncertainty_m: Mapped[float | None] = mapped_column(Float, nullable=True)
     elevation_m: Mapped[float | None] = mapped_column(Float, nullable=True)
     province_or_district: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    country_code: Mapped[str | None] = mapped_column(String(16), nullable=True, index=True)
+    is_nepal: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False, index=True)
+    license: Mapped[str | None] = mapped_column(String(160), nullable=True)
+    attribution: Mapped[str | None] = mapped_column(Text, nullable=True)
+    dataset_name: Mapped[str | None] = mapped_column(String(200), nullable=True)
     observed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     verification_status: Mapped[str] = mapped_column(
         String(64),

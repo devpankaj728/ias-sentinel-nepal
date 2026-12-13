@@ -1,0 +1,36 @@
+{
+  "dataset_code": "gbif_occurrences",
+  "dataset_name": "GBIF Target Invasive Flora Occurrences (Nepal + Broader Sample)",
+  "total_raw_records": 375,
+  "valid_cleaned_records": 361,
+  "duplicates_removed": 14,
+  "invalid_coordinates_removed": 0,
+  "taxonomic_mismatches": 0,
+  "missing_date_count": 209,
+  "missing_coord_count": 0,
+  "nepal_records": 288,
+  "broader_records": 73,
+  "geographic_coverage": {
+    "min_lat": -36.85958,
+    "max_lat": 38.73638,
+    "min_lon": -122.64017,
+    "max_lon": 175.76164,
+    "nepal_records": 288,
+    "broader_records": 73
+  },
+  "license_breakdown": {
+    "http://creativecommons.org/licenses/by-nc/4.0/legalcode": 234,
+    "http://creativecommons.org/licenses/by/4.0/legalcode": 125,
+    "http://creativecommons.org/publicdomain/zero/1.0/legalcode": 2
+  },
+  "missing_values": {
+    "latitude_missing": 0,
+    "longitude_missing": 0,
+    "observed_at_missing": 0,
+    "elevation_m_missing": 365,
+    "coordinate_uncertainty_m_missing": 207,
+    "license_missing": 0
+  },
+  "cleaning_summary": "Processed 375 raw rows -> 361 valid cleaned records (288 Nepal, 73 broader); removed 0 invalid-coordinate, 0 unmatched-taxon, and 14 duplicate rows.",
+  "generated_at": "2026-12-13T07:34:34.241901+00:00"
+}

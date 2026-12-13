@@ -10,27 +10,32 @@
 2. **Mikania** — *Mikania micrantha* (Asteraceae)
 3. **Lantana** — *Lantana camara* (Verbenaceae)
 
-The SQLite database schema supports registering additional species dynamically via `POST /api/v1/species` without modifying database architecture.
+The SQLite database schema supports registering additional species dynamically via `POST /api/species` without modifying database architecture.
 
 ## Technology Stack
-- **Backend:** Python, FastAPI, SQLAlchemy, Pydantic, SQLite, Uvicorn
+- **Backend:** Python, FastAPI, SQLAlchemy, Pydantic, SQLite, Uvicorn, Pandas, NumPy, OpenPyXL
 - **Frontend:** React, Vite, Tailwind CSS, React Router, Axios, Recharts, Leaflet / React Leaflet
 
-## Running Locally (Phase 1)
+## Running Locally
 
-### 1. Backend API
+### 1. Backend API (Port 8000)
 ```powershell
 backend\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --reload --port 8000
 ```
 API docs: `http://127.0.0.1:8000/docs`
 
-### 2. Frontend Web App
+### 2. Frontend Web App (Port 5173)
 ```powershell
 npm.cmd run dev --prefix frontend
 ```
 Frontend URL: `http://localhost:5173`
 
-### 3. Backend Tests
+### 3. Run Phase 2 Real Data Collection & Cleaning CLI
+```powershell
+backend\.venv\Scripts\python.exe -u backend\scripts\collect_phase2_data.py
+```
+
+### 4. Run Backend Integration Tests
 ```powershell
 backend\.venv\Scripts\python.exe -m pytest backend\tests -v
 ```
@@ -39,3 +44,4 @@ backend\.venv\Scripts\python.exe -m pytest backend\tests -v
 - [System Architecture](docs/ARCHITECTURE.md)
 - [Data Sources & Licensing](docs/DATA_SOURCES.md)
 - [Phase Development Log](docs/PHASE_LOG.md)
+- [Phase 2 Dataset Inventory Report](data/reports/dataset_inventory_report.md)
