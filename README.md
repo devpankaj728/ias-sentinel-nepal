@@ -53,7 +53,6 @@ cd backend
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\pip.exe install -r requirements.txt
-.\.venv\Scripts\pip.exe install scipy tifffile imagecodecs fpdf2
 cd ..
 ```
 
