@@ -6,6 +6,7 @@ import AboutProject from './pages/AboutProject'
 import EnvironmentalDataExplorer from './pages/EnvironmentalDataExplorer'
 import OverviewDashboard from './pages/OverviewDashboard'
 import PlannedModulePage from './pages/PlannedModulePage'
+import PlantIdentification from './pages/PlantIdentification'
 import SpeciesExplorer from './pages/SpeciesExplorer'
 import {
   fetchDataSources,
@@ -17,6 +18,7 @@ import {
 
 const ACTIVE_SLUGS = new Set([
   'overview',
+  'plant-identification',
   'species-explorer',
   'environmental-data',
   'about',
@@ -72,6 +74,15 @@ export default function App() {
                 observationsData={observationsData}
                 loading={loading}
                 error={error}
+              />
+            }
+          />
+          <Route
+            path="/plant-identification"
+            element={
+              <PlantIdentification
+                speciesData={speciesData}
+                onObservationCreated={loadAll}
               />
             }
           />

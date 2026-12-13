@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-12-13T08:04:55.667478+00:00",
+  "total_candidates_inspected": 320,
+  "unique_valid_images": 313,
+  "exact_sha256_duplicates_removed": 1,
+  "perceptual_dhash_duplicates_removed": 6,
+  "failed_or_corrupt_downloads": 0,
+  "split_totals": {
+    "train": 219,
+    "val": 47,
+    "test": 47
+  },
+  "class_split_counts": {
+    "ageratina-adenophora": {
+      "test": 12,
+      "train": 56,
+      "val": 12
+    },
+    "lantana-camara": {
+      "test": 12,
+      "train": 56,
+      "val": 12
+    },
+    "mikania-micrantha": {
+      "test": 11,
+      "train": 52,
+      "val": 11
+    },
+    "non_target_flora": {
+      "test": 12,
+      "train": 55,
+      "val": 12
+    }
+  },
+  "manifest_path": "data/processed/images/splits_manifest.csv"
+}

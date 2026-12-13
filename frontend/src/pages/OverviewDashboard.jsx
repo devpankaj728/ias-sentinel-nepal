@@ -145,8 +145,8 @@ export default function OverviewDashboard({
       </section>
 
       <IntegrityBanner
-        title="Scientific Integrity & Phase 1 Scope Notice"
-        message="This Phase 1 build establishes the live FastAPI + SQLite architecture (11 relational tables), taxonomic species registry, observation persistence API, and dataset audit. No plant observations, climate predictions, or model accuracies are fabricated."
+        title="Scientific Integrity & Active System Scope"
+        message="All displayed observation counts, environmental transect stations, and AI plant identification test metrics come directly from live SQLite records and held-out evaluations. Climate suitability projections remain 'Data unavailable' until spatial modeling phases are approved."
       />
 
       {/* Factual Recharts Telemetry */}

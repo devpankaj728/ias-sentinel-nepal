@@ -17,9 +17,9 @@ MODULES_REGISTRY: list[ModuleDescriptor] = [
         slug="plant-identification",
         name="AI Plant Identification",
         category="AI Screening",
-        status="planned",
-        phase_target="Phase 2",
-        summary="Two-tier general plant ID + target invasive screening with uncertainty safeguards.",
+        status="active",
+        phase_target="Phase 3",
+        summary="Two-tier general plant ID + target invasive screening with uncertainty & expert verification.",
     ),
     ModuleDescriptor(
         id=3,

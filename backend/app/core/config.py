@@ -24,7 +24,7 @@ class Settings(BaseSettings):
         "http://localhost:4173",
         "http://127.0.0.1:4173",
     ]
-    current_phase: int = 2
+    current_phase: int = 3
     environment: str = "development"
 
     model_config = SettingsConfigDict(

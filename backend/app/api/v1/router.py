@@ -7,9 +7,11 @@ from sqlalchemy import func, text
 from sqlalchemy.orm import Session, joinedload
 
 from app.api.v1.data_routes import data_router
+from app.api.v1.identification_routes import id_router
 from app.core.config import settings
 from app.core.registry import INTEGRITY_PRINCIPLES, MODULES_REGISTRY
 from app.db.session import get_db
+from app.models.ai_models import ModelVersion
 from app.models.climate import EnvironmentalRecord
 from app.models.data_source import DataSource
 from app.models.observation import Observation
@@ -25,6 +27,7 @@ from app.schemas.system import HealthResponse, OverviewResponse
 
 router = APIRouter()
 router.include_router(data_router)
+router.include_router(id_router)
 
 
 def _serialize_species(sp: Species, obs_count: int) -> SpeciesRead:
@@ -126,6 +129,7 @@ def get_overview(db: Session = Depends(get_db)) -> OverviewResponse:
     )
     sources_count = db.query(func.count(DataSource.id)).scalar() or 0
     env_count = db.query(func.count(EnvironmentalRecord.id)).scalar() or 0
+    active_model = db.query(ModelVersion).filter(ModelVersion.is_active.is_(True)).first()
 
     total_obs = verified_obs + unverified_obs
     obs_label = (
@@ -138,6 +142,16 @@ def get_overview(db: Session = Depends(get_db)) -> OverviewResponse:
         if env_count > 0
         else "Data unavailable — climate raster & station ingestion pending"
     )
+    ai_status = (
+        f"Active: {active_model.name} ({active_model.version_tag})"
+        if active_model
+        else "Not trained — AI plant identification pipeline pending"
+    )
+    ai_acc_label = (
+        active_model.accuracy_notes
+        if active_model and active_model.accuracy_notes
+        else "Data unavailable (no trained or evaluated model yet)"
+    )
 
     return OverviewResponse(
         project_name="IAS Sentinel Nepal",
@@ -146,7 +160,7 @@ def get_overview(db: Session = Depends(get_db)) -> OverviewResponse:
             "of invasive alien plants in Nepal, and which locations should be monitored?"
         ),
         current_phase=settings.current_phase,
-        phase_label="Phase 2 — Real Data Collection, Cleaning & Inventory Management",
+        phase_label="Phase 3 — Two-Level AI Plant Identification & Invasive Screening",
         database_connected=db_ok,
         target_species_count=target_species,
         total_species_count=total_species,
@@ -155,8 +169,8 @@ def get_overview(db: Session = Depends(get_db)) -> OverviewResponse:
         observation_status_label=obs_label,
         climate_baseline_status=climate_status,
         future_scenarios_status="Data unavailable — CMIP6/SSP suitability comparisons begin in Phase 5",
-        ai_model_status="Not trained — Pl@ntNet-300K audited; model training begins in later phase",
-        ai_model_accuracy_label="Data unavailable (no trained or evaluated model yet)",
+        ai_model_status=ai_status,
+        ai_model_accuracy_label=ai_acc_label,
         data_sources_catalogued=sources_count,
         modules=MODULES_REGISTRY,
         integrity_principles=INTEGRITY_PRINCIPLES,

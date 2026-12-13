@@ -98,4 +98,34 @@ export function getExportUrl(format = 'csv') {
   return `${base}/data/export?format=${encodeURIComponent(format)}`
 }
 
+export async function identifyPlantImage(file, latitude = null, longitude = null) {
+  const formData = new FormData()
+  formData.append('file', file)
+  if (latitude !== null && latitude !== '') {
+    formData.append('latitude', String(latitude))
+  }
+  if (longitude !== null && longitude !== '') {
+    formData.append('longitude', String(longitude))
+  }
+  const { data } = await apiClient.post('/identify', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  })
+  return data
+}
+
+export async function fetchIdentifications(limit = 20) {
+  const { data } = await apiClient.get('/identifications', { params: { limit } })
+  return data
+}
+
+export async function verifyIdentification(id, payload) {
+  const { data } = await apiClient.post(`/identifications/${id}/verify`, payload)
+  return data
+}
+
+export async function fetchModelsEvaluation() {
+  const { data } = await apiClient.get('/models')
+  return data
+}
+
 export default apiClient

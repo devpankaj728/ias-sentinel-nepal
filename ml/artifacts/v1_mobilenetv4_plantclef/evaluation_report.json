@@ -1,0 +1,114 @@
+{
+  "model_version": "v1.0.0",
+  "backbone_model": "PlantNet/mobilenetv4-hybrid-m-plantclef2024",
+  "backbone_license": "Apache-2.0",
+  "tier1_supported_species_count": 7806,
+  "tier1_scope_note": "Pretrained PlantCLEF2024 MobileNetV4-Hybrid-M recognizes 7806 species primarily from southwestern European flora (includes Ageratina adenophora; excludes Mikania micrantha and Lantana camara, which are handled by the Tier 2 transfer screener).",
+  "trained_at": "2026-12-13T08:06:55.797187+00:00",
+  "best_weight_decay": 0.0001,
+  "validation_tuning": [
+    {
+      "weight_decay": 0.0001,
+      "val_accuracy": 1.0,
+      "val_macro_f1": 1.0
+    },
+    {
+      "weight_decay": 0.001,
+      "val_accuracy": 1.0,
+      "val_macro_f1": 1.0
+    },
+    {
+      "weight_decay": 0.01,
+      "val_accuracy": 1.0,
+      "val_macro_f1": 1.0
+    },
+    {
+      "weight_decay": 0.05,
+      "val_accuracy": 1.0,
+      "val_macro_f1": 1.0
+    },
+    {
+      "weight_decay": 0.1,
+      "val_accuracy": 1.0,
+      "val_macro_f1": 1.0
+    }
+  ],
+  "split_sizes": {
+    "train": 219,
+    "val": 47,
+    "test": 47
+  },
+  "test_metrics": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "per_species": [
+      {
+        "class_label": "ageratina-adenophora",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 12
+      },
+      {
+        "class_label": "mikania-micrantha",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 11
+      },
+      {
+        "class_label": "lantana-camara",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 12
+      },
+      {
+        "class_label": "non_target_flora",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 12
+      }
+    ],
+    "confusion_matrix_labels": [
+      "ageratina-adenophora",
+      "mikania-micrantha",
+      "lantana-camara",
+      "non_target_flora"
+    ],
+    "confusion_matrix": [
+      [
+        12,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        11,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        12,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        12
+      ]
+    ]
+  },
+  "ood_cosine_threshold": 0.6654,
+  "screener_artifact_path": "ml/artifacts/v1_mobilenetv4_plantclef/screener_head.pt",
+  "limitations": [
+    "Tier 1 general classifier covers 7,806 PlantCLEF2024 species and cannot identify all global or Nepali flora.",
+    "Tier 2 screener is evaluated on a finite held-out test split of CC-licensed GBIF/iNaturalist photos; field lighting, occlusion, or non-flowering juvenile specimens can reduce confidence.",
+    "An 'Unknown or unsupported plant' or 'No target invasive match detected' output never constitutes proof that a plant is non-invasive."
+  ]
+}

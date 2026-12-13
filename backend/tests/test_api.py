@@ -294,3 +294,142 @@ def test_phase2_data_endpoints_upload_and_export():
     csv_res = asyncio.run(_request("GET", "/api/data/export?format=csv"))
     assert csv_res.status_code == 200
     assert "Ageratina adenophora" in csv_res.text
+
+
+def test_phase3_identification_duplicate_check_and_human_verification(monkeypatch):
+    from PIL import Image
+    import numpy as np
+    from app.services import plant_identification as pi_svc
+
+    class _FakeTensor:
+        def __init__(self, arr):
+            self.arr = arr
+
+        def unsqueeze(self, _dim):
+            return self
+
+        def cpu(self):
+            return self
+
+        def numpy(self):
+            return self.arr
+
+        def __getitem__(self, idx):
+            return _FakeTensor(self.arr[idx])
+
+    class _FakeTorch:
+        float32 = "float32"
+
+        class _NoGrad:
+            def __enter__(self):
+                return None
+
+            def __exit__(self, *args):
+                return False
+
+        def no_grad(self):
+            return self._NoGrad()
+
+        def tensor(self, arr, dtype=None):
+            return _FakeTensor(np.array(arr, dtype=np.float32))
+
+        def softmax(self, logits, dim=-1):
+            arr = logits.arr
+            e = np.exp(arr - np.max(arr, axis=dim, keepdims=True))
+            return _FakeTensor(e / np.sum(e, axis=dim, keepdims=True))
+
+    class _FakeBackbone:
+        def forward_features(self, _tensor):
+            return None
+
+        def forward_head(self, _feats, pre_logits=False):
+            if pre_logits:
+                return _FakeTensor(np.array([[1.0, 0.0, 0.0, 0.0]], dtype=np.float32))
+            return _FakeTensor(np.array([[4.5, 0.2, 0.1]], dtype=np.float32))
+
+    fake_bundle = {
+        "torch": _FakeTorch(),
+        "model": _FakeBackbone(),
+        "transform": lambda img: _FakeTensor(np.zeros((3, 32, 32), dtype=np.float32)),
+        "labels": [
+            {"species_id": "1", "species": "Ageratina adenophora (Spreng.) R.M.King & H.Rob.", "genus": "Ageratina", "family": "Asteraceae"},
+            {"species_id": "2", "species": "Bidens pilosa L.", "genus": "Bidens", "family": "Asteraceae"},
+            {"species_id": "3", "species": "Lactuca virosa L.", "genus": "Lactuca", "family": "Asteraceae"},
+        ],
+        "screener": {
+            "head": lambda _vec_norm: _FakeTensor(np.array([[4.0, 0.1, 0.0, 0.1]], dtype=np.float32)),
+            "scaler_mean": np.zeros(4, dtype=np.float32),
+            "scaler_std": np.ones(4, dtype=np.float32),
+            "class_order": ["ageratina-adenophora", "mikania-micrantha", "lantana-camara", "non_target_flora"],
+            "centroids": {
+                "ageratina-adenophora": [1.0, 0.0, 0.0, 0.0],
+                "mikania-micrantha": [0.0, 1.0, 0.0, 0.0],
+                "lantana-camara": [0.0, 0.0, 1.0, 0.0],
+                "non_target_flora": [0.0, 0.0, 0.0, 1.0],
+            },
+            "ood_cosine_threshold": 0.4,
+        },
+        "eval_report": None,
+    }
+
+    monkeypatch.setattr(pi_svc, "is_model_ready", lambda: True)
+    monkeypatch.setattr(pi_svc, "_load_model_bundle", lambda: fake_bundle)
+
+    # Create valid test JPEG image bytes
+    img_buf = io.BytesIO()
+    Image.new("RGB", (64, 64), color=(34, 120, 56)).save(img_buf, format="JPEG")
+    img_bytes = img_buf.getvalue()
+
+    res1 = asyncio.run(
+        _request(
+            "POST",
+            "/api/identify",
+            files={"file": ("banmara_test.jpg", img_bytes, "image/jpeg")},
+            data={"latitude": "27.7172", "longitude": "85.3240"},
+        )
+    )
+    assert res1.status_code == 200
+    d1 = res1.json()
+    assert d1["invasive_screening"]["status"] == "High-confidence model match"
+    assert d1["invasive_screening"]["matched_species"]["scientific_name"] == "Ageratina adenophora"
+    assert d1["general_recognition"]["family"] == "Asteraceae"
+    assert d1["duplicate_of_image_id"] is None
+
+    # Re-uploading identical image triggers SHA-256 duplicate notice
+    res2 = asyncio.run(
+        _request(
+            "POST",
+            "/api/identify",
+            files={"file": ("banmara_dup.jpg", img_bytes, "image/jpeg")},
+        )
+    )
+    assert res2.status_code == 200
+    assert res2.json()["duplicate_of_image_id"] == d1["uploaded_image_id"]
+
+    # Image preview route works
+    img_resp = asyncio.run(_request("GET", f"/api/identifications/{d1['id']}/image"))
+    assert img_resp.status_code == 200
+
+    # Human verification endpoint persists decision
+    ver_resp = asyncio.run(
+        _request(
+            "POST",
+            f"/api/identifications/{d1['id']}/verify",
+            json={
+                "reviewer_name": "Dr. Test Botanist",
+                "reviewer_role": "Taxonomist",
+                "decision": "confirmed",
+                "notes": "Verified diagnostic capitula",
+            },
+        )
+    )
+    assert ver_resp.status_code == 200
+    assert ver_resp.json()["human_verification"]["decision"] == "confirmed"
+
+    hist_resp = asyncio.run(_request("GET", "/api/identifications"))
+    assert hist_resp.status_code == 200
+    assert hist_resp.json()["total"] == 2
+
+    mods_resp = asyncio.run(_request("GET", "/api/models"))
+    assert mods_resp.status_code == 200
+

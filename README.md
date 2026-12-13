@@ -14,6 +14,7 @@ The SQLite database schema supports registering additional species dynamically v
 
 ## Technology Stack
 - **Backend:** Python, FastAPI, SQLAlchemy, Pydantic, SQLite, Uvicorn, Pandas, NumPy, OpenPyXL
+- **AI / ML:** PyTorch, `timm` (`PlantNet/mobilenetv4-hybrid-m-plantclef2024`), Pillow
 - **Frontend:** React, Vite, Tailwind CSS, React Router, Axios, Recharts, Leaflet / React Leaflet
 
 ## Running Locally
@@ -30,9 +31,16 @@ npm.cmd run dev --prefix frontend
 ```
 Frontend URL: `http://localhost:5173`
 
-### 3. Run Phase 2 Real Data Collection & Cleaning CLI
+### 3. Data Collection & AI Pipeline Scripts
 ```powershell
+# Phase 2 real data collection & cleaning
 backend\.venv\Scripts\python.exe -u backend\scripts\collect_phase2_data.py
+
+# Phase 3 image dataset preparation & deduplication
+backend\.venv\Scripts\python.exe -u ml\prepare_image_dataset.py
+
+# Phase 3 transfer-learning training & held-out evaluation
+backend\.venv\Scripts\python.exe -u ml\train_and_evaluate.py
 ```
 
 ### 4. Run Backend Integration Tests
