@@ -577,3 +577,84 @@ def test_phase4_map_boundaries_protected_areas_and_citizen_workflow():
     assert pa_mon.json()["total_protected_areas"] >= 10
     assert "do NOT prove ecological damage" in pa_mon.json()["scientific_disclaimer"]
 
+
+def test_phase5_climate_suitability_alerts_and_pathways():
+    """Verify Phase 5 Climate Change Intelligence endpoints if real raster/SDM outputs exist on disk."""
+    # Check health reports phase 5
+    h = asyncio.run(_request("GET", "/api/health"))
+    assert h.status_code == 200
+    assert h.json()["current_phase"] == 5
+
+    # Variables & environmental alignment metadata
+    vars_res = asyncio.run(_request("GET", "/api/climate/variables"))
+    assert vars_res.status_code == 200
+    assert vars_res.json().get("grid_crs") == "EPSG:4326"
+    assert len(vars_res.json().get("variables", [])) >= 8
+
+    # Scenarios
+    sc_res = asyncio.run(_request("GET", "/api/climate/scenarios"))
+    assert sc_res.status_code == 200
+    sc_json = sc_res.json()
+    assert len(sc_json["future_scenarios"]) >= 1
+    first_skey = sc_json["future_scenarios"][0]["scenario_key"]
+
+    # Suitability predict & map
+    pred_res = asyncio.run(
+        _request(
+            "POST",
+            "/api/suitability/predict",
+            json={"species_slug": "ageratina-adenophora", "scenario_key": first_skey, "retrain_models": False},
+        )
+    )
+    assert pred_res.status_code == 200
+    assert "do not represent confirmed species presence" in pred_res.json()["disclaimer"].lower()
+
+    map_res = asyncio.run(
+        _request("GET", f"/api/suitability/map?species_slug=ageratina-adenophora&scenario_key={first_skey}&mode=newly_suitable")
+    )
+    assert map_res.status_code == 200
+    mj = map_res.json()
+    assert mj["raster_png_data_uri"].startswith("data:image/png;base64,")
+    assert len(mj["bounds"]) == 2
+    assert "potentially newly suitable" in mj["terminology_note"].lower()
+
+    # Climate comparison, newly suitable areas, district summary
+    comp_res = asyncio.run(_request("GET", "/api/climate/comparison"))
+    assert comp_res.status_code == 200
+    assert len(comp_res.json()["species_models"]) == 3
+
+    nsa_res = asyncio.run(
+        _request("GET", f"/api/climate/newly-suitable-areas?species_slug=mikania-micrantha&scenario_key={first_skey}")
+    )
+    assert nsa_res.status_code == 200
+    assert "Potentially newly suitable area" in nsa_res.json()["terminology_label"]
+
+    ds_res = asyncio.run(
+        _request("GET", f"/api/climate/district-summary?species_slug=lantana-camara&scenario_key={first_skey}")
+    )
+    assert ds_res.status_code == 200
+    assert ds_res.json()["sufficient_count"] >= 50
+
+    # Alerts & Investigation Priorities
+    al_res = asyncio.run(_request("GET", f"/api/alerts?scenario_key={first_skey}"))
+    assert al_res.status_code == 200
+    assert al_res.json()["total_alerts"] >= 4
+
+    pr_res = asyncio.run(_request("GET", f"/api/investigation-priorities?scenario_key={first_skey}&limit=20"))
+    assert pr_res.status_code == 200
+    assert "not an invasion probability" in pr_res.json()["terminology_note"].lower()
+    assert len(pr_res.json()["priorities"]) == 20
+
+    # Environmental trends, satellite NDVI, spread pathways
+    tr_res = asyncio.run(_request("GET", "/api/trends/environmental"))
+    assert tr_res.status_code == 200
+    assert len(tr_res.json()["nasa_power"]["stations"]) >= 5
+
+    ndvi_res = asyncio.run(_request("GET", "/api/satellite/ndvi"))
+    assert ndvi_res.status_code == 200
+    assert "do not identify specific invasive plant species" in ndvi_res.json()["mandatory_caveat"].lower()
+
+    path_res = asyncio.run(_request("GET", "/api/pathways/corridors"))
+    assert path_res.status_code == 200
+    assert "does not prove dispersal" in path_res.json()["disclaimer"].lower()
+

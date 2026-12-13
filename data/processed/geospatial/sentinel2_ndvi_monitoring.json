@@ -1,0 +1,263 @@
+{
+  "source": "Copernicus Sentinel-2 Level-2A (Element84 Earth Search STAC, Red B04 & NIR B08 40m overviews)",
+  "license": "Copernicus Sentinel Data Terms (Free & Open)",
+  "mandatory_caveat": "Satellite vegetation index (NDVI) shifts reflect canopy greenness changes caused by phenology, moisture, agriculture, or disturbance and DO NOT identify specific invasive plant species.",
+  "rois": [
+    {
+      "roi_id": "chitwan_buffer",
+      "name": "Chitwan NP & Buffer Zone",
+      "province": "Bagmati",
+      "bbox": [
+        84.38,
+        27.52,
+        84.46,
+        27.58
+      ],
+      "center_lat": 27.55,
+      "center_lon": 84.42,
+      "monitoring_context": "Mikania micrantha riparian & grassland priority transect",
+      "series": [
+        {
+          "year": 2020,
+          "scene_id": "S2A_45RTL_20201111_1_L2A",
+          "acquired_at": "2020-11-11T05:11:11.475000Z",
+          "cloud_cover_pct": 0.16,
+          "ndvi_median": 0.8042,
+          "ndvi_p25": 0.5281,
+          "ndvi_p75": 0.8555,
+          "dense_veg_pct": 82.2,
+          "pixels_sampled": 116964
+        },
+        {
+          "year": 2022,
+          "scene_id": "S2A_45RTL_20221022_0_L2A",
+          "acquired_at": "2022-10-22T05:11:09.419000Z",
+          "cloud_cover_pct": 0.01,
+          "ndvi_median": 0.8202,
+          "ndvi_p25": 0.6246,
+          "ndvi_p75": 0.8477,
+          "dense_veg_pct": 90.9,
+          "pixels_sampled": 116964
+        },
+        {
+          "year": 2024,
+          "scene_id": "S2A_45RTL_20241021_0_L2A",
+          "acquired_at": "2024-10-21T05:11:07.403000Z",
+          "cloud_cover_pct": 2.58,
+          "ndvi_median": 0.6109,
+          "ndvi_p25": 0.4963,
+          "ndvi_p75": 0.6435,
+          "dense_veg_pct": 81.5,
+          "pixels_sampled": 116964
+        }
+      ],
+      "ndvi_change_latest_vs_earliest": -0.1933,
+      "interpretation": "Negative NDVI shift observed; could reflect clearing, senescence, or phenology (not species ID)."
+    },
+    {
+      "roi_id": "shivapuri_hills",
+      "name": "Shivapuri-Nagarjun NP Fringe",
+      "province": "Bagmati",
+      "bbox": [
+        85.34,
+        27.78,
+        85.42,
+        27.84
+      ],
+      "center_lat": 27.81,
+      "center_lon": 85.38,
+      "monitoring_context": "Ageratina adenophora mid-hill forest edge zone",
+      "series": [
+        {
+          "year": 2020,
+          "scene_id": "S2A_45RUL_20201111_1_L2A",
+          "acquired_at": "2020-11-11T05:11:07.460000Z",
+          "cloud_cover_pct": 0.0,
+          "ndvi_median": 0.7197,
+          "ndvi_p25": 0.5831,
+          "ndvi_p75": 0.8163,
+          "dense_veg_pct": 85.3,
+          "pixels_sampled": 101296
+        },
+        {
+          "year": 2022,
+          "scene_id": "S2B_45RUL_20221126_0_L2A",
+          "acquired_at": "2022-11-26T05:11:02.694000Z",
+          "cloud_cover_pct": 0.0,
+          "ndvi_median": 0.6983,
+          "ndvi_p25": 0.565,
+          "ndvi_p75": 0.7905,
+          "dense_veg_pct": 84.2,
+          "pixels_sampled": 101156
+        },
+        {
+          "year": 2024,
+          "scene_id": "S2A_45RUL_20241227_0_L2A",
+          "acquired_at": "2024-12-27T05:01:09.022000Z",
+          "cloud_cover_pct": 0.0,
+          "ndvi_median": 0.6098,
+          "ndvi_p25": 0.4833,
+          "ndvi_p75": 0.723,
+          "dense_veg_pct": 79.4,
+          "pixels_sampled": 116790
+        }
+      ],
+      "ndvi_change_latest_vs_earliest": -0.1099,
+      "interpretation": "Negative NDVI shift observed; could reflect clearing, senescence, or phenology (not species ID)."
+    },
+    {
+      "roi_id": "pokhara_annapurna",
+      "name": "Pokhara-Annapurna Foothills",
+      "province": "Gandaki",
+      "bbox": [
+        83.92,
+        28.22,
+        84.0,
+        28.28
+      ],
+      "center_lat": 28.25,
+      "center_lon": 83.96,
+      "monitoring_context": "Mid-hill mixed agricultural/forest transition zone",
+      "series": [
+        {
+          "year": 2020,
+          "scene_id": "S2A_44RQS_20201111_1_L2A",
+          "acquired_at": "2020-11-11T05:11:00.036000Z",
+          "cloud_cover_pct": 0.01,
+          "ndvi_median": 0.7084,
+          "ndvi_p25": 0.5259,
+          "ndvi_p75": 0.8126,
+          "dense_veg_pct": 79.5,
+          "pixels_sampled": 116964
+        },
+        {
+          "year": 2022,
+          "scene_id": "S2B_44RQS_20221106_0_L2A",
+          "acquired_at": "2022-11-06T05:10:54.334000Z",
+          "cloud_cover_pct": 0.78,
+          "ndvi_median": 0.7318,
+          "ndvi_p25": 0.5722,
+          "ndvi_p75": 0.8159,
+          "dense_veg_pct": 80.7,
+          "pixels_sampled": 116964
+        },
+        {
+          "year": 2024,
+          "scene_id": "S2B_44RQS_20241215_0_L2A",
+          "acquired_at": "2024-12-15T05:10:57.266000Z",
+          "cloud_cover_pct": 1.05,
+          "ndvi_median": 0.6616,
+          "ndvi_p25": 0.4816,
+          "ndvi_p75": 0.7674,
+          "dense_veg_pct": 77.1,
+          "pixels_sampled": 116964
+        }
+      ],
+      "ndvi_change_latest_vs_earliest": -0.0468,
+      "interpretation": "Negative NDVI shift observed; could reflect clearing, senescence, or phenology (not species ID)."
+    },
+    {
+      "roi_id": "koshi_tappu",
+      "name": "Koshi Tappu Wildlife Reserve",
+      "province": "Koshi",
+      "bbox": [
+        86.96,
+        26.6,
+        87.04,
+        26.68
+      ],
+      "center_lat": 26.64,
+      "center_lon": 87.0,
+      "monitoring_context": "Eastern wetland floodplain vegetation dynamics",
+      "series": [
+        {
+          "year": 2020,
+          "scene_id": "S2A_45RWK_20201108_1_L2A",
+          "acquired_at": "2020-11-08T05:01:19.640000Z",
+          "cloud_cover_pct": 0.0,
+          "ndvi_median": 0.5235,
+          "ndvi_p25": 0.4408,
+          "ndvi_p75": 0.7996,
+          "dense_veg_pct": 72.2,
+          "pixels_sampled": 116964
+        },
+        {
+          "year": 2022,
+          "scene_id": "S2A_45RVK_20221218_0_L2A",
+          "acquired_at": "2022-12-18T05:01:18.218000Z",
+          "cloud_cover_pct": 0.02,
+          "ndvi_median": 0.349,
+          "ndvi_p25": 0.2607,
+          "ndvi_p75": 0.5217,
+          "dense_veg_pct": 30.8,
+          "pixels_sampled": 116964
+        },
+        {
+          "year": 2024,
+          "scene_id": "S2A_45RWK_20241217_0_L2A",
+          "acquired_at": "2024-12-17T05:01:14.633000Z",
+          "cloud_cover_pct": 0.0,
+          "ndvi_median": 0.4701,
+          "ndvi_p25": 0.3272,
+          "ndvi_p75": 0.7487,
+          "dense_veg_pct": 53.1,
+          "pixels_sampled": 116964
+        }
+      ],
+      "ndvi_change_latest_vs_earliest": -0.0534,
+      "interpretation": "Negative NDVI shift observed; could reflect clearing, senescence, or phenology (not species ID)."
+    },
+    {
+      "roi_id": "bardiya_lowlands",
+      "name": "Bardiya NP Southern Corridor",
+      "province": "Lumbini",
+      "bbox": [
+        81.25,
+        28.34,
+        81.33,
+        28.4
+      ],
+      "center_lat": 28.37,
+      "center_lon": 81.29,
+      "monitoring_context": "Western Terai Lantana camara disturbed woodland belt",
+      "series": [
+        {
+          "year": 2020,
+          "scene_id": "S2B_44RNS_20201030_1_L2A",
+          "acquired_at": "2020-10-30T05:21:01.404000Z",
+          "cloud_cover_pct": 0.0,
+          "ndvi_median": 0.806,
+          "ndvi_p25": 0.6106,
+          "ndvi_p75": 0.8501,
+          "dense_veg_pct": 82.9,
+          "pixels_sampled": 116964
+        },
+        {
+          "year": 2022,
+          "scene_id": "S2A_44RNS_20221025_0_L2A",
+          "acquired_at": "2022-10-25T05:21:01.205000Z",
+          "cloud_cover_pct": 0.0,
+          "ndvi_median": 0.8367,
+          "ndvi_p25": 0.6747,
+          "ndvi_p75": 0.8707,
+          "dense_veg_pct": 93.2,
+          "pixels_sampled": 116964
+        },
+        {
+          "year": 2024,
+          "scene_id": "S2A_44RNS_20241213_0_L2A",
+          "acquired_at": "2024-12-13T05:20:59.045000Z",
+          "cloud_cover_pct": 0.22,
+          "ndvi_median": 0.801,
+          "ndvi_p25": 0.6281,
+          "ndvi_p75": 0.8561,
+          "dense_veg_pct": 89.3,
+          "pixels_sampled": 116964
+        }
+      ],
+      "ndvi_change_latest_vs_earliest": -0.005,
+      "interpretation": "Stable dry/post-monsoon NDVI canopy signal across compared scenes."
+    }
+  ],
+  "generated_at": "2026-12-13T09:56:37.495334+00:00"
+}

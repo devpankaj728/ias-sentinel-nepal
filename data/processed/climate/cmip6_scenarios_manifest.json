@@ -1,0 +1,155 @@
+[
+  {
+    "scenario_key": "ssp126__2011-2040",
+    "ssp": "ssp126",
+    "ssp_label": "SSP1-2.6 (Low Emissions)",
+    "period": "2011-2040",
+    "gcms_included": [
+      "GFDL-ESM4",
+      "IPSL-CM6A-LR",
+      "MRI-ESM2-0"
+    ],
+    "ensemble_file": "data/processed/climate/chelsa_ensemble_ssp126_2011-2040_aligned.npz",
+    "mean_nepal_bio1_c": 13.1,
+    "mean_nepal_delta_temp_c": 0.97,
+    "mean_nepal_bio12_mm": 2232.6,
+    "mean_nepal_delta_precip_pct": 3.47,
+    "inter_gcm_temp_spread_c": 0.145
+  },
+  {
+    "scenario_key": "ssp126__2041-2070",
+    "ssp": "ssp126",
+    "ssp_label": "SSP1-2.6 (Low Emissions)",
+    "period": "2041-2070",
+    "gcms_included": [
+      "GFDL-ESM4",
+      "IPSL-CM6A-LR",
+      "MRI-ESM2-0"
+    ],
+    "ensemble_file": "data/processed/climate/chelsa_ensemble_ssp126_2041-2070_aligned.npz",
+    "mean_nepal_bio1_c": 13.64,
+    "mean_nepal_delta_temp_c": 1.51,
+    "mean_nepal_bio12_mm": 2310.0,
+    "mean_nepal_delta_precip_pct": 7.06,
+    "inter_gcm_temp_spread_c": 0.293
+  },
+  {
+    "scenario_key": "ssp126__2071-2100",
+    "ssp": "ssp126",
+    "ssp_label": "SSP1-2.6 (Low Emissions)",
+    "period": "2071-2100",
+    "gcms_included": [
+      "GFDL-ESM4",
+      "IPSL-CM6A-LR",
+      "MRI-ESM2-0"
+    ],
+    "ensemble_file": "data/processed/climate/chelsa_ensemble_ssp126_2071-2100_aligned.npz",
+    "mean_nepal_bio1_c": 13.69,
+    "mean_nepal_delta_temp_c": 1.56,
+    "mean_nepal_bio12_mm": 2362.3,
+    "mean_nepal_delta_precip_pct": 9.49,
+    "inter_gcm_temp_spread_c": 0.281
+  },
+  {
+    "scenario_key": "ssp370__2011-2040",
+    "ssp": "ssp370",
+    "ssp_label": "SSP3-7.0 (Medium-High Emissions)",
+    "period": "2011-2040",
+    "gcms_included": [
+      "GFDL-ESM4",
+      "IPSL-CM6A-LR",
+      "MRI-ESM2-0"
+    ],
+    "ensemble_file": "data/processed/climate/chelsa_ensemble_ssp370_2011-2040_aligned.npz",
+    "mean_nepal_bio1_c": 12.96,
+    "mean_nepal_delta_temp_c": 0.82,
+    "mean_nepal_bio12_mm": 2186.7,
+    "mean_nepal_delta_precip_pct": 1.35,
+    "inter_gcm_temp_spread_c": 0.116
+  },
+  {
+    "scenario_key": "ssp370__2041-2070",
+    "ssp": "ssp370",
+    "ssp_label": "SSP3-7.0 (Medium-High Emissions)",
+    "period": "2041-2070",
+    "gcms_included": [
+      "GFDL-ESM4",
+      "IPSL-CM6A-LR",
+      "MRI-ESM2-0"
+    ],
+    "ensemble_file": "data/processed/climate/chelsa_ensemble_ssp370_2041-2070_aligned.npz",
+    "mean_nepal_bio1_c": 14.28,
+    "mean_nepal_delta_temp_c": 2.15,
+    "mean_nepal_bio12_mm": 2289.3,
+    "mean_nepal_delta_precip_pct": 6.11,
+    "inter_gcm_temp_spread_c": 0.374
+  },
+  {
+    "scenario_key": "ssp370__2071-2100",
+    "ssp": "ssp370",
+    "ssp_label": "SSP3-7.0 (Medium-High Emissions)",
+    "period": "2071-2100",
+    "gcms_included": [
+      "GFDL-ESM4",
+      "IPSL-CM6A-LR",
+      "MRI-ESM2-0"
+    ],
+    "ensemble_file": "data/processed/climate/chelsa_ensemble_ssp370_2071-2100_aligned.npz",
+    "mean_nepal_bio1_c": 15.98,
+    "mean_nepal_delta_temp_c": 3.85,
+    "mean_nepal_bio12_mm": 2479.7,
+    "mean_nepal_delta_precip_pct": 14.94,
+    "inter_gcm_temp_spread_c": 0.834
+  },
+  {
+    "scenario_key": "ssp585__2011-2040",
+    "ssp": "ssp585",
+    "ssp_label": "SSP5-8.5 (High Emissions)",
+    "period": "2011-2040",
+    "gcms_included": [
+      "GFDL-ESM4",
+      "IPSL-CM6A-LR",
+      "MRI-ESM2-0"
+    ],
+    "ensemble_file": "data/processed/climate/chelsa_ensemble_ssp585_2011-2040_aligned.npz",
+    "mean_nepal_bio1_c": 12.96,
+    "mean_nepal_delta_temp_c": 0.83,
+    "mean_nepal_bio12_mm": 2248.1,
+    "mean_nepal_delta_precip_pct": 4.2,
+    "inter_gcm_temp_spread_c": 0.126
+  },
+  {
+    "scenario_key": "ssp585__2041-2070",
+    "ssp": "ssp585",
+    "ssp_label": "SSP5-8.5 (High Emissions)",
+    "period": "2041-2070",
+    "gcms_included": [
+      "GFDL-ESM4",
+      "IPSL-CM6A-LR",
+      "MRI-ESM2-0"
+    ],
+    "ensemble_file": "data/processed/climate/chelsa_ensemble_ssp585_2041-2070_aligned.npz",
+    "mean_nepal_bio1_c": 14.72,
+    "mean_nepal_delta_temp_c": 2.59,
+    "mean_nepal_bio12_mm": 2373.3,
+    "mean_nepal_delta_precip_pct": 10.0,
+    "inter_gcm_temp_spread_c": 0.463
+  },
+  {
+    "scenario_key": "ssp585__2071-2100",
+    "ssp": "ssp585",
+    "ssp_label": "SSP5-8.5 (High Emissions)",
+    "period": "2071-2100",
+    "gcms_included": [
+      "GFDL-ESM4",
+      "IPSL-CM6A-LR",
+      "MRI-ESM2-0"
+    ],
+    "ensemble_file": "data/processed/climate/chelsa_ensemble_ssp585_2071-2100_aligned.npz",
+    "mean_nepal_bio1_c": 17.13,
+    "mean_nepal_delta_temp_c": 5.0,
+    "mean_nepal_bio12_mm": 2695.0,
+    "mean_nepal_delta_precip_pct": 24.96,
+    "inter_gcm_temp_spread_c": 1.225
+  }
+]

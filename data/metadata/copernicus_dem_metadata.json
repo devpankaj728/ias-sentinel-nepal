@@ -1,0 +1,12 @@
+{
+  "source": "Copernicus DEM GLO-30 (AWS Public COGs, overview level ~240m)",
+  "license": "Copernicus DEM License (Free & Open)",
+  "crs": "EPSG:4326",
+  "aligned_resolution_deg": 0.025,
+  "resampling_method": "bilinear from GLO-30 overview tiles",
+  "tiles_downloaded": 50,
+  "tiles_missing": 0,
+  "elevation_min_m": 47.8,
+  "elevation_max_m": 7899.6,
+  "generated_at": "2026-12-13T09:26:30.999803+00:00"
+}

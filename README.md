@@ -14,7 +14,8 @@ The SQLite database schema supports registering additional species dynamically v
 
 ## Technology Stack
 - **Backend:** Python, FastAPI, SQLAlchemy, Pydantic, SQLite, Uvicorn, Pandas, NumPy, OpenPyXL
-- **AI / ML:** PyTorch, `timm` (`PlantNet/mobilenetv4-hybrid-m-plantclef2024`), Pillow
+- **Data & Spatial:** `tifffile`, `imagecodecs`, SciPy, NumPy, Pandas, OpenPyXL
+- **AI / ML:** PyTorch, `timm` (`PlantNet/mobilenetv4-hybrid-m-plantclef2024`), Pillow, custom NumPy/SciPy SDM ensembles (`MaxEntQuadraticModel` + `BaggedTreeEnsembleSDM`)
 - **Frontend:** React, Vite, Tailwind CSS, React Router, Axios, Recharts, Leaflet / React Leaflet
 
 ## Running Locally
@@ -41,6 +42,9 @@ backend\.venv\Scripts\python.exe -u ml\prepare_image_dataset.py
 
 # Phase 3 transfer-learning training & held-out evaluation
 backend\.venv\Scripts\python.exe -u ml\train_and_evaluate.py
+
+# Phase 5 environmental/CMIP6 pipeline & spatial-CV SDM engine
+backend\.venv\Scripts\python.exe -u backend\scripts\run_phase5_pipeline.py
 ```
 
 ### 4. Run Backend Integration Tests
@@ -53,3 +57,4 @@ backend\.venv\Scripts\python.exe -m pytest backend\tests -v
 - [Data Sources & Licensing](docs/DATA_SOURCES.md)
 - [Phase Development Log](docs/PHASE_LOG.md)
 - [Phase 2 Dataset Inventory Report](data/reports/dataset_inventory_report.md)
+- [Phase 5 Technical Report](docs/PHASE5_TECHNICAL_REPORT.md)

@@ -1,0 +1,606 @@
+{
+  "districts": [
+    {
+      "grid_id": 0,
+      "district": "Saptari",
+      "province": "Madhesh",
+      "centroid_lat": 26.7413,
+      "centroid_lon": 86.3964,
+      "grid_cell_count": 182
+    },
+    {
+      "grid_id": 1,
+      "district": "Sindhupalchok",
+      "province": "Bagmati",
+      "centroid_lat": 27.903,
+      "centroid_lon": 85.7149,
+      "grid_cell_count": 367
+    },
+    {
+      "grid_id": 2,
+      "district": "Bara",
+      "province": "Madhesh",
+      "centroid_lat": 27.0829,
+      "centroid_lon": 85.0677,
+      "grid_cell_count": 172
+    },
+    {
+      "grid_id": 3,
+      "district": "Nuwakot",
+      "province": "Bagmati",
+      "centroid_lat": 27.952,
+      "centroid_lon": 85.2343,
+      "grid_cell_count": 174
+    },
+    {
+      "grid_id": 4,
+      "district": "Gorkha",
+      "province": "Gandaki",
+      "centroid_lat": 28.3091,
+      "centroid_lon": 84.7555,
+      "grid_cell_count": 552
+    },
+    {
+      "grid_id": 5,
+      "district": "Nawalparasi",
+      "province": "Gandaki",
+      "centroid_lat": 27.6656,
+      "centroid_lon": 83.9563,
+      "grid_cell_count": 317
+    },
+    {
+      "grid_id": 6,
+      "district": "Tanahu",
+      "province": "Gandaki",
+      "centroid_lat": 27.9553,
+      "centroid_lon": 84.2607,
+      "grid_cell_count": 219
+    },
+    {
+      "grid_id": 7,
+      "district": "Lamjung",
+      "province": "Gandaki",
+      "centroid_lat": 28.3354,
+      "centroid_lon": 84.4593,
+      "grid_cell_count": 254
+    },
+    {
+      "grid_id": 8,
+      "district": "Manang",
+      "province": "Gandaki",
+      "centroid_lat": 28.7664,
+      "centroid_lon": 84.2318,
+      "grid_cell_count": 344
+    },
+    {
+      "grid_id": 9,
+      "district": "Kaski",
+      "province": "Gandaki",
+      "centroid_lat": 28.4105,
+      "centroid_lon": 83.9091,
+      "grid_cell_count": 304
+    },
+    {
+      "grid_id": 10,
+      "district": "Nawalapur",
+      "province": "Lumbini",
+      "centroid_lat": 27.5775,
+      "centroid_lon": 83.3738,
+      "grid_cell_count": 192
+    },
+    {
+      "grid_id": 11,
+      "district": "Palpa",
+      "province": "Lumbini",
+      "centroid_lat": 27.883,
+      "centroid_lon": 83.6576,
+      "grid_cell_count": 216
+    },
+    {
+      "grid_id": 12,
+      "district": "Synagja",
+      "province": "Gandaki",
+      "centroid_lat": 28.0494,
+      "centroid_lon": 83.7845,
+      "grid_cell_count": 173
+    },
+    {
+      "grid_id": 13,
+      "district": "Kapilbastu",
+      "province": "Lumbini",
+      "centroid_lat": 27.6593,
+      "centroid_lon": 82.9967,
+      "grid_cell_count": 250
+    },
+    {
+      "grid_id": 14,
+      "district": "Arghakhanchi",
+      "province": "Lumbini",
+      "centroid_lat": 27.9421,
+      "centroid_lon": 83.0425,
+      "grid_cell_count": 169
+    },
+    {
+      "grid_id": 15,
+      "district": "Parbat",
+      "province": "Gandaki",
+      "centroid_lat": 28.2606,
+      "centroid_lon": 83.6658,
+      "grid_cell_count": 78
+    },
+    {
+      "grid_id": 16,
+      "district": "Gulmi",
+      "province": "Lumbini",
+      "centroid_lat": 28.1221,
+      "centroid_lon": 83.3109,
+      "grid_cell_count": 180
+    },
+    {
+      "grid_id": 17,
+      "district": "Baglung",
+      "province": "Gandaki",
+      "centroid_lat": 28.3899,
+      "centroid_lon": 83.2837,
+      "grid_cell_count": 275
+    },
+    {
+      "grid_id": 18,
+      "district": "Myagdi",
+      "province": "Gandaki",
+      "centroid_lat": 28.5811,
+      "centroid_lon": 83.4969,
+      "grid_cell_count": 336
+    },
+    {
+      "grid_id": 19,
+      "district": "Mustang",
+      "province": "Gandaki",
+      "centroid_lat": 29.0156,
+      "centroid_lon": 83.865,
+      "grid_cell_count": 511
+    },
+    {
+      "grid_id": 20,
+      "district": "Dang",
+      "province": "Lumbini",
+      "centroid_lat": 27.9733,
+      "centroid_lon": 82.4169,
+      "grid_cell_count": 423
+    },
+    {
+      "grid_id": 21,
+      "district": "Pyuthan",
+      "province": "Lumbini",
+      "centroid_lat": 28.144,
+      "centroid_lon": 82.8633,
+      "grid_cell_count": 199
+    },
+    {
+      "grid_id": 22,
+      "district": "Rolpa",
+      "province": "Lumbini",
+      "centroid_lat": 28.3076,
+      "centroid_lon": 82.5985,
+      "grid_cell_count": 286
+    },
+    {
+      "grid_id": 23,
+      "district": "Dolpa",
+      "province": "Karnali",
+      "centroid_lat": 29.2058,
+      "centroid_lon": 83.0431,
+      "grid_cell_count": 1215
+    },
+    {
+      "grid_id": 24,
+      "district": "Rukum_E",
+      "province": "Lumbini",
+      "centroid_lat": 28.748,
+      "centroid_lon": 82.7163,
+      "grid_cell_count": 435
+    },
+    {
+      "grid_id": 25,
+      "district": "Banke",
+      "province": "Lumbini",
+      "centroid_lat": 28.1043,
+      "centroid_lon": 81.8153,
+      "grid_cell_count": 287
+    },
+    {
+      "grid_id": 26,
+      "district": "Salyan",
+      "province": "Karnali",
+      "centroid_lat": 28.4064,
+      "centroid_lon": 82.0887,
+      "grid_cell_count": 287
+    },
+    {
+      "grid_id": 27,
+      "district": "Bardiya",
+      "province": "Lumbini",
+      "centroid_lat": 28.4129,
+      "centroid_lon": 81.4348,
+      "grid_cell_count": 293
+    },
+    {
+      "grid_id": 28,
+      "district": "Surkhet",
+      "province": "Karnali",
+      "centroid_lat": 28.7113,
+      "centroid_lon": 81.5566,
+      "grid_cell_count": 370
+    },
+    {
+      "grid_id": 29,
+      "district": "Rukum_W",
+      "province": "Karnali",
+      "centroid_lat": 28.9124,
+      "centroid_lon": 82.1422,
+      "grid_cell_count": 326
+    },
+    {
+      "grid_id": 30,
+      "district": "Jajarkot",
+      "province": "Karnali",
+      "centroid_lat": 28.92,
+      "centroid_lon": 81.7051,
+      "grid_cell_count": 213
+    },
+    {
+      "grid_id": 31,
+      "district": "Jumla",
+      "province": "Karnali",
+      "centroid_lat": 29.3233,
+      "centroid_lon": 82.2423,
+      "grid_cell_count": 371
+    },
+    {
+      "grid_id": 32,
+      "district": "Mugu",
+      "province": "Karnali",
+      "centroid_lat": 29.6633,
+      "centroid_lon": 82.3662,
+      "grid_cell_count": 499
+    },
+    {
+      "grid_id": 33,
+      "district": "Kalikot",
+      "province": "Karnali",
+      "centroid_lat": 29.1872,
+      "centroid_lon": 81.7741,
+      "grid_cell_count": 251
+    },
+    {
+      "grid_id": 34,
+      "district": "Achham",
+      "province": "Sudurpashchim",
+      "centroid_lat": 29.0607,
+      "centroid_lon": 81.3444,
+      "grid_cell_count": 251
+    },
+    {
+      "grid_id": 35,
+      "district": "Kailali",
+      "province": "Sudurpashchim",
+      "centroid_lat": 28.7371,
+      "centroid_lon": 80.841,
+      "grid_cell_count": 469
+    },
+    {
+      "grid_id": 36,
+      "district": "Humla",
+      "province": "Karnali",
+      "centroid_lat": 30.094,
+      "centroid_lon": 81.8698,
+      "grid_cell_count": 890
+    },
+    {
+      "grid_id": 37,
+      "district": "Baijura",
+      "province": "Sudurpashchim",
+      "centroid_lat": 29.6177,
+      "centroid_lon": 81.5663,
+      "grid_cell_count": 340
+    },
+    {
+      "grid_id": 38,
+      "district": "Kanchanpur",
+      "province": "Sudurpashchim",
+      "centroid_lat": 28.8974,
+      "centroid_lon": 80.3574,
+      "grid_cell_count": 249
+    },
+    {
+      "grid_id": 39,
+      "district": "Doti",
+      "province": "Sudurpashchim",
+      "centroid_lat": 29.196,
+      "centroid_lon": 80.8986,
+      "grid_cell_count": 302
+    },
+    {
+      "grid_id": 40,
+      "district": "Dadeidhura",
+      "province": "Sudurpashchim",
+      "centroid_lat": 29.2145,
+      "centroid_lon": 80.4678,
+      "grid_cell_count": 222
+    },
+    {
+      "grid_id": 41,
+      "district": "Bajhang",
+      "province": "Sudurpashchim",
+      "centroid_lat": 29.7159,
+      "centroid_lon": 81.155,
+      "grid_cell_count": 529
+    },
+    {
+      "grid_id": 42,
+      "district": "Baitadi",
+      "province": "Sudurpashchim",
+      "centroid_lat": 29.4979,
+      "centroid_lon": 80.5956,
+      "grid_cell_count": 229
+    },
+    {
+      "grid_id": 43,
+      "district": "Darchula",
+      "province": "Sudurpashchim",
+      "centroid_lat": 29.8776,
+      "centroid_lon": 80.7131,
+      "grid_cell_count": 351
+    },
+    {
+      "grid_id": 44,
+      "district": "Chitawan",
+      "province": "Bagmati",
+      "centroid_lat": 27.6018,
+      "centroid_lon": 84.4448,
+      "grid_cell_count": 306
+    },
+    {
+      "grid_id": 45,
+      "district": "Bara",
+      "province": "Madhesh",
+      "centroid_lat": 27.2371,
+      "centroid_lon": 84.7131,
+      "grid_cell_count": 208
+    },
+    {
+      "grid_id": 46,
+      "district": "Dhading",
+      "province": "Bagmati",
+      "centroid_lat": 27.9087,
+      "centroid_lon": 84.9455,
+      "grid_cell_count": 269
+    },
+    {
+      "grid_id": 47,
+      "district": "Rasuwa",
+      "province": "Bagmati",
+      "centroid_lat": 28.1404,
+      "centroid_lon": 85.3473,
+      "grid_cell_count": 205
+    },
+    {
+      "grid_id": 48,
+      "district": "Kathmandu",
+      "province": "Bagmati",
+      "centroid_lat": 27.7257,
+      "centroid_lon": 85.3187,
+      "grid_cell_count": 63
+    },
+    {
+      "grid_id": 49,
+      "district": "Makawanpur",
+      "province": "Bagmati",
+      "centroid_lat": 27.5619,
+      "centroid_lon": 84.9365,
+      "grid_cell_count": 375
+    },
+    {
+      "grid_id": 50,
+      "district": "Lalitpur",
+      "province": "Bagmati",
+      "centroid_lat": 27.5495,
+      "centroid_lon": 85.3072,
+      "grid_cell_count": 53
+    },
+    {
+      "grid_id": 51,
+      "district": "Bhaktapur",
+      "province": "Bagmati",
+      "centroid_lat": 27.6641,
+      "centroid_lon": 85.3984,
+      "grid_cell_count": 14
+    },
+    {
+      "grid_id": 52,
+      "district": "Rautahat",
+      "province": "Madhesh",
+      "centroid_lat": 27.0023,
+      "centroid_lon": 85.2375,
+      "grid_cell_count": 168
+    },
+    {
+      "grid_id": 53,
+      "district": "Kabherepalanchok",
+      "province": "Bagmati",
+      "centroid_lat": 27.5622,
+      "centroid_lon": 85.6101,
+      "grid_cell_count": 197
+    },
+    {
+      "grid_id": 54,
+      "district": "Sarlahi",
+      "province": "Madhesh",
+      "centroid_lat": 26.9819,
+      "centroid_lon": 85.5413,
+      "grid_cell_count": 176
+    },
+    {
+      "grid_id": 55,
+      "district": "Sindhuli",
+      "province": "Bagmati",
+      "centroid_lat": 27.1888,
+      "centroid_lon": 85.9329,
+      "grid_cell_count": 366
+    },
+    {
+      "grid_id": 56,
+      "district": "Mahottari",
+      "province": "Madhesh",
+      "centroid_lat": 26.8963,
+      "centroid_lon": 85.8211,
+      "grid_cell_count": 149
+    },
+    {
+      "grid_id": 57,
+      "district": "Dhanusha",
+      "province": "Madhesh",
+      "centroid_lat": 26.8042,
+      "centroid_lon": 85.9902,
+      "grid_cell_count": 165
+    },
+    {
+      "grid_id": 58,
+      "district": "Ramechhap",
+      "province": "Bagmati",
+      "centroid_lat": 27.5446,
+      "centroid_lon": 86.1732,
+      "grid_cell_count": 212
+    },
+    {
+      "grid_id": 59,
+      "district": "Dolakha",
+      "province": "Bagmati",
+      "centroid_lat": 27.8158,
+      "centroid_lon": 86.1791,
+      "grid_cell_count": 324
+    },
+    {
+      "grid_id": 60,
+      "district": "Solukhumbu",
+      "province": "Koshi",
+      "centroid_lat": 27.7317,
+      "centroid_lon": 86.6441,
+      "grid_cell_count": 505
+    },
+    {
+      "grid_id": 61,
+      "district": "Sankhuwasabha",
+      "province": "Koshi",
+      "centroid_lat": 27.6114,
+      "centroid_lon": 87.2539,
+      "grid_cell_count": 519
+    },
+    {
+      "grid_id": 62,
+      "district": "Okhaldhunga",
+      "province": "Koshi",
+      "centroid_lat": 27.3073,
+      "centroid_lon": 86.4328,
+      "grid_cell_count": 153
+    },
+    {
+      "grid_id": 63,
+      "district": "Saptari",
+      "province": "Madhesh",
+      "centroid_lat": 26.6532,
+      "centroid_lon": 86.6668,
+      "grid_cell_count": 188
+    },
+    {
+      "grid_id": 64,
+      "district": "Udayapur",
+      "province": "Koshi",
+      "centroid_lat": 26.9062,
+      "centroid_lon": 86.655,
+      "grid_cell_count": 291
+    },
+    {
+      "grid_id": 65,
+      "district": "Khotang",
+      "province": "Koshi",
+      "centroid_lat": 27.1564,
+      "centroid_lon": 86.7357,
+      "grid_cell_count": 233
+    },
+    {
+      "grid_id": 66,
+      "district": "Bhojpur",
+      "province": "Koshi",
+      "centroid_lat": 27.1875,
+      "centroid_lon": 87.0719,
+      "grid_cell_count": 219
+    },
+    {
+      "grid_id": 67,
+      "district": "Taplejung",
+      "province": "Koshi",
+      "centroid_lat": 27.5712,
+      "centroid_lon": 87.7994,
+      "grid_cell_count": 516
+    },
+    {
+      "grid_id": 68,
+      "district": "Sunsari",
+      "province": "Koshi",
+      "centroid_lat": 26.6235,
+      "centroid_lon": 87.1577,
+      "grid_cell_count": 185
+    },
+    {
+      "grid_id": 69,
+      "district": "Dhankuta",
+      "province": "Koshi",
+      "centroid_lat": 26.9675,
+      "centroid_lon": 87.3348,
+      "grid_cell_count": 130
+    },
+    {
+      "grid_id": 70,
+      "district": "Morang",
+      "province": "Koshi",
+      "centroid_lat": 26.5879,
+      "centroid_lon": 87.434,
+      "grid_cell_count": 261
+    },
+    {
+      "grid_id": 71,
+      "district": "Terhathum",
+      "province": "Koshi",
+      "centroid_lat": 27.165,
+      "centroid_lon": 87.5622,
+      "grid_cell_count": 103
+    },
+    {
+      "grid_id": 72,
+      "district": "Panchthar",
+      "province": "Koshi",
+      "centroid_lat": 27.1146,
+      "centroid_lon": 87.7763,
+      "grid_cell_count": 162
+    },
+    {
+      "grid_id": 73,
+      "district": "Ilam",
+      "province": "Koshi",
+      "centroid_lat": 26.8797,
+      "centroid_lon": 87.882,
+      "grid_cell_count": 238
+    },
+    {
+      "grid_id": 74,
+      "district": "Jhapa",
+      "province": "Koshi",
+      "centroid_lat": 26.5852,
+      "centroid_lon": 87.9113,
+      "grid_cell_count": 181
+    }
+  ],
+  "crs": "EPSG:4326",
+  "resolution_deg": 0.025
+}

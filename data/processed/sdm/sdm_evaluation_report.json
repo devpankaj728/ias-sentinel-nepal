@@ -1,0 +1,1014 @@
+{
+  "disclaimer": "Experimental habitat-suitability analysis based on available environmental and occurrence data. Results do not represent confirmed species presence or validated invasion probability.",
+  "generated_at": "2026-12-13T10:03:31.857646+00:00",
+  "species_models": [
+    {
+      "species_id": 1,
+      "slug": "ageratina-adenophora",
+      "common_name": "Banmara (Crofton weed)",
+      "scientific_name": "Ageratina adenophora",
+      "raw_nepal_verified_records": 146,
+      "spatially_thinned_presence_cells": 89,
+      "background_cells_count": 1182,
+      "background_method": "50% Target-Group Effort Weighted + 50% Spatially Stratified Nepal Background",
+      "model_architecture": "Ensemble Mean (50% MaxEnt Quadratic L2 Logistic + 50% Bagged Gini Decision Tree RF)",
+      "spatial_cv_folds": "4 Longitudinal Spatial Blocks (<81.8E, 81.8-83.6E, 83.6-85.8E, >=85.8E)",
+      "spatial_cv_metrics": {
+        "auc": 0.7304,
+        "max_tss": 0.3996,
+        "threshold": 0.4,
+        "sensitivity": 0.7753,
+        "specificity": 0.6244,
+        "omission_rate": 0.2247
+      },
+      "maxent_spatial_cv_metrics": {
+        "auc": 0.6971,
+        "max_tss": 0.3465,
+        "threshold": 0.34,
+        "sensitivity": 0.7416,
+        "specificity": 0.6049,
+        "omission_rate": 0.2584
+      },
+      "rf_spatial_cv_metrics": {
+        "auc": 0.7575,
+        "max_tss": 0.4508,
+        "threshold": 0.42,
+        "sensitivity": 0.8315,
+        "specificity": 0.6193,
+        "omission_rate": 0.1685
+      },
+      "random_cv_metrics": {
+        "auc": 0.795,
+        "max_tss": 0.4589,
+        "threshold": 0.49,
+        "sensitivity": 0.7753,
+        "specificity": 0.6836,
+        "omission_rate": 0.2247
+      },
+      "validation_quality": "moderate",
+      "suitability_threshold": 0.4,
+      "mean_baseline_uncertainty": 0.197,
+      "feature_importance": [
+        {
+          "code": "bio5",
+          "label": "Max Temp Warmest Month",
+          "unit": "degC",
+          "dynamic_in_cmip6": true,
+          "importance_pct": 35.32,
+          "auc_drop": 0.0936
+        },
+        {
+          "code": "bio4",
+          "label": "Temperature Seasonality",
+          "unit": "SD*100",
+          "dynamic_in_cmip6": true,
+          "importance_pct": 23.17,
+          "auc_drop": 0.0614
+        },
+        {
+          "code": "elevation_m",
+          "label": "Elevation (Copernicus DEM)",
+          "unit": "m",
+          "dynamic_in_cmip6": false,
+          "importance_pct": 9.4,
+          "auc_drop": 0.0249
+        },
+        {
+          "code": "log_dist_road",
+          "label": "Log Distance to Major Road",
+          "unit": "log(1+km)",
+          "dynamic_in_cmip6": false,
+          "importance_pct": 7.17,
+          "auc_drop": 0.019
+        },
+        {
+          "code": "bio6",
+          "label": "Min Temp Coldest Month",
+          "unit": "degC",
+          "dynamic_in_cmip6": true,
+          "importance_pct": 6.45,
+          "auc_drop": 0.0171
+        },
+        {
+          "code": "bio15",
+          "label": "Precipitation Seasonality",
+          "unit": "%",
+          "dynamic_in_cmip6": true,
+          "importance_pct": 6.08,
+          "auc_drop": 0.0161
+        },
+        {
+          "code": "bio12",
+          "label": "Annual Precipitation",
+          "unit": "mm/yr",
+          "dynamic_in_cmip6": true,
+          "importance_pct": 4.64,
+          "auc_drop": 0.0123
+        },
+        {
+          "code": "bio1",
+          "label": "Annual Mean Temperature",
+          "unit": "degC",
+          "dynamic_in_cmip6": true,
+          "importance_pct": 4.34,
+          "auc_drop": 0.0115
+        },
+        {
+          "code": "log_dist_river",
+          "label": "Log Distance to Named River",
+          "unit": "log(1+km)",
+          "dynamic_in_cmip6": false,
+          "importance_pct": 2.94,
+          "auc_drop": 0.0078
+        },
+        {
+          "code": "slope_deg",
+          "label": "Terrain Slope",
+          "unit": "deg",
+          "dynamic_in_cmip6": false,
+          "importance_pct": 0.49,
+          "auc_drop": 0.0013
+        }
+      ],
+      "assumptions_and_limitations": [
+        "Background cells represent unconfirmed environmental background rather than proven species absence.",
+        "Elevation, terrain slope, and distance to roads/rivers are held constant across CMIP6 future horizons.",
+        "Road/river proximity acts as an anthropogenic disturbance proxy and does not represent validated dispersal dynamics.",
+        "Land cover (ESA WorldCover) excluded if unavailable, and spatial resolution (0.025 deg ~2.7 km) smooths narrow canyon microclimates.",
+        "Occurrence counts in Nepal reflect strong sampling concentration near Kathmandu, Pokhara, and major corridors."
+      ],
+      "scenario_stats": {
+        "ssp126__2011-2040": {
+          "scenario_key": "ssp126__2011-2040",
+          "ssp": "ssp126",
+          "ssp_label": "SSP1-2.6 (Low Emissions)",
+          "period": "2011-2040",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.3003,
+          "mean_future_suitability": 0.2818,
+          "mean_suitability_change": -0.0185,
+          "pct_nepal_currently_suitable": 38.1,
+          "pct_nepal_future_suitable": 34.82,
+          "pct_nepal_remaining_suitable": 24.91,
+          "pct_nepal_potentially_newly_suitable": 1.15,
+          "pct_nepal_decreasing_suitability": 28.43,
+          "mean_uncertainty": 0.204,
+          "mean_temp_change_c": 0.97,
+          "mean_precip_change_pct": 3.47
+        },
+        "ssp126__2041-2070": {
+          "scenario_key": "ssp126__2041-2070",
+          "ssp": "ssp126",
+          "ssp_label": "SSP1-2.6 (Low Emissions)",
+          "period": "2041-2070",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.3003,
+          "mean_future_suitability": 0.2734,
+          "mean_suitability_change": -0.027,
+          "pct_nepal_currently_suitable": 38.1,
+          "pct_nepal_future_suitable": 33.34,
+          "pct_nepal_remaining_suitable": 20.59,
+          "pct_nepal_potentially_newly_suitable": 1.57,
+          "pct_nepal_decreasing_suitability": 36.81,
+          "mean_uncertainty": 0.213,
+          "mean_temp_change_c": 1.51,
+          "mean_precip_change_pct": 7.06
+        },
+        "ssp126__2071-2100": {
+          "scenario_key": "ssp126__2071-2100",
+          "ssp": "ssp126",
+          "ssp_label": "SSP1-2.6 (Low Emissions)",
+          "period": "2071-2100",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.3003,
+          "mean_future_suitability": 0.274,
+          "mean_suitability_change": -0.0263,
+          "pct_nepal_currently_suitable": 38.1,
+          "pct_nepal_future_suitable": 33.35,
+          "pct_nepal_remaining_suitable": 21.09,
+          "pct_nepal_potentially_newly_suitable": 1.73,
+          "pct_nepal_decreasing_suitability": 36.61,
+          "mean_uncertainty": 0.213,
+          "mean_temp_change_c": 1.56,
+          "mean_precip_change_pct": 9.49
+        },
+        "ssp370__2011-2040": {
+          "scenario_key": "ssp370__2011-2040",
+          "ssp": "ssp370",
+          "ssp_label": "SSP3-7.0 (Medium-High Emissions)",
+          "period": "2011-2040",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.3003,
+          "mean_future_suitability": 0.2844,
+          "mean_suitability_change": -0.0159,
+          "pct_nepal_currently_suitable": 38.1,
+          "pct_nepal_future_suitable": 35.5,
+          "pct_nepal_remaining_suitable": 27.67,
+          "pct_nepal_potentially_newly_suitable": 0.83,
+          "pct_nepal_decreasing_suitability": 20.96,
+          "mean_uncertainty": 0.201,
+          "mean_temp_change_c": 0.82,
+          "mean_precip_change_pct": 1.35
+        },
+        "ssp370__2041-2070": {
+          "scenario_key": "ssp370__2041-2070",
+          "ssp": "ssp370",
+          "ssp_label": "SSP3-7.0 (Medium-High Emissions)",
+          "period": "2041-2070",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.3003,
+          "mean_future_suitability": 0.2512,
+          "mean_suitability_change": -0.0491,
+          "pct_nepal_currently_suitable": 38.1,
+          "pct_nepal_future_suitable": 29.99,
+          "pct_nepal_remaining_suitable": 14.07,
+          "pct_nepal_potentially_newly_suitable": 2.57,
+          "pct_nepal_decreasing_suitability": 46.64,
+          "mean_uncertainty": 0.219,
+          "mean_temp_change_c": 2.15,
+          "mean_precip_change_pct": 6.11
+        },
+        "ssp370__2071-2100": {
+          "scenario_key": "ssp370__2071-2100",
+          "ssp": "ssp370",
+          "ssp_label": "SSP3-7.0 (Medium-High Emissions)",
+          "period": "2071-2100",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.3003,
+          "mean_future_suitability": 0.2347,
+          "mean_suitability_change": -0.0656,
+          "pct_nepal_currently_suitable": 38.1,
+          "pct_nepal_future_suitable": 26.93,
+          "pct_nepal_remaining_suitable": 11.18,
+          "pct_nepal_potentially_newly_suitable": 5.2,
+          "pct_nepal_decreasing_suitability": 51.49,
+          "mean_uncertainty": 0.254,
+          "mean_temp_change_c": 3.85,
+          "mean_precip_change_pct": 14.94
+        },
+        "ssp585__2011-2040": {
+          "scenario_key": "ssp585__2011-2040",
+          "ssp": "ssp585",
+          "ssp_label": "SSP5-8.5 (High Emissions)",
+          "period": "2011-2040",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.3003,
+          "mean_future_suitability": 0.2846,
+          "mean_suitability_change": -0.0158,
+          "pct_nepal_currently_suitable": 38.1,
+          "pct_nepal_future_suitable": 35.38,
+          "pct_nepal_remaining_suitable": 26.77,
+          "pct_nepal_potentially_newly_suitable": 1.03,
+          "pct_nepal_decreasing_suitability": 22.13,
+          "mean_uncertainty": 0.203,
+          "mean_temp_change_c": 0.83,
+          "mean_precip_change_pct": 4.2
+        },
+        "ssp585__2041-2070": {
+          "scenario_key": "ssp585__2041-2070",
+          "ssp": "ssp585",
+          "ssp_label": "SSP5-8.5 (High Emissions)",
+          "period": "2041-2070",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.3003,
+          "mean_future_suitability": 0.2486,
+          "mean_suitability_change": -0.0518,
+          "pct_nepal_currently_suitable": 38.1,
+          "pct_nepal_future_suitable": 29.26,
+          "pct_nepal_remaining_suitable": 13.79,
+          "pct_nepal_potentially_newly_suitable": 3.3,
+          "pct_nepal_decreasing_suitability": 47.94,
+          "mean_uncertainty": 0.227,
+          "mean_temp_change_c": 2.59,
+          "mean_precip_change_pct": 10.0
+        },
+        "ssp585__2071-2100": {
+          "scenario_key": "ssp585__2071-2100",
+          "ssp": "ssp585",
+          "ssp_label": "SSP5-8.5 (High Emissions)",
+          "period": "2071-2100",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.3003,
+          "mean_future_suitability": 0.2164,
+          "mean_suitability_change": -0.084,
+          "pct_nepal_currently_suitable": 38.1,
+          "pct_nepal_future_suitable": 22.69,
+          "pct_nepal_remaining_suitable": 8.75,
+          "pct_nepal_potentially_newly_suitable": 6.26,
+          "pct_nepal_decreasing_suitability": 54.15,
+          "mean_uncertainty": 0.291,
+          "mean_temp_change_c": 5.0,
+          "mean_precip_change_pct": 24.96
+        }
+      }
+    },
+    {
+      "species_id": 2,
+      "slug": "mikania-micrantha",
+      "common_name": "Mikania (Mile-a-minute weed)",
+      "scientific_name": "Mikania micrantha",
+      "raw_nepal_verified_records": 104,
+      "spatially_thinned_presence_cells": 71,
+      "background_cells_count": 1181,
+      "background_method": "50% Target-Group Effort Weighted + 50% Spatially Stratified Nepal Background",
+      "model_architecture": "Ensemble Mean (50% MaxEnt Quadratic L2 Logistic + 50% Bagged Gini Decision Tree RF)",
+      "spatial_cv_folds": "4 Longitudinal Spatial Blocks (<81.8E, 81.8-83.6E, 83.6-85.8E, >=85.8E)",
+      "spatial_cv_metrics": {
+        "auc": 0.8022,
+        "max_tss": 0.6311,
+        "threshold": 0.25,
+        "sensitivity": 0.9859,
+        "specificity": 0.6452,
+        "omission_rate": 0.0141
+      },
+      "maxent_spatial_cv_metrics": {
+        "auc": 0.7745,
+        "max_tss": 0.5587,
+        "threshold": 0.15,
+        "sensitivity": 0.9296,
+        "specificity": 0.6291,
+        "omission_rate": 0.0704
+      },
+      "rf_spatial_cv_metrics": {
+        "auc": 0.8203,
+        "max_tss": 0.6623,
+        "threshold": 0.37,
+        "sensitivity": 0.9859,
+        "specificity": 0.6764,
+        "omission_rate": 0.0141
+      },
+      "random_cv_metrics": {
+        "auc": 0.9094,
+        "max_tss": 0.6943,
+        "threshold": 0.6,
+        "sensitivity": 0.8873,
+        "specificity": 0.8069,
+        "omission_rate": 0.1127
+      },
+      "validation_quality": "strong",
+      "suitability_threshold": 0.35,
+      "mean_baseline_uncertainty": 0.316,
+      "feature_importance": [
+        {
+          "code": "bio4",
+          "label": "Temperature Seasonality",
+          "unit": "SD*100",
+          "dynamic_in_cmip6": true,
+          "importance_pct": 18.65,
+          "auc_drop": 0.0551
+        },
+        {
+          "code": "bio6",
+          "label": "Min Temp Coldest Month",
+          "unit": "degC",
+          "dynamic_in_cmip6": true,
+          "importance_pct": 17.09,
+          "auc_drop": 0.0505
+        },
+        {
+          "code": "bio1",
+          "label": "Annual Mean Temperature",
+          "unit": "degC",
+          "dynamic_in_cmip6": true,
+          "importance_pct": 14.62,
+          "auc_drop": 0.0432
+        },
+        {
+          "code": "bio5",
+          "label": "Max Temp Warmest Month",
+          "unit": "degC",
+          "dynamic_in_cmip6": true,
+          "importance_pct": 12.62,
+          "auc_drop": 0.0373
+        },
+        {
+          "code": "elevation_m",
+          "label": "Elevation (Copernicus DEM)",
+          "unit": "m",
+          "dynamic_in_cmip6": false,
+          "importance_pct": 9.54,
+          "auc_drop": 0.0282
+        },
+        {
+          "code": "log_dist_river",
+          "label": "Log Distance to Named River",
+          "unit": "log(1+km)",
+          "dynamic_in_cmip6": false,
+          "importance_pct": 7.58,
+          "auc_drop": 0.0224
+        },
+        {
+          "code": "slope_deg",
+          "label": "Terrain Slope",
+          "unit": "deg",
+          "dynamic_in_cmip6": false,
+          "importance_pct": 7.28,
+          "auc_drop": 0.0215
+        },
+        {
+          "code": "bio15",
+          "label": "Precipitation Seasonality",
+          "unit": "%",
+          "dynamic_in_cmip6": true,
+          "importance_pct": 6.7,
+          "auc_drop": 0.0198
+        },
+        {
+          "code": "bio12",
+          "label": "Annual Precipitation",
+          "unit": "mm/yr",
+          "dynamic_in_cmip6": true,
+          "importance_pct": 4.94,
+          "auc_drop": 0.0146
+        },
+        {
+          "code": "log_dist_road",
+          "label": "Log Distance to Major Road",
+          "unit": "log(1+km)",
+          "dynamic_in_cmip6": false,
+          "importance_pct": 0.98,
+          "auc_drop": 0.0029
+        }
+      ],
+      "assumptions_and_limitations": [
+        "Background cells represent unconfirmed environmental background rather than proven species absence.",
+        "Elevation, terrain slope, and distance to roads/rivers are held constant across CMIP6 future horizons.",
+        "Road/river proximity acts as an anthropogenic disturbance proxy and does not represent validated dispersal dynamics.",
+        "Land cover (ESA WorldCover) excluded if unavailable, and spatial resolution (0.025 deg ~2.7 km) smooths narrow canyon microclimates.",
+        "Occurrence counts in Nepal reflect strong sampling concentration near Kathmandu, Pokhara, and major corridors."
+      ],
+      "scenario_stats": {
+        "ssp126__2011-2040": {
+          "scenario_key": "ssp126__2011-2040",
+          "ssp": "ssp126",
+          "ssp_label": "SSP1-2.6 (Low Emissions)",
+          "period": "2011-2040",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.198,
+          "mean_future_suitability": 0.2057,
+          "mean_suitability_change": 0.0078,
+          "pct_nepal_currently_suitable": 28.14,
+          "pct_nepal_future_suitable": 29.5,
+          "pct_nepal_remaining_suitable": 25.57,
+          "pct_nepal_potentially_newly_suitable": 1.14,
+          "pct_nepal_decreasing_suitability": 2.45,
+          "mean_uncertainty": 0.331,
+          "mean_temp_change_c": 0.97,
+          "mean_precip_change_pct": 3.47
+        },
+        "ssp126__2041-2070": {
+          "scenario_key": "ssp126__2041-2070",
+          "ssp": "ssp126",
+          "ssp_label": "SSP1-2.6 (Low Emissions)",
+          "period": "2041-2070",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.198,
+          "mean_future_suitability": 0.228,
+          "mean_suitability_change": 0.0301,
+          "pct_nepal_currently_suitable": 28.14,
+          "pct_nepal_future_suitable": 32.14,
+          "pct_nepal_remaining_suitable": 27.22,
+          "pct_nepal_potentially_newly_suitable": 3.92,
+          "pct_nepal_decreasing_suitability": 0.91,
+          "mean_uncertainty": 0.341,
+          "mean_temp_change_c": 1.51,
+          "mean_precip_change_pct": 7.06
+        },
+        "ssp126__2071-2100": {
+          "scenario_key": "ssp126__2071-2100",
+          "ssp": "ssp126",
+          "ssp_label": "SSP1-2.6 (Low Emissions)",
+          "period": "2071-2100",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.198,
+          "mean_future_suitability": 0.228,
+          "mean_suitability_change": 0.0301,
+          "pct_nepal_currently_suitable": 28.14,
+          "pct_nepal_future_suitable": 31.63,
+          "pct_nepal_remaining_suitable": 26.08,
+          "pct_nepal_potentially_newly_suitable": 3.54,
+          "pct_nepal_decreasing_suitability": 2.03,
+          "mean_uncertainty": 0.346,
+          "mean_temp_change_c": 1.56,
+          "mean_precip_change_pct": 9.49
+        },
+        "ssp370__2011-2040": {
+          "scenario_key": "ssp370__2011-2040",
+          "ssp": "ssp370",
+          "ssp_label": "SSP3-7.0 (Medium-High Emissions)",
+          "period": "2011-2040",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.198,
+          "mean_future_suitability": 0.214,
+          "mean_suitability_change": 0.0161,
+          "pct_nepal_currently_suitable": 28.14,
+          "pct_nepal_future_suitable": 30.76,
+          "pct_nepal_remaining_suitable": 26.58,
+          "pct_nepal_potentially_newly_suitable": 2.27,
+          "pct_nepal_decreasing_suitability": 1.56,
+          "mean_uncertainty": 0.327,
+          "mean_temp_change_c": 0.82,
+          "mean_precip_change_pct": 1.35
+        },
+        "ssp370__2041-2070": {
+          "scenario_key": "ssp370__2041-2070",
+          "ssp": "ssp370",
+          "ssp_label": "SSP3-7.0 (Medium-High Emissions)",
+          "period": "2041-2070",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.198,
+          "mean_future_suitability": 0.2451,
+          "mean_suitability_change": 0.0472,
+          "pct_nepal_currently_suitable": 28.14,
+          "pct_nepal_future_suitable": 34.32,
+          "pct_nepal_remaining_suitable": 26.17,
+          "pct_nepal_potentially_newly_suitable": 6.14,
+          "pct_nepal_decreasing_suitability": 1.97,
+          "mean_uncertainty": 0.349,
+          "mean_temp_change_c": 2.15,
+          "mean_precip_change_pct": 6.11
+        },
+        "ssp370__2071-2100": {
+          "scenario_key": "ssp370__2071-2100",
+          "ssp": "ssp370",
+          "ssp_label": "SSP3-7.0 (Medium-High Emissions)",
+          "period": "2071-2100",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.198,
+          "mean_future_suitability": 0.2746,
+          "mean_suitability_change": 0.0766,
+          "pct_nepal_currently_suitable": 28.14,
+          "pct_nepal_future_suitable": 37.39,
+          "pct_nepal_remaining_suitable": 27.3,
+          "pct_nepal_potentially_newly_suitable": 9.25,
+          "pct_nepal_decreasing_suitability": 0.83,
+          "mean_uncertainty": 0.392,
+          "mean_temp_change_c": 3.85,
+          "mean_precip_change_pct": 14.94
+        },
+        "ssp585__2011-2040": {
+          "scenario_key": "ssp585__2011-2040",
+          "ssp": "ssp585",
+          "ssp_label": "SSP5-8.5 (High Emissions)",
+          "period": "2011-2040",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.198,
+          "mean_future_suitability": 0.2038,
+          "mean_suitability_change": 0.0058,
+          "pct_nepal_currently_suitable": 28.14,
+          "pct_nepal_future_suitable": 29.59,
+          "pct_nepal_remaining_suitable": 24.02,
+          "pct_nepal_potentially_newly_suitable": 1.29,
+          "pct_nepal_decreasing_suitability": 4.06,
+          "mean_uncertainty": 0.33,
+          "mean_temp_change_c": 0.83,
+          "mean_precip_change_pct": 4.2
+        },
+        "ssp585__2041-2070": {
+          "scenario_key": "ssp585__2041-2070",
+          "ssp": "ssp585",
+          "ssp_label": "SSP5-8.5 (High Emissions)",
+          "period": "2041-2070",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.198,
+          "mean_future_suitability": 0.2504,
+          "mean_suitability_change": 0.0524,
+          "pct_nepal_currently_suitable": 28.14,
+          "pct_nepal_future_suitable": 35.0,
+          "pct_nepal_remaining_suitable": 26.82,
+          "pct_nepal_potentially_newly_suitable": 6.83,
+          "pct_nepal_decreasing_suitability": 1.32,
+          "mean_uncertainty": 0.362,
+          "mean_temp_change_c": 2.59,
+          "mean_precip_change_pct": 10.0
+        },
+        "ssp585__2071-2100": {
+          "scenario_key": "ssp585__2071-2100",
+          "ssp": "ssp585",
+          "ssp_label": "SSP5-8.5 (High Emissions)",
+          "period": "2071-2100",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.198,
+          "mean_future_suitability": 0.3055,
+          "mean_suitability_change": 0.1075,
+          "pct_nepal_currently_suitable": 28.14,
+          "pct_nepal_future_suitable": 40.5,
+          "pct_nepal_remaining_suitable": 27.48,
+          "pct_nepal_potentially_newly_suitable": 12.39,
+          "pct_nepal_decreasing_suitability": 0.65,
+          "mean_uncertainty": 0.438,
+          "mean_temp_change_c": 5.0,
+          "mean_precip_change_pct": 24.96
+        }
+      }
+    },
+    {
+      "species_id": 3,
+      "slug": "lantana-camara",
+      "common_name": "Lantana (Common lantana)",
+      "scientific_name": "Lantana camara",
+      "raw_nepal_verified_records": 170,
+      "spatially_thinned_presence_cells": 75,
+      "background_cells_count": 1180,
+      "background_method": "50% Target-Group Effort Weighted + 50% Spatially Stratified Nepal Background",
+      "model_architecture": "Ensemble Mean (50% MaxEnt Quadratic L2 Logistic + 50% Bagged Gini Decision Tree RF)",
+      "spatial_cv_folds": "4 Longitudinal Spatial Blocks (<81.8E, 81.8-83.6E, 83.6-85.8E, >=85.8E)",
+      "spatial_cv_metrics": {
+        "auc": 0.7716,
+        "max_tss": 0.449,
+        "threshold": 0.24,
+        "sensitivity": 0.96,
+        "specificity": 0.489,
+        "omission_rate": 0.04
+      },
+      "maxent_spatial_cv_metrics": {
+        "auc": 0.7554,
+        "max_tss": 0.3769,
+        "threshold": 0.33,
+        "sensitivity": 0.76,
+        "specificity": 0.6169,
+        "omission_rate": 0.24
+      },
+      "rf_spatial_cv_metrics": {
+        "auc": 0.7878,
+        "max_tss": 0.4869,
+        "threshold": 0.48,
+        "sensitivity": 0.7733,
+        "specificity": 0.7136,
+        "omission_rate": 0.2267
+      },
+      "random_cv_metrics": {
+        "auc": 0.8336,
+        "max_tss": 0.5102,
+        "threshold": 0.48,
+        "sensitivity": 0.8,
+        "specificity": 0.7102,
+        "omission_rate": 0.2
+      },
+      "validation_quality": "moderate",
+      "suitability_threshold": 0.35,
+      "mean_baseline_uncertainty": 0.225,
+      "feature_importance": [
+        {
+          "code": "log_dist_road",
+          "label": "Log Distance to Major Road",
+          "unit": "log(1+km)",
+          "dynamic_in_cmip6": false,
+          "importance_pct": 20.34,
+          "auc_drop": 0.0602
+        },
+        {
+          "code": "bio6",
+          "label": "Min Temp Coldest Month",
+          "unit": "degC",
+          "dynamic_in_cmip6": true,
+          "importance_pct": 18.42,
+          "auc_drop": 0.0545
+        },
+        {
+          "code": "bio1",
+          "label": "Annual Mean Temperature",
+          "unit": "degC",
+          "dynamic_in_cmip6": true,
+          "importance_pct": 18.01,
+          "auc_drop": 0.0533
+        },
+        {
+          "code": "elevation_m",
+          "label": "Elevation (Copernicus DEM)",
+          "unit": "m",
+          "dynamic_in_cmip6": false,
+          "importance_pct": 16.42,
+          "auc_drop": 0.0486
+        },
+        {
+          "code": "bio4",
+          "label": "Temperature Seasonality",
+          "unit": "SD*100",
+          "dynamic_in_cmip6": true,
+          "importance_pct": 10.17,
+          "auc_drop": 0.0301
+        },
+        {
+          "code": "slope_deg",
+          "label": "Terrain Slope",
+          "unit": "deg",
+          "dynamic_in_cmip6": false,
+          "importance_pct": 4.19,
+          "auc_drop": 0.0124
+        },
+        {
+          "code": "log_dist_river",
+          "label": "Log Distance to Named River",
+          "unit": "log(1+km)",
+          "dynamic_in_cmip6": false,
+          "importance_pct": 3.99,
+          "auc_drop": 0.0118
+        },
+        {
+          "code": "bio12",
+          "label": "Annual Precipitation",
+          "unit": "mm/yr",
+          "dynamic_in_cmip6": true,
+          "importance_pct": 3.35,
+          "auc_drop": 0.0099
+        },
+        {
+          "code": "bio15",
+          "label": "Precipitation Seasonality",
+          "unit": "%",
+          "dynamic_in_cmip6": true,
+          "importance_pct": 2.67,
+          "auc_drop": 0.0079
+        },
+        {
+          "code": "bio5",
+          "label": "Max Temp Warmest Month",
+          "unit": "degC",
+          "dynamic_in_cmip6": true,
+          "importance_pct": 2.43,
+          "auc_drop": 0.0072
+        }
+      ],
+      "assumptions_and_limitations": [
+        "Background cells represent unconfirmed environmental background rather than proven species absence.",
+        "Elevation, terrain slope, and distance to roads/rivers are held constant across CMIP6 future horizons.",
+        "Road/river proximity acts as an anthropogenic disturbance proxy and does not represent validated dispersal dynamics.",
+        "Land cover (ESA WorldCover) excluded if unavailable, and spatial resolution (0.025 deg ~2.7 km) smooths narrow canyon microclimates.",
+        "Occurrence counts in Nepal reflect strong sampling concentration near Kathmandu, Pokhara, and major corridors."
+      ],
+      "scenario_stats": {
+        "ssp126__2011-2040": {
+          "scenario_key": "ssp126__2011-2040",
+          "ssp": "ssp126",
+          "ssp_label": "SSP1-2.6 (Low Emissions)",
+          "period": "2011-2040",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.2776,
+          "mean_future_suitability": 0.2936,
+          "mean_suitability_change": 0.016,
+          "pct_nepal_currently_suitable": 44.28,
+          "pct_nepal_future_suitable": 47.57,
+          "pct_nepal_remaining_suitable": 42.21,
+          "pct_nepal_potentially_newly_suitable": 2.06,
+          "pct_nepal_decreasing_suitability": 1.92,
+          "mean_uncertainty": 0.233,
+          "mean_temp_change_c": 0.97,
+          "mean_precip_change_pct": 3.47
+        },
+        "ssp126__2041-2070": {
+          "scenario_key": "ssp126__2041-2070",
+          "ssp": "ssp126",
+          "ssp_label": "SSP1-2.6 (Low Emissions)",
+          "period": "2041-2070",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.2776,
+          "mean_future_suitability": 0.2947,
+          "mean_suitability_change": 0.0171,
+          "pct_nepal_currently_suitable": 44.28,
+          "pct_nepal_future_suitable": 48.36,
+          "pct_nepal_remaining_suitable": 42.75,
+          "pct_nepal_potentially_newly_suitable": 2.61,
+          "pct_nepal_decreasing_suitability": 1.36,
+          "mean_uncertainty": 0.24,
+          "mean_temp_change_c": 1.51,
+          "mean_precip_change_pct": 7.06
+        },
+        "ssp126__2071-2100": {
+          "scenario_key": "ssp126__2071-2100",
+          "ssp": "ssp126",
+          "ssp_label": "SSP1-2.6 (Low Emissions)",
+          "period": "2071-2100",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.2776,
+          "mean_future_suitability": 0.287,
+          "mean_suitability_change": 0.0094,
+          "pct_nepal_currently_suitable": 44.28,
+          "pct_nepal_future_suitable": 46.54,
+          "pct_nepal_remaining_suitable": 40.0,
+          "pct_nepal_potentially_newly_suitable": 1.88,
+          "pct_nepal_decreasing_suitability": 3.78,
+          "mean_uncertainty": 0.239,
+          "mean_temp_change_c": 1.56,
+          "mean_precip_change_pct": 9.49
+        },
+        "ssp370__2011-2040": {
+          "scenario_key": "ssp370__2011-2040",
+          "ssp": "ssp370",
+          "ssp_label": "SSP3-7.0 (Medium-High Emissions)",
+          "period": "2011-2040",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.2776,
+          "mean_future_suitability": 0.2918,
+          "mean_suitability_change": 0.0142,
+          "pct_nepal_currently_suitable": 44.28,
+          "pct_nepal_future_suitable": 47.75,
+          "pct_nepal_remaining_suitable": 43.79,
+          "pct_nepal_potentially_newly_suitable": 1.49,
+          "pct_nepal_decreasing_suitability": 0.44,
+          "mean_uncertainty": 0.23,
+          "mean_temp_change_c": 0.82,
+          "mean_precip_change_pct": 1.35
+        },
+        "ssp370__2041-2070": {
+          "scenario_key": "ssp370__2041-2070",
+          "ssp": "ssp370",
+          "ssp_label": "SSP3-7.0 (Medium-High Emissions)",
+          "period": "2041-2070",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.2776,
+          "mean_future_suitability": 0.3187,
+          "mean_suitability_change": 0.0411,
+          "pct_nepal_currently_suitable": 44.28,
+          "pct_nepal_future_suitable": 52.94,
+          "pct_nepal_remaining_suitable": 43.93,
+          "pct_nepal_potentially_newly_suitable": 7.98,
+          "pct_nepal_decreasing_suitability": 0.29,
+          "mean_uncertainty": 0.246,
+          "mean_temp_change_c": 2.15,
+          "mean_precip_change_pct": 6.11
+        },
+        "ssp370__2071-2100": {
+          "scenario_key": "ssp370__2071-2100",
+          "ssp": "ssp370",
+          "ssp_label": "SSP3-7.0 (Medium-High Emissions)",
+          "period": "2071-2100",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.2776,
+          "mean_future_suitability": 0.3249,
+          "mean_suitability_change": 0.0474,
+          "pct_nepal_currently_suitable": 44.28,
+          "pct_nepal_future_suitable": 55.53,
+          "pct_nepal_remaining_suitable": 43.23,
+          "pct_nepal_potentially_newly_suitable": 11.0,
+          "pct_nepal_decreasing_suitability": 0.91,
+          "mean_uncertainty": 0.276,
+          "mean_temp_change_c": 3.85,
+          "mean_precip_change_pct": 14.94
+        },
+        "ssp585__2011-2040": {
+          "scenario_key": "ssp585__2011-2040",
+          "ssp": "ssp585",
+          "ssp_label": "SSP5-8.5 (High Emissions)",
+          "period": "2011-2040",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.2776,
+          "mean_future_suitability": 0.2906,
+          "mean_suitability_change": 0.013,
+          "pct_nepal_currently_suitable": 44.28,
+          "pct_nepal_future_suitable": 47.26,
+          "pct_nepal_remaining_suitable": 42.7,
+          "pct_nepal_potentially_newly_suitable": 1.6,
+          "pct_nepal_decreasing_suitability": 1.39,
+          "mean_uncertainty": 0.232,
+          "mean_temp_change_c": 0.83,
+          "mean_precip_change_pct": 4.2
+        },
+        "ssp585__2041-2070": {
+          "scenario_key": "ssp585__2041-2070",
+          "ssp": "ssp585",
+          "ssp_label": "SSP5-8.5 (High Emissions)",
+          "period": "2041-2070",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.2776,
+          "mean_future_suitability": 0.3176,
+          "mean_suitability_change": 0.0401,
+          "pct_nepal_currently_suitable": 44.28,
+          "pct_nepal_future_suitable": 52.6,
+          "pct_nepal_remaining_suitable": 41.62,
+          "pct_nepal_potentially_newly_suitable": 7.6,
+          "pct_nepal_decreasing_suitability": 2.51,
+          "mean_uncertainty": 0.251,
+          "mean_temp_change_c": 2.59,
+          "mean_precip_change_pct": 10.0
+        },
+        "ssp585__2071-2100": {
+          "scenario_key": "ssp585__2071-2100",
+          "ssp": "ssp585",
+          "ssp_label": "SSP5-8.5 (High Emissions)",
+          "period": "2071-2100",
+          "gcms_included": [
+            "GFDL-ESM4",
+            "IPSL-CM6A-LR",
+            "MRI-ESM2-0"
+          ],
+          "mean_baseline_suitability": 0.2776,
+          "mean_future_suitability": 0.3433,
+          "mean_suitability_change": 0.0657,
+          "pct_nepal_currently_suitable": 44.28,
+          "pct_nepal_future_suitable": 58.18,
+          "pct_nepal_remaining_suitable": 43.62,
+          "pct_nepal_potentially_newly_suitable": 13.75,
+          "pct_nepal_decreasing_suitability": 0.58,
+          "mean_uncertainty": 0.306,
+          "mean_temp_change_c": 5.0,
+          "mean_precip_change_pct": 24.96
+        }
+      }
+    }
+  ]
+}

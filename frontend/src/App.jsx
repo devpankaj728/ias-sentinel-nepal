@@ -4,13 +4,22 @@ import Layout from './components/Layout'
 import { MODULE_ROUTES } from './data/modules'
 import AboutProject from './pages/AboutProject'
 import CitizenReporting from './pages/CitizenReporting'
+import ClimateChangeAnalysis from './pages/ClimateChangeAnalysis'
+import CurrentSuitability from './pages/CurrentSuitability'
+import EarlyWarningSystem from './pages/EarlyWarningSystem'
 import EnvironmentalDataExplorer from './pages/EnvironmentalDataExplorer'
+import FutureScenarios from './pages/FutureScenarios'
+import HistoricalTrends from './pages/HistoricalTrends'
+import InvestigationPriorities from './pages/InvestigationPriorities'
 import NepalDistributionMap from './pages/NepalDistributionMap'
+import NewlySuitableAreas from './pages/NewlySuitableAreas'
 import OverviewDashboard from './pages/OverviewDashboard'
 import PlannedModulePage from './pages/PlannedModulePage'
 import PlantIdentification from './pages/PlantIdentification'
 import ProtectedAreaMonitoring from './pages/ProtectedAreaMonitoring'
+import SatelliteMonitoring from './pages/SatelliteMonitoring'
 import SpeciesExplorer from './pages/SpeciesExplorer'
+import SpreadPathways from './pages/SpreadPathways'
 import {
   fetchDataSources,
   fetchHealth,
@@ -23,10 +32,19 @@ const ACTIVE_SLUGS = new Set([
   'overview',
   'plant-identification',
   'species-explorer',
+  'climate-analysis',
+  'current-suitability',
+  'future-scenarios',
+  'newly-suitable-areas',
   'distribution-map',
   'protected-areas',
   'citizen-reporting',
+  'early-warning',
+  'priority-ranking',
   'environmental-data',
+  'historical-trends',
+  'satellite-monitoring',
+  'spread-pathways',
   'about',
 ])
 
@@ -126,6 +144,42 @@ export default function App() {
                 onDataMutated={loadAll}
               />
             }
+          />
+          <Route
+            path="/climate-analysis"
+            element={<ClimateChangeAnalysis speciesData={speciesData} />}
+          />
+          <Route
+            path="/current-suitability"
+            element={<CurrentSuitability speciesData={speciesData} />}
+          />
+          <Route
+            path="/future-scenarios"
+            element={<FutureScenarios />}
+          />
+          <Route
+            path="/newly-suitable-areas"
+            element={<NewlySuitableAreas />}
+          />
+          <Route
+            path="/early-warning"
+            element={<EarlyWarningSystem />}
+          />
+          <Route
+            path="/priority-ranking"
+            element={<InvestigationPriorities />}
+          />
+          <Route
+            path="/historical-trends"
+            element={<HistoricalTrends />}
+          />
+          <Route
+            path="/satellite-monitoring"
+            element={<SatelliteMonitoring />}
+          />
+          <Route
+            path="/spread-pathways"
+            element={<SpreadPathways />}
           />
           <Route
             path="/about"

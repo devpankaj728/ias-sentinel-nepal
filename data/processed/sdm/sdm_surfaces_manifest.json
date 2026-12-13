@@ -1,0 +1,36 @@
+{
+  "grid_crs": "EPSG:4326",
+  "bbox": [
+    79.95,
+    26.25,
+    88.25,
+    30.55
+  ],
+  "resolution_deg": 0.025,
+  "shape": [
+    172,
+    332
+  ],
+  "disclaimer": "Experimental habitat-suitability analysis based on available environmental and occurrence data. Results do not represent confirmed species presence or validated invasion probability.",
+  "generated_at": "2026-12-13T10:02:12.218163+00:00",
+  "species": {
+    "ageratina-adenophora": {
+      "surface_file": "data/processed/sdm/ageratina-adenophora_suitability_surfaces.npz",
+      "district_summary_file": "data/processed/sdm/ageratina-adenophora_district_summaries.json",
+      "threshold": 0.4,
+      "validation_quality": "moderate"
+    },
+    "mikania-micrantha": {
+      "surface_file": "data/processed/sdm/mikania-micrantha_suitability_surfaces.npz",
+      "district_summary_file": "data/processed/sdm/mikania-micrantha_district_summaries.json",
+      "threshold": 0.35,
+      "validation_quality": "strong"
+    },
+    "lantana-camara": {
+      "surface_file": "data/processed/sdm/lantana-camara_suitability_surfaces.npz",
+      "district_summary_file": "data/processed/sdm/lantana-camara_district_summaries.json",
+      "threshold": 0.35,
+      "validation_quality": "moderate"
+    }
+  }
+}

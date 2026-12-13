@@ -1,0 +1,21 @@
+{
+  "status": "available",
+  "source": "ESA WorldCover 10m 2021 v200 (Microsoft Planetary Computer COG overview)",
+  "license": "CC BY 4.0",
+  "crs": "EPSG:4326",
+  "resampling_method": "nearest-neighbor categorical sampling from coarse COG overview",
+  "tiles_loaded": 24,
+  "class_cell_counts": {
+    "Tree cover": 15155,
+    "Shrubland": 2,
+    "Grassland": 11241,
+    "Cropland": 14930,
+    "Built-up": 268,
+    "Bare / sparse vegetation": 11311,
+    "Snow and ice": 1987,
+    "Permanent water bodies": 508,
+    "Herbaceous wetland": 15,
+    "Moss and lichen": 1687
+  },
+  "generated_at": "2026-12-13T09:29:47.413762+00:00"
+}

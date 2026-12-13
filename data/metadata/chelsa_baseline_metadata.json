@@ -1,0 +1,80 @@
+{
+  "bio1": {
+    "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio1_1981-2010_V.2.1.tif",
+    "variable": "bio1",
+    "native_crs": "EPSG:4326",
+    "native_resolution_deg": 0.0083333333,
+    "native_resolution_label": "30 arc-sec (~1 km)",
+    "aligned_resolution_deg": 0.025,
+    "resampling_method": "bilinear (scipy.ndimage.map_coordinates)",
+    "scale": 0.1,
+    "offset": -273.15,
+    "range_bytes_fetched": 5290794,
+    "missing_cells": 0
+  },
+  "bio4": {
+    "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio4_1981-2010_V.2.1.tif",
+    "variable": "bio4",
+    "native_crs": "EPSG:4326",
+    "native_resolution_deg": 0.0083333333,
+    "native_resolution_label": "30 arc-sec (~1 km)",
+    "aligned_resolution_deg": 0.025,
+    "resampling_method": "bilinear (scipy.ndimage.map_coordinates)",
+    "scale": 0.1,
+    "offset": 0.0,
+    "range_bytes_fetched": 14691051,
+    "missing_cells": 0
+  },
+  "bio5": {
+    "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio5_1981-2010_V.2.1.tif",
+    "variable": "bio5",
+    "native_crs": "EPSG:4326",
+    "native_resolution_deg": 0.0083333333,
+    "native_resolution_label": "30 arc-sec (~1 km)",
+    "aligned_resolution_deg": 0.025,
+    "resampling_method": "bilinear (scipy.ndimage.map_coordinates)",
+    "scale": 0.1,
+    "offset": -273.15,
+    "range_bytes_fetched": 5367197,
+    "missing_cells": 0
+  },
+  "bio6": {
+    "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio6_1981-2010_V.2.1.tif",
+    "variable": "bio6",
+    "native_crs": "EPSG:4326",
+    "native_resolution_deg": 0.0083333333,
+    "native_resolution_label": "30 arc-sec (~1 km)",
+    "aligned_resolution_deg": 0.025,
+    "resampling_method": "bilinear (scipy.ndimage.map_coordinates)",
+    "scale": 0.1,
+    "offset": -273.15,
+    "range_bytes_fetched": 5282487,
+    "missing_cells": 0
+  },
+  "bio12": {
+    "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+    "variable": "bio12",
+    "native_crs": "EPSG:4326",
+    "native_resolution_deg": 0.0083333333,
+    "native_resolution_label": "30 arc-sec (~1 km)",
+    "aligned_resolution_deg": 0.025,
+    "resampling_method": "bilinear (scipy.ndimage.map_coordinates)",
+    "scale": 0.1,
+    "offset": 0.0,
+    "range_bytes_fetched": 18581636,
+    "missing_cells": 0
+  },
+  "bio15": {
+    "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio15_1981-2010_V.2.1.tif",
+    "variable": "bio15",
+    "native_crs": "EPSG:4326",
+    "native_resolution_deg": 0.0083333333,
+    "native_resolution_label": "30 arc-sec (~1 km)",
+    "aligned_resolution_deg": 0.025,
+    "resampling_method": "bilinear (scipy.ndimage.map_coordinates)",
+    "scale": 0.1,
+    "offset": 0.0,
+    "range_bytes_fetched": 7223224,
+    "missing_cells": 0
+  }
+}

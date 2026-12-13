@@ -1,0 +1,8 @@
+{
+  "source": "Natural Earth 10m Vector Datasets",
+  "license": "Public Domain",
+  "road_segments": 109,
+  "river_segments": 8,
+  "settlements": 17,
+  "generated_at": "2026-12-13T09:36:19.271858+00:00"
+}

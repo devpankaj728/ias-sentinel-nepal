@@ -1,0 +1,173 @@
+{
+  "grid_crs": "EPSG:4326",
+  "bbox": {
+    "lat_min": 26.25,
+    "lat_max": 30.55,
+    "lon_min": 79.95,
+    "lon_max": 88.25
+  },
+  "resolution_deg": 0.025,
+  "resolution_approx_km": 2.7,
+  "shape": [
+    172,
+    332
+  ],
+  "nepal_cells_inside_adm0": 22260,
+  "districts_rasterized": 75,
+  "variables": [
+    {
+      "code": "bio1",
+      "name": "Annual Mean Temperature",
+      "unit": "degC",
+      "source": "CHELSA v2.1",
+      "native_resolution": "30 arc-sec (~1 km)",
+      "aligned_resolution": "0.025 deg (~2.7 km)",
+      "period": "1981-2010 + CMIP6 (2011-2040, 2041-2070, 2071-2100)",
+      "resampling": "Bilinear (scipy.ndimage.map_coordinates)",
+      "missing_nepal_cells": 0
+    },
+    {
+      "code": "bio4",
+      "name": "Temperature Seasonality (SD * 100)",
+      "unit": "degC_sd100",
+      "source": "CHELSA v2.1",
+      "native_resolution": "30 arc-sec (~1 km)",
+      "aligned_resolution": "0.025 deg (~2.7 km)",
+      "period": "1981-2010 + CMIP6 (2011-2040, 2041-2070, 2071-2100)",
+      "resampling": "Bilinear (scipy.ndimage.map_coordinates)",
+      "missing_nepal_cells": 0
+    },
+    {
+      "code": "bio5",
+      "name": "Max Temperature of Warmest Month",
+      "unit": "degC",
+      "source": "CHELSA v2.1",
+      "native_resolution": "30 arc-sec (~1 km)",
+      "aligned_resolution": "0.025 deg (~2.7 km)",
+      "period": "1981-2010 + CMIP6 (2011-2040, 2041-2070, 2071-2100)",
+      "resampling": "Bilinear (scipy.ndimage.map_coordinates)",
+      "missing_nepal_cells": 0
+    },
+    {
+      "code": "bio6",
+      "name": "Min Temperature of Coldest Month",
+      "unit": "degC",
+      "source": "CHELSA v2.1",
+      "native_resolution": "30 arc-sec (~1 km)",
+      "aligned_resolution": "0.025 deg (~2.7 km)",
+      "period": "1981-2010 + CMIP6 (2011-2040, 2041-2070, 2071-2100)",
+      "resampling": "Bilinear (scipy.ndimage.map_coordinates)",
+      "missing_nepal_cells": 0
+    },
+    {
+      "code": "bio12",
+      "name": "Annual Precipitation",
+      "unit": "mm/yr",
+      "source": "CHELSA v2.1",
+      "native_resolution": "30 arc-sec (~1 km)",
+      "aligned_resolution": "0.025 deg (~2.7 km)",
+      "period": "1981-2010 + CMIP6 (2011-2040, 2041-2070, 2071-2100)",
+      "resampling": "Bilinear (scipy.ndimage.map_coordinates)",
+      "missing_nepal_cells": 0
+    },
+    {
+      "code": "bio15",
+      "name": "Precipitation Seasonality (CV)",
+      "unit": "%",
+      "source": "CHELSA v2.1",
+      "native_resolution": "30 arc-sec (~1 km)",
+      "aligned_resolution": "0.025 deg (~2.7 km)",
+      "period": "1981-2010 + CMIP6 (2011-2040, 2041-2070, 2071-2100)",
+      "resampling": "Bilinear (scipy.ndimage.map_coordinates)",
+      "missing_nepal_cells": 0
+    },
+    {
+      "code": "elevation_m",
+      "name": "Terrain Elevation",
+      "unit": "m",
+      "source": "Copernicus DEM GLO-30",
+      "native_resolution": "~240 m COG overview (derived from 30 m)",
+      "aligned_resolution": "0.025 deg (~2.7 km)",
+      "period": "2011-2015",
+      "resampling": "Bilinear",
+      "missing_nepal_cells": 0
+    },
+    {
+      "code": "slope_deg",
+      "name": "Terrain Slope",
+      "unit": "degrees",
+      "source": "Derived from Copernicus DEM GLO-30",
+      "native_resolution": "0.025 deg (~2.7 km)",
+      "aligned_resolution": "0.025 deg (~2.7 km)",
+      "period": "2011-2015",
+      "resampling": "Cosine-latitude finite-difference gradient",
+      "missing_nepal_cells": 0
+    },
+    {
+      "code": "dist_road_km",
+      "name": "Distance to Major Highway",
+      "unit": "km",
+      "source": "Natural Earth 10m Roads",
+      "native_resolution": "Vector -> cKDTree metric grid",
+      "aligned_resolution": "0.025 deg (~2.7 km)",
+      "period": "10m Vector Snapshot",
+      "resampling": "Euclidean on local metric projection",
+      "missing_nepal_cells": 0
+    },
+    {
+      "code": "dist_river_km",
+      "name": "Distance to Major River",
+      "unit": "km",
+      "source": "Natural Earth 10m Rivers",
+      "native_resolution": "Vector -> cKDTree metric grid",
+      "aligned_resolution": "0.025 deg (~2.7 km)",
+      "period": "10m Vector Snapshot",
+      "resampling": "Euclidean on local metric projection",
+      "missing_nepal_cells": 0
+    }
+  ],
+  "worldcover_status": {
+    "status": "available",
+    "source": "ESA WorldCover 10m 2021 v200 (Microsoft Planetary Computer COG overview)",
+    "license": "CC BY 4.0",
+    "crs": "EPSG:4326",
+    "resampling_method": "nearest-neighbor categorical sampling from coarse COG overview",
+    "tiles_loaded": 24,
+    "class_cell_counts": {
+      "Tree cover": 15155,
+      "Shrubland": 2,
+      "Grassland": 11241,
+      "Cropland": 14930,
+      "Built-up": 268,
+      "Bare / sparse vegetation": 11311,
+      "Snow and ice": 1987,
+      "Permanent water bodies": 508,
+      "Herbaceous wetland": 15,
+      "Moss and lichen": 1687
+    },
+    "generated_at": "2026-12-13T09:29:47.413762+00:00"
+  },
+  "dem_metadata": {
+    "source": "Copernicus DEM GLO-30 (AWS Public COGs, overview level ~240m)",
+    "license": "Copernicus DEM License (Free & Open)",
+    "crs": "EPSG:4326",
+    "aligned_resolution_deg": 0.025,
+    "resampling_method": "bilinear from GLO-30 overview tiles",
+    "tiles_downloaded": 50,
+    "tiles_missing": 0,
+    "elevation_min_m": 47.8,
+    "elevation_max_m": 7899.6,
+    "generated_at": "2026-12-13T09:26:30.999803+00:00"
+  },
+  "osm_metadata": {
+    "source": "Natural Earth 10m Vector Datasets",
+    "license": "Public Domain",
+    "road_segments": 109,
+    "river_segments": 8,
+    "settlements": 17,
+    "generated_at": "2026-12-13T09:36:19.271858+00:00"
+  },
+  "cmip6_scenarios_count": 9,
+  "nasa_power_stations": 7,
+  "sentinel2_rois": 5
+}

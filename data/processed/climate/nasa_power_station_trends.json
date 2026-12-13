@@ -1,0 +1,409 @@
+{
+  "source": "NASA POWER MERRA-2 Monthly Point Climatology (T2M, T2M_MAX, T2M_MIN, PRECTOTCORR)",
+  "license": "US Federal Public Domain",
+  "spatial_resolution_note": "NASA POWER MERRA-2 gridded (~0.5 deg x 0.625 deg) point extractions; smooths steep Himalayan valley microclimates.",
+  "stations": [
+    {
+      "station_id": "kathmandu",
+      "station_name": "Kathmandu Valley",
+      "province": "Bagmati",
+      "zone": "Mid-Hills",
+      "latitude": 27.7172,
+      "longitude": 85.324,
+      "years_covered": "1990-2024",
+      "n_years": 35,
+      "baseline_mean_temp_c": 19.34,
+      "recent_mean_temp_c": 19.13,
+      "temp_trend_degc_per_decade": -0.184,
+      "temp_trend_p_value": 0.008,
+      "mean_annual_precip_mm": 963.9,
+      "precip_trend_mm_per_decade": 283.0,
+      "precip_trend_p_value": 0.0
+    },
+    {
+      "station_id": "pokhara",
+      "station_name": "Pokhara Basin",
+      "province": "Gandaki",
+      "zone": "Mid-Hills",
+      "latitude": 28.2096,
+      "longitude": 83.9856,
+      "years_covered": "1990-2024",
+      "n_years": 35,
+      "baseline_mean_temp_c": 19.65,
+      "recent_mean_temp_c": 19.2,
+      "temp_trend_degc_per_decade": -0.257,
+      "temp_trend_p_value": 0.0003,
+      "mean_annual_precip_mm": 1313.1,
+      "precip_trend_mm_per_decade": 567.7,
+      "precip_trend_p_value": 0.0
+    },
+    {
+      "station_id": "chitwan",
+      "station_name": "Bharatpur / Chitwan",
+      "province": "Bagmati",
+      "zone": "Terai",
+      "latitude": 27.55,
+      "longitude": 84.43,
+      "years_covered": "1990-2024",
+      "n_years": 35,
+      "baseline_mean_temp_c": 25.05,
+      "recent_mean_temp_c": 24.37,
+      "temp_trend_degc_per_decade": -0.441,
+      "temp_trend_p_value": 0.0,
+      "mean_annual_precip_mm": 1201.0,
+      "precip_trend_mm_per_decade": 439.5,
+      "precip_trend_p_value": 0.0
+    },
+    {
+      "station_id": "biratnagar",
+      "station_name": "Biratnagar / Eastern Terai",
+      "province": "Koshi",
+      "zone": "Terai",
+      "latitude": 26.4525,
+      "longitude": 87.2718,
+      "years_covered": "1990-2024",
+      "n_years": 35,
+      "baseline_mean_temp_c": 24.66,
+      "recent_mean_temp_c": 24.58,
+      "temp_trend_degc_per_decade": -0.188,
+      "temp_trend_p_value": 0.0133,
+      "mean_annual_precip_mm": 1274.1,
+      "precip_trend_mm_per_decade": 292.4,
+      "precip_trend_p_value": 0.0
+    },
+    {
+      "station_id": "nepalgunj",
+      "station_name": "Nepalgunj / Banke",
+      "province": "Lumbini",
+      "zone": "Terai",
+      "latitude": 28.05,
+      "longitude": 81.6167,
+      "years_covered": "1990-2024",
+      "n_years": 35,
+      "baseline_mean_temp_c": 25.5,
+      "recent_mean_temp_c": 24.83,
+      "temp_trend_degc_per_decade": -0.386,
+      "temp_trend_p_value": 0.0,
+      "mean_annual_precip_mm": 1134.3,
+      "precip_trend_mm_per_decade": 320.1,
+      "precip_trend_p_value": 0.0
+    },
+    {
+      "station_id": "surkhet",
+      "station_name": "Birendranagar / Surkhet",
+      "province": "Karnali",
+      "zone": "Mid-Hills",
+      "latitude": 28.6,
+      "longitude": 81.6333,
+      "years_covered": "1990-2024",
+      "n_years": 35,
+      "baseline_mean_temp_c": 20.39,
+      "recent_mean_temp_c": 20.07,
+      "temp_trend_degc_per_decade": -0.187,
+      "temp_trend_p_value": 0.0144,
+      "mean_annual_precip_mm": 1119.3,
+      "precip_trend_mm_per_decade": 339.0,
+      "precip_trend_p_value": 0.0
+    },
+    {
+      "station_id": "jumla",
+      "station_name": "Jumla / High Mountain",
+      "province": "Karnali",
+      "zone": "Mountain",
+      "latitude": 29.2747,
+      "longitude": 82.1838,
+      "years_covered": "1990-2024",
+      "n_years": 35,
+      "baseline_mean_temp_c": 9.3,
+      "recent_mean_temp_c": 9.31,
+      "temp_trend_degc_per_decade": -0.071,
+      "temp_trend_p_value": 0.3925,
+      "mean_annual_precip_mm": 645.7,
+      "precip_trend_mm_per_decade": 195.0,
+      "precip_trend_p_value": 0.0
+    }
+  ],
+  "annual_composite": [
+    {
+      "year": 1990,
+      "mean_temp_c": 20.567,
+      "temp_anomaly_vs_1990_2005_c": -0.11,
+      "annual_precip_mm": 907.9,
+      "monsoon_precip_mm": 788.8,
+      "station_count": 7
+    },
+    {
+      "year": 1991,
+      "mean_temp_c": 20.853,
+      "temp_anomaly_vs_1990_2005_c": 0.176,
+      "annual_precip_mm": 618.5,
+      "monsoon_precip_mm": 538.1,
+      "station_count": 7
+    },
+    {
+      "year": 1992,
+      "mean_temp_c": 20.56,
+      "temp_anomaly_vs_1990_2005_c": -0.117,
+      "annual_precip_mm": 655.2,
+      "monsoon_precip_mm": 559.3,
+      "station_count": 7
+    },
+    {
+      "year": 1993,
+      "mean_temp_c": 20.73,
+      "temp_anomaly_vs_1990_2005_c": 0.053,
+      "annual_precip_mm": 565.8,
+      "monsoon_precip_mm": 456.3,
+      "station_count": 7
+    },
+    {
+      "year": 1994,
+      "mean_temp_c": 21.104,
+      "temp_anomaly_vs_1990_2005_c": 0.427,
+      "annual_precip_mm": 539.7,
+      "monsoon_precip_mm": 475.6,
+      "station_count": 7
+    },
+    {
+      "year": 1995,
+      "mean_temp_c": 20.863,
+      "temp_anomaly_vs_1990_2005_c": 0.186,
+      "annual_precip_mm": 630.1,
+      "monsoon_precip_mm": 536.7,
+      "station_count": 7
+    },
+    {
+      "year": 1996,
+      "mean_temp_c": 20.673,
+      "temp_anomaly_vs_1990_2005_c": -0.004,
+      "annual_precip_mm": 659.8,
+      "monsoon_precip_mm": 514.9,
+      "station_count": 7
+    },
+    {
+      "year": 1997,
+      "mean_temp_c": 20.317,
+      "temp_anomaly_vs_1990_2005_c": -0.36,
+      "annual_precip_mm": 513.6,
+      "monsoon_precip_mm": 404.9,
+      "station_count": 7
+    },
+    {
+      "year": 1998,
+      "mean_temp_c": 20.809,
+      "temp_anomaly_vs_1990_2005_c": 0.131,
+      "annual_precip_mm": 709.3,
+      "monsoon_precip_mm": 562.0,
+      "station_count": 7
+    },
+    {
+      "year": 1999,
+      "mean_temp_c": 21.284,
+      "temp_anomaly_vs_1990_2005_c": 0.607,
+      "annual_precip_mm": 532.7,
+      "monsoon_precip_mm": 406.9,
+      "station_count": 7
+    },
+    {
+      "year": 2000,
+      "mean_temp_c": 20.366,
+      "temp_anomaly_vs_1990_2005_c": -0.311,
+      "annual_precip_mm": 792.3,
+      "monsoon_precip_mm": 683.9,
+      "station_count": 7
+    },
+    {
+      "year": 2001,
+      "mean_temp_c": 20.743,
+      "temp_anomaly_vs_1990_2005_c": 0.066,
+      "annual_precip_mm": 704.3,
+      "monsoon_precip_mm": 590.9,
+      "station_count": 7
+    },
+    {
+      "year": 2002,
+      "mean_temp_c": 21.1,
+      "temp_anomaly_vs_1990_2005_c": 0.423,
+      "annual_precip_mm": 550.4,
+      "monsoon_precip_mm": 404.1,
+      "station_count": 7
+    },
+    {
+      "year": 2003,
+      "mean_temp_c": 20.591,
+      "temp_anomaly_vs_1990_2005_c": -0.086,
+      "annual_precip_mm": 661.7,
+      "monsoon_precip_mm": 532.1,
+      "station_count": 7
+    },
+    {
+      "year": 2004,
+      "mean_temp_c": 20.129,
+      "temp_anomaly_vs_1990_2005_c": -0.549,
+      "annual_precip_mm": 1158.4,
+      "monsoon_precip_mm": 894.9,
+      "station_count": 7
+    },
+    {
+      "year": 2005,
+      "mean_temp_c": 20.146,
+      "temp_anomaly_vs_1990_2005_c": -0.531,
+      "annual_precip_mm": 1214.5,
+      "monsoon_precip_mm": 942.5,
+      "station_count": 7
+    },
+    {
+      "year": 2006,
+      "mean_temp_c": 20.23,
+      "temp_anomaly_vs_1990_2005_c": -0.447,
+      "annual_precip_mm": 1163.7,
+      "monsoon_precip_mm": 941.8,
+      "station_count": 7
+    },
+    {
+      "year": 2007,
+      "mean_temp_c": 19.746,
+      "temp_anomaly_vs_1990_2005_c": -0.931,
+      "annual_precip_mm": 1405.6,
+      "monsoon_precip_mm": 1098.5,
+      "station_count": 7
+    },
+    {
+      "year": 2008,
+      "mean_temp_c": 19.75,
+      "temp_anomaly_vs_1990_2005_c": -0.927,
+      "annual_precip_mm": 1488.4,
+      "monsoon_precip_mm": 1306.9,
+      "station_count": 7
+    },
+    {
+      "year": 2009,
+      "mean_temp_c": 20.583,
+      "temp_anomaly_vs_1990_2005_c": -0.094,
+      "annual_precip_mm": 1053.6,
+      "monsoon_precip_mm": 813.3,
+      "station_count": 7
+    },
+    {
+      "year": 2010,
+      "mean_temp_c": 20.724,
+      "temp_anomaly_vs_1990_2005_c": 0.047,
+      "annual_precip_mm": 1247.6,
+      "monsoon_precip_mm": 1092.3,
+      "station_count": 7
+    },
+    {
+      "year": 2011,
+      "mean_temp_c": 19.637,
+      "temp_anomaly_vs_1990_2005_c": -1.04,
+      "annual_precip_mm": 1420.2,
+      "monsoon_precip_mm": 1227.8,
+      "station_count": 7
+    },
+    {
+      "year": 2012,
+      "mean_temp_c": 19.92,
+      "temp_anomaly_vs_1990_2005_c": -0.757,
+      "annual_precip_mm": 1164.5,
+      "monsoon_precip_mm": 1032.2,
+      "station_count": 7
+    },
+    {
+      "year": 2013,
+      "mean_temp_c": 19.673,
+      "temp_anomaly_vs_1990_2005_c": -1.004,
+      "annual_precip_mm": 1637.9,
+      "monsoon_precip_mm": 1270.2,
+      "station_count": 7
+    },
+    {
+      "year": 2014,
+      "mean_temp_c": 20.154,
+      "temp_anomaly_vs_1990_2005_c": -0.523,
+      "annual_precip_mm": 1343.9,
+      "monsoon_precip_mm": 1083.8,
+      "station_count": 7
+    },
+    {
+      "year": 2015,
+      "mean_temp_c": 20.299,
+      "temp_anomaly_vs_1990_2005_c": -0.379,
+      "annual_precip_mm": 1341.7,
+      "monsoon_precip_mm": 1010.9,
+      "station_count": 7
+    },
+    {
+      "year": 2016,
+      "mean_temp_c": 20.846,
+      "temp_anomaly_vs_1990_2005_c": 0.169,
+      "annual_precip_mm": 1374.8,
+      "monsoon_precip_mm": 1106.5,
+      "station_count": 7
+    },
+    {
+      "year": 2017,
+      "mean_temp_c": 20.77,
+      "temp_anomaly_vs_1990_2005_c": 0.093,
+      "annual_precip_mm": 1337.3,
+      "monsoon_precip_mm": 1065.2,
+      "station_count": 7
+    },
+    {
+      "year": 2018,
+      "mean_temp_c": 20.199,
+      "temp_anomaly_vs_1990_2005_c": -0.479,
+      "annual_precip_mm": 1282.5,
+      "monsoon_precip_mm": 1022.9,
+      "station_count": 7
+    },
+    {
+      "year": 2019,
+      "mean_temp_c": 19.989,
+      "temp_anomaly_vs_1990_2005_c": -0.689,
+      "annual_precip_mm": 1444.1,
+      "monsoon_precip_mm": 1106.5,
+      "station_count": 7
+    },
+    {
+      "year": 2020,
+      "mean_temp_c": 19.343,
+      "temp_anomaly_vs_1990_2005_c": -1.334,
+      "annual_precip_mm": 1632.4,
+      "monsoon_precip_mm": 1227.6,
+      "station_count": 7
+    },
+    {
+      "year": 2021,
+      "mean_temp_c": 19.989,
+      "temp_anomaly_vs_1990_2005_c": -0.689,
+      "annual_precip_mm": 2036.1,
+      "monsoon_precip_mm": 1502.6,
+      "station_count": 7
+    },
+    {
+      "year": 2022,
+      "mean_temp_c": 19.916,
+      "temp_anomaly_vs_1990_2005_c": -0.761,
+      "annual_precip_mm": 1545.6,
+      "monsoon_precip_mm": 1083.8,
+      "station_count": 7
+    },
+    {
+      "year": 2023,
+      "mean_temp_c": 20.303,
+      "temp_anomaly_vs_1990_2005_c": -0.374,
+      "annual_precip_mm": 1375.5,
+      "monsoon_precip_mm": 1109.0,
+      "station_count": 7
+    },
+    {
+      "year": 2024,
+      "mean_temp_c": 20.481,
+      "temp_anomaly_vs_1990_2005_c": -0.196,
+      "annual_precip_mm": 1546.6,
+      "monsoon_precip_mm": 1380.3,
+      "station_count": 7
+    }
+  ],
+  "generated_at": "2026-12-13T09:29:56.311369+00:00"
+}

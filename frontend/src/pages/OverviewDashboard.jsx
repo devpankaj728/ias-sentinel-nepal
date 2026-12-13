@@ -123,6 +123,8 @@ export default function OverviewDashboard({
           <p className="mt-2 text-lg font-semibold text-[#e6c38d]">
             {overview?.climate_baseline_status?.includes('Data unavailable')
               ? 'Data unavailable'
+              : overview?.current_phase >= 5
+              ? 'CMIP6 & SDM Active'
               : 'Baseline Ready (Suitability Pending)'}
           </p>
           <p className="mt-1 text-xs text-[#89968c]">
@@ -146,7 +148,11 @@ export default function OverviewDashboard({
 
       <IntegrityBanner
         title="Scientific Integrity & Active System Scope"
-        message="All displayed observation counts, environmental transect stations, and AI plant identification test metrics come directly from live SQLite records and held-out evaluations. Climate suitability projections remain 'Data unavailable' until spatial modeling phases are approved."
+        message={
+          overview?.current_phase >= 5
+            ? 'All observation counts, NASA POWER historical trends, Sentinel-2 NDVI ROIs, CMIP6 climate projections, and spatial-CV habitat suitability surfaces come directly from verified public datasets and reproducible models. Suitability never implies confirmed species presence or validated invasion probability.'
+            : "All displayed observation counts, environmental transect stations, and AI plant identification test metrics come directly from live SQLite records and held-out evaluations. Climate suitability projections remain 'Data unavailable' until spatial modeling phases are approved."
+        }
       />
 
       {/* Factual Recharts Telemetry */}

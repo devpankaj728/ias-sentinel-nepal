@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import func, text
 from sqlalchemy.orm import Session, joinedload
 
+from app.api.v1.climate_and_suitability_routes import climate_router
 from app.api.v1.data_routes import data_router
 from app.api.v1.identification_routes import id_router
 from app.api.v1.map_and_report_routes import map_report_router
@@ -13,7 +14,7 @@ from app.core.config import settings
 from app.core.registry import INTEGRITY_PRINCIPLES, MODULES_REGISTRY
 from app.db.session import get_db
 from app.models.ai_models import ModelVersion
-from app.models.climate import EnvironmentalRecord
+from app.models.climate import ClimateScenario, EnvironmentalRecord
 from app.models.data_source import DataSource
 from app.models.observation import Observation
 from app.models.species import Species
@@ -31,6 +32,7 @@ router = APIRouter()
 router.include_router(data_router)
 router.include_router(id_router)
 router.include_router(map_report_router)
+router.include_router(climate_router)
 
 
 def _serialize_species(sp: Species, obs_count: int) -> SpeciesRead:
@@ -132,6 +134,7 @@ def get_overview(db: Session = Depends(get_db)) -> OverviewResponse:
     )
     sources_count = db.query(func.count(DataSource.id)).scalar() or 0
     env_count = db.query(func.count(EnvironmentalRecord.id)).scalar() or 0
+    scenario_count = db.query(func.count(ClimateScenario.id)).filter(ClimateScenario.status == "available").scalar() or 0
     active_model = db.query(ModelVersion).filter(ModelVersion.is_active.is_(True)).first()
 
     total_obs = verified_obs + unverified_obs
@@ -141,9 +144,13 @@ def get_overview(db: Session = Depends(get_db)) -> OverviewResponse:
         else "Data unavailable — awaiting GBIF/iNaturalist & citizen records"
     )
     climate_status = (
-        f"{env_count} Nepal baseline station record(s) ingested (NASA POWER / DEM)"
-        if env_count > 0
-        else "Data unavailable — climate raster & station ingestion pending"
+        f"{scenario_count} CHELSA/CMIP6 scenarios & {env_count} station records aligned"
+        if scenario_count > 0
+        else (
+            f"{env_count} Nepal baseline station record(s) ingested (NASA POWER / DEM)"
+            if env_count > 0
+            else "Data unavailable — climate raster & station ingestion pending"
+        )
     )
     ai_status = (
         f"Active: {active_model.name} ({active_model.version_tag})"
@@ -163,7 +170,7 @@ def get_overview(db: Session = Depends(get_db)) -> OverviewResponse:
             "of invasive alien plants in Nepal, and which locations should be monitored?"
         ),
         current_phase=settings.current_phase,
-        phase_label="Phase 4 — Nepal Distribution Map, Protected Areas & Citizen Monitoring",
+        phase_label="Phase 5 — Climate Change Intelligence & Suitability Engine",
         database_connected=db_ok,
         target_species_count=target_species,
         total_species_count=total_species,
@@ -171,7 +178,11 @@ def get_overview(db: Session = Depends(get_db)) -> OverviewResponse:
         unverified_citizen_reports_count=unverified_obs if total_obs > 0 else None,
         observation_status_label=obs_label,
         climate_baseline_status=climate_status,
-        future_scenarios_status="Data unavailable — CMIP6/SSP suitability comparisons begin in Phase 5",
+        future_scenarios_status=(
+            f"Active — {max(0, scenario_count - 1)} CMIP6 multi-GCM ensemble scenario(s) projected"
+            if scenario_count > 1
+            else "Data unavailable — CMIP6/SSP suitability projections not yet generated"
+        ),
         ai_model_status=ai_status,
         ai_model_accuracy_label=ai_acc_label,
         data_sources_catalogued=sources_count,

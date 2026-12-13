@@ -179,4 +179,67 @@ export async function reviewCitizenReport(reportId, payload, reviewerToken) {
   return data
 }
 
+// Phase 5 — Climate Change Intelligence Engine APIs
+export async function fetchClimateScenarios() {
+  const { data } = await apiClient.get('/climate/scenarios')
+  return data
+}
+
+export async function fetchClimateComparison(speciesSlug = null) {
+  const { data } = await apiClient.get('/climate/comparison', {
+    params: speciesSlug ? { species_slug: speciesSlug } : {},
+  })
+  return data
+}
+
+export async function fetchClimateVariables() {
+  const { data } = await apiClient.get('/climate/variables')
+  return data
+}
+
+export async function fetchSuitabilityMap(params = {}) {
+  const { data } = await apiClient.get('/suitability/map', { params })
+  return data
+}
+
+export async function triggerSuitabilityPredict(payload) {
+  const { data } = await apiClient.post('/suitability/predict', payload)
+  return data
+}
+
+export async function fetchNewlySuitableAreas(params = {}) {
+  const { data } = await apiClient.get('/climate/newly-suitable-areas', { params })
+  return data
+}
+
+export async function fetchClimateDistrictSummary(params = {}) {
+  const { data } = await apiClient.get('/climate/district-summary', { params })
+  return data
+}
+
+export async function fetchEarlyWarningAlerts(params = {}) {
+  const { data } = await apiClient.get('/alerts', { params })
+  return data
+}
+
+export async function fetchInvestigationPriorities(params = {}) {
+  const { data } = await apiClient.get('/investigation-priorities', { params })
+  return data
+}
+
+export async function fetchEnvironmentalTrends() {
+  const { data } = await apiClient.get('/trends/environmental')
+  return data
+}
+
+export async function fetchSatelliteNdvi() {
+  const { data } = await apiClient.get('/satellite/ndvi')
+  return data
+}
+
+export async function fetchSpreadPathways() {
+  const { data } = await apiClient.get('/pathways/corridors')
+  return data
+}
+
 export default apiClient

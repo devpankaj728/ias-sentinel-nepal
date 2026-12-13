@@ -32,4 +32,23 @@
   - [CitizenReporting.jsx](file:///c:/Users/sanji/ias-sentinel-nepal/frontend/src/pages/CitizenReporting.jsx): Geolocation-assisted citizen submission form + authorized expert review queue.
 
 ### Remaining / Pending Subsequent Phases
-- **Phase 5+** (Climate Change Analysis, Current Habitat Suitability Modelling, Future CMIP6/SSP Scenarios, Newly Suitable Areas, Early Warning, Investigation Priorities, Satellite Vegetation Monitoring, Spread Pathways, Reports) — awaiting user approval.
+- **Phase 6+** (Research & Knowledge Centre, Reports & Downloads, final integration) — awaiting user approval.
+
+---
+
+## Phase 5 — Climate Change Intelligence Engine
+**Status:** Completed & Verified (waiting for user approval before Phase 6)
+
+### Implemented
+- **Environmental Data Preparation & Spatial Alignment (`backend/app/services/climate_raster_pipeline.py`):**
+  - Aligned CHELSA v2.1 baseline (`1981–2010`) and **9 CMIP6 multi-GCM ensemble projections** (`GFDL-ESM4`, `IPSL-CM6A-LR`, `MRI-ESM2-0` across `SSP1-2.6`, `SSP3-7.0`, `SSP5-8.5` × `2011–2040`, `2041–2070`, `2071–2100`) together with Copernicus DEM GLO-30 (`50` COG tiles), derived slope, ESA WorldCover 2021 (`24` COG overview tiles), and Natural Earth 10m highway/river/settlement corridors onto an exact `EPSG:4326` `0.025°` (`172 × 332`, `22,260` Nepal cells) grid.
+  - Ingested NASA POWER 1990–2024 monthly climate series (`7` Nepal sentinel stations) and Copernicus Sentinel-2 L2A post-monsoon NDVI (`5` monitoring ROIs × 3 scenes each).
+- **Experimental Habitat Suitability Engine (`backend/app/services/sdm_suitability_engine.py`):**
+  - Verified-only occurrences + `0.025°` spatial thinning + 50/50 target-group & stratified background sampling + dual `MaxEntQuadraticModel` & `BaggedTreeEnsembleSDM` ensemble + 4-fold longitudinal Spatial Block CV + MESS extrapolation uncertainty + `ADM2` district summaries.
+- **Investigation Priority & Early Warning Engines (`backend/app/services/early_warning_and_priority.py`):**
+  - Explainable 100-point district Field Investigation Priority Index (never invasion probability) and 6-category evidence-based monitoring alert generator.
+- **Backend APIs (`backend/app/api/v1/climate_and_suitability_routes.py`):**
+  - `POST /api/suitability/predict`, `GET /api/suitability/map`, `GET /api/climate/scenarios`, `GET /api/climate/comparison`, `GET /api/climate/newly-suitable-areas`, `GET /api/climate/district-summary`, `GET /api/climate/variables`, `GET /api/alerts`, `GET /api/investigation-priorities`, `GET /api/trends/environmental`, `GET /api/satellite/ndvi`, `GET /api/pathways/corridors`.
+- **Frontend Pages (9 Active Modules):**
+  - [ClimateChangeAnalysis.jsx](file:///c:/Users/sanji/ias-sentinel-nepal/frontend/src/pages/ClimateChangeAnalysis.jsx), [CurrentSuitability.jsx](file:///c:/Users/sanji/ias-sentinel-nepal/frontend/src/pages/CurrentSuitability.jsx), [FutureScenarios.jsx](file:///c:/Users/sanji/ias-sentinel-nepal/frontend/src/pages/FutureScenarios.jsx), [NewlySuitableAreas.jsx](file:///c:/Users/sanji/ias-sentinel-nepal/frontend/src/pages/NewlySuitableAreas.jsx), [EarlyWarningSystem.jsx](file:///c:/Users/sanji/ias-sentinel-nepal/frontend/src/pages/EarlyWarningSystem.jsx), [InvestigationPriorities.jsx](file:///c:/Users/sanji/ias-sentinel-nepal/frontend/src/pages/InvestigationPriorities.jsx), [HistoricalTrends.jsx](file:///c:/Users/sanji/ias-sentinel-nepal/frontend/src/pages/HistoricalTrends.jsx), [SatelliteMonitoring.jsx](file:///c:/Users/sanji/ias-sentinel-nepal/frontend/src/pages/SatelliteMonitoring.jsx), [SpreadPathways.jsx](file:///c:/Users/sanji/ias-sentinel-nepal/frontend/src/pages/SpreadPathways.jsx).
+- **Technical Documentation:** [PHASE5_TECHNICAL_REPORT.md](file:///c:/Users/sanji/ias-sentinel-nepal/docs/PHASE5_TECHNICAL_REPORT.md).
