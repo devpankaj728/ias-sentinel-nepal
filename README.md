@@ -1,60 +1,48 @@
 # IAS Sentinel Nepal
 
-**IAS Sentinel Nepal** is an AI-powered environmental monitoring platform investigating how climate change may influence the potential distribution and spread of invasive alien plant species in Nepal, and which locations should be prioritized for monitoring.
+**IAS Sentinel Nepal** is an integrated AI, climate-science, and geospatial monitoring platform built to investigate how climate change may influence the potential distribution and spread of invasive alien plant species in Nepal, and which locations should be prioritized for field monitoring.
 
 > **Core Research Question:**  
 > *"How could changing climate conditions influence the potential distribution of invasive alien plants in Nepal, and which locations should be monitored?"*
 
-## Target Invasive Species (Initial)
-1. **Banmara** — *Ageratina adenophora* (Asteraceae)
-2. **Mikania** — *Mikania micrantha* (Asteraceae)
-3. **Lantana** — *Lantana camara* (Verbenaceae)
+## Target Invasive Flora (Initial Registry)
+1. **Banmara (Crofton weed)** — *Ageratina adenophora* (Asteraceae)
+2. **Mikania (Mile-a-minute weed)** — *Mikania micrantha* (Asteraceae)
+3. **Lantana (Common lantana)** — *Lantana camara* (Verbenaceae)
 
-The SQLite database schema supports registering additional species dynamically via `POST /api/species` without modifying database architecture.
+Additional plant species can be registered dynamically via `POST /api/species` or the UI without schema changes.
 
-## Technology Stack
-- **Backend:** Python, FastAPI, SQLAlchemy, Pydantic, SQLite, Uvicorn, Pandas, NumPy, OpenPyXL
-- **Data & Spatial:** `tifffile`, `imagecodecs`, SciPy, NumPy, Pandas, OpenPyXL
-- **AI / ML:** PyTorch, `timm` (`PlantNet/mobilenetv4-hybrid-m-plantclef2024`), Pillow, custom NumPy/SciPy SDM ensembles (`MaxEntQuadraticModel` + `BaggedTreeEnsembleSDM`)
-- **Frontend:** React, Vite, Tailwind CSS, React Router, Axios, Recharts, Leaflet / React Leaflet
+## Key Capabilities Across All 19 Modules
+- **Two-Level AI Plant Identification:** `PlantNet/mobilenetv4-hybrid-m-plantclef2024` (7,806-taxa backbone) + custom transfer-learning invasive screener distinguishing verified target matches from uncertain/unknown flora.
+- **Nepal Distribution Map, Protected Areas & Citizen Science:** Interactive React Leaflet GIS with strict marker separation (`verified`, `unverified_report`, `ai_suggestion`), `ADM1`/`ADM2` boundaries, 15 protected areas, photo-validated citizen reporting, and `X-Reviewer-Token` expert verification.
+- **Climate Change & Experimental Habitat Suitability:** CHELSA v2.1 (`1981–2010`) + 9 CMIP6 multi-GCM ensembles (`GFDL-ESM4`, `IPSL-CM6A-LR`, `MRI-ESM2-0` across `SSP1-2.6`, `SSP3-7.0`, `SSP5-8.5` for `2011–2100`), Copernicus DEM GLO-30, ESA WorldCover 2021, and Natural Earth 10m corridors aligned to `0.025°` (`EPSG:4326`), driving dual-model ensemble SDMs evaluated via 4-fold spatial block CV.
+- **Decision Support & Monitoring:** Explainable 100-point District Investigation Priorities, 6-category Early Warning Alerts, NASA POWER 1990–2024 climate trends, Sentinel-2 Level-2A post-monsoon NDVI tracking, and corridor proximity analytics.
+- **Reports & Document-Grounded Knowledge Centre:** Reproducible CSV + `fpdf2` PDF scientific exports and BM25/TF-IDF local documentation Q&A citing exact repository sources.
 
-## Running Locally
+## Quick Start
 
-### 1. Backend API (Port 8000)
 ```powershell
-backend\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --reload --port 8000
-```
-API docs: `http://127.0.0.1:8000/docs`
+# 1. Start FastAPI Backend (http://127.0.0.1:8000)
+backend\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
 
-### 2. Frontend Web App (Port 5173)
-```powershell
-npm.cmd run dev --prefix frontend
-```
-Frontend URL: `http://localhost:5173`
+# 2. Start React + Vite Frontend (http://127.0.0.1:5173)
+npm.cmd run dev --prefix frontend -- --host 127.0.0.1 --port 5173 --strictPort
 
-### 3. Data Collection & AI Pipeline Scripts
-```powershell
-# Phase 2 real data collection & cleaning
-backend\.venv\Scripts\python.exe -u backend\scripts\collect_phase2_data.py
-
-# Phase 3 image dataset preparation & deduplication
-backend\.venv\Scripts\python.exe -u ml\prepare_image_dataset.py
-
-# Phase 3 transfer-learning training & held-out evaluation
-backend\.venv\Scripts\python.exe -u ml\train_and_evaluate.py
-
-# Phase 5 environmental/CMIP6 pipeline & spatial-CV SDM engine
-backend\.venv\Scripts\python.exe -u backend\scripts\run_phase5_pipeline.py
-```
-
-### 4. Run Backend Integration Tests
-```powershell
+# 3. Run Complete Integration Test Suite
 backend\.venv\Scripts\python.exe -m pytest backend\tests -v
 ```
 
-## Documentation
-- [System Architecture](docs/ARCHITECTURE.md)
-- [Data Sources & Licensing](docs/DATA_SOURCES.md)
+See [docs/installation.md](docs/installation.md) for environment configuration (`backend/.env.example`) and pipeline scripts.
+
+## Documentation Index
+- [Architecture](docs/architecture.md)
+- [Installation Guide](docs/installation.md)
+- [API Documentation](docs/api_documentation.md)
+- [Dataset Sources](docs/dataset_sources.md)
+- [Data Licensing & Attribution](docs/data_licensing.md)
+- [Climate & SDM Methodology](docs/climate_methodology.md)
+- [Model Evaluation](docs/model_evaluation.md)
+- [Scientific Limitations](docs/scientific_limitations.md)
+- [Hackathon Demonstration Guide](docs/hackathon_demo.md)
 - [Phase Development Log](docs/PHASE_LOG.md)
-- [Phase 2 Dataset Inventory Report](data/reports/dataset_inventory_report.md)
 - [Phase 5 Technical Report](docs/PHASE5_TECHNICAL_REPORT.md)

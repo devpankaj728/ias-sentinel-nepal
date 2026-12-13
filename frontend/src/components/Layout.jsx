@@ -113,12 +113,14 @@ export default function Layout({ children, health, overview }) {
                         </span>
                         <span
                           className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-medium uppercase ${
-                            isActiveModule
+                            !overview
+                              ? 'bg-[#1b221e] text-[#738579]'
+                              : isActiveModule
                               ? 'bg-[#1f4d36] text-[#9be7b9]'
                               : 'bg-[#1b221e] text-[#848f87]'
                           }`}
                         >
-                          {isActiveModule ? 'Live' : modInfo?.phase_target || 'Soon'}
+                          {!overview ? '...' : isActiveModule ? 'Live' : modInfo?.phase_target || 'Soon'}
                         </span>
                       </NavLink>
                     </li>
@@ -135,20 +137,20 @@ export default function Layout({ children, health, overview }) {
           <span>API / SQLite</span>
           <span
             className={`inline-flex items-center gap-1.5 font-medium ${
-              health?.database_connected ? 'text-[#7fd39e]' : 'text-[#e07a5f]'
+              !health ? 'text-[#9da89f]' : health?.database_connected ? 'text-[#7fd39e]' : 'text-[#e07a5f]'
             }`}
           >
             <span
               className={`h-2 w-2 rounded-full ${
-                health?.database_connected ? 'bg-[#4fb477]' : 'bg-[#d65a47]'
+                !health ? 'bg-[#64748b]' : health?.database_connected ? 'bg-[#4fb477]' : 'bg-[#d65a47]'
               }`}
             />
-            {health?.database_connected ? 'Connected' : 'Offline'}
+            {!health ? 'Checking...' : health?.database_connected ? 'Connected' : 'Offline'}
           </span>
         </div>
         <div className="mt-1 flex items-center justify-between text-[#738579]">
           <span>Build Stage</span>
-          <span>Phase {health?.current_phase ?? 1}</span>
+          <span>{health ? `Phase ${health.current_phase}` : '...'}</span>
         </div>
       </div>
     </div>
@@ -198,7 +200,7 @@ export default function Layout({ children, health, overview }) {
             </div>
             <div className="flex items-center gap-2 text-xs">
               <span className="rounded-full border border-[#345944] bg-[#162b20] px-3 py-1 text-[#a5e6be] font-medium">
-                Phase {health?.current_phase ?? 1} Active
+                {health ? `Phase ${health.current_phase} Active` : 'Connecting...'}
               </span>
             </div>
           </div>

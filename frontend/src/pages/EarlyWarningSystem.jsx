@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { AlertTriangle, ShieldCheck } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { AlertTriangle, ExternalLink, ShieldCheck, X } from 'lucide-react'
 import IntegrityBanner from '../components/IntegrityBanner'
 import { fetchClimateScenarios, fetchEarlyWarningAlerts } from '../services/api'
 
@@ -19,6 +20,7 @@ export default function EarlyWarningSystem() {
   const [severity, setSeverity] = useState('')
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [selectedAlert, setSelectedAlert] = useState(null)
 
   useEffect(() => {
     fetchClimateScenarios()
@@ -149,9 +151,61 @@ export default function EarlyWarningSystem() {
               <div><strong className="text-[#8be0ac]">Recommended Monitoring Action:</strong> {al.recommended_action}</div>
               <div><strong className="text-amber-300">Uncertainty:</strong> {al.uncertainty}</div>
             </div>
+
+            <div className="flex justify-end pt-1">
+              <button
+                type="button"
+                onClick={() => setSelectedAlert(al)}
+                className="inline-flex items-center gap-1 rounded border border-[#34694d] bg-[#162b20] px-2.5 py-1 text-[11px] font-medium text-[#9be7b9] hover:bg-[#1d392a]"
+              >
+                <ExternalLink className="h-3 w-3" />
+                Open Alert Details
+              </button>
+            </div>
           </div>
         ))}
       </div>
+
+      {selectedAlert && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4" role="dialog" aria-modal="true" aria-label="Alert Details">
+          <div className="max-w-xl w-full rounded-lg border border-[#34694d] bg-[#131c18] p-5 space-y-4 text-xs shadow-2xl">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <span className="font-mono text-[11px] text-[#8be0ac]">{selectedAlert.alert_id}</span>
+                <h2 className="text-base font-semibold text-[#ece9e1] mt-0.5">{selectedAlert.title}</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedAlert(null)}
+                className="rounded p-1 text-[#9da89f] hover:bg-[#1e2c25]"
+                aria-label="Close alert details"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="grid grid-cols-2 gap-2 rounded bg-[#0e1512] p-3 border border-[#24322a]">
+              <div><span className="text-[#8fa195]">Category:</span> {ALERT_TYPE_LABELS[selectedAlert.alert_type] || selectedAlert.alert_type}</div>
+              <div><span className="text-[#8fa195]">Severity:</span> <strong className="uppercase text-amber-300">{selectedAlert.severity}</strong></div>
+              <div><span className="text-[#8fa195]">Species:</span> <em>{selectedAlert.species}</em></div>
+              <div><span className="text-[#8fa195]">Verification:</span> {selectedAlert.verification_status}</div>
+              <div className="col-span-2"><span className="text-[#8fa195]">Location:</span> {selectedAlert.location}</div>
+              <div className="col-span-2"><span className="text-[#8fa195]">Supporting Evidence:</span> {selectedAlert.evidence}</div>
+            </div>
+            <div className="space-y-2 text-[#cbd5ce]">
+              <p><strong className="text-[#ece9e1]">Trigger Rationale:</strong> {selectedAlert.reason}</p>
+              <p><strong className="text-[#8be0ac]">Suggested Investigation:</strong> {selectedAlert.recommended_action}</p>
+              <p><strong className="text-amber-300">Uncertainty Caveat:</strong> {selectedAlert.uncertainty}</p>
+            </div>
+            <div className="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-[#24322a]">
+              <div className="flex gap-2">
+                <Link to="/distribution-map" className="rounded border border-[#2d4537] bg-[#162b20] px-3 py-1.5 text-[#9be7b9]">View Map</Link>
+                <Link to="/citizen-reporting" className="rounded border border-[#2d4537] bg-[#162b20] px-3 py-1.5 text-[#9be7b9]">Expert Review Queue</Link>
+              </div>
+              <button type="button" onClick={() => setSelectedAlert(null)} className="rounded bg-[#26332c] px-3 py-1.5 text-[#ece9e1]">Close</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

@@ -1,8 +1,11 @@
 """API router for IAS Sentinel Nepal (mounted at /api and /api/v1)."""
 
 from datetime import datetime, timezone
+import json
+from pathlib import Path
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi.responses import FileResponse
 from sqlalchemy import func, text
 from sqlalchemy.orm import Session, joinedload
 
@@ -10,11 +13,12 @@ from app.api.v1.climate_and_suitability_routes import climate_router
 from app.api.v1.data_routes import data_router
 from app.api.v1.identification_routes import id_router
 from app.api.v1.map_and_report_routes import map_report_router
+from app.api.v1.reports_and_knowledge_routes import reports_knowledge_router
 from app.core.config import settings
 from app.core.registry import INTEGRITY_PRINCIPLES, MODULES_REGISTRY
 from app.db.session import get_db
 from app.models.ai_models import ModelVersion
-from app.models.climate import ClimateScenario, EnvironmentalRecord
+from app.models.climate import ClimateDataset, ClimateScenario, EnvironmentalRecord
 from app.models.data_source import DataSource
 from app.models.observation import Observation
 from app.models.species import Species
@@ -26,9 +30,15 @@ from app.schemas.observation import (
 )
 from app.schemas.species import SpeciesCreate, SpeciesListResponse, SpeciesRead
 from app.schemas.system import HealthResponse, OverviewResponse
-from app.services.data_cleaning import is_within_nepal_bbox
+from app.services.data_cleaning import ROOT_DIR, get_data_dir, is_within_nepal_bbox
+from app.services.early_warning_and_priority import (
+    compute_investigation_priorities,
+    generate_evidence_based_alerts,
+)
+from app.services.spatial_monitoring import get_district_coverage
 
 router = APIRouter()
+router.include_router(reports_knowledge_router)
 router.include_router(data_router)
 router.include_router(id_router)
 router.include_router(map_report_router)
@@ -134,17 +144,40 @@ def get_overview(db: Session = Depends(get_db)) -> OverviewResponse:
     )
     sources_count = db.query(func.count(DataSource.id)).scalar() or 0
     env_count = db.query(func.count(EnvironmentalRecord.id)).scalar() or 0
+    climate_ds_count = db.query(func.count(ClimateDataset.id)).scalar() or 0
     scenario_count = db.query(func.count(ClimateScenario.id)).filter(ClimateScenario.status == "available").scalar() or 0
     active_model = db.query(ModelVersion).filter(ModelVersion.is_active.is_(True)).first()
+    sdm_model_count = (
+        db.query(func.count(ModelVersion.id))
+        .filter(ModelVersion.model_type == "habitat_suitability", ModelVersion.is_active.is_(True))
+        .scalar()
+        or 0
+    )
 
     total_obs = verified_obs + unverified_obs
+    district_cov = get_district_coverage(db) if total_obs > 0 else {"districts_with_observations": 0, "total_districts_in_layer": 73}
+    districts_rep = int(district_cov.get("districts_with_observations", 0))
+    total_dists = int(district_cov.get("total_districts_in_layer", 73))
+
+    data_root = get_data_dir()
+    eff_data = data_root if (data_root / "processed" / "sdm" / "sdm_evaluation_report.json").exists() else ROOT_DIR / "data"
+    suit_avail = (eff_data / "processed" / "sdm" / "sdm_evaluation_report.json").exists() and sdm_model_count > 0
+
+    top_prios: list[dict] = []
+    recent_alerts: list[dict] = []
+    if (eff_data / "processed" / "sdm" / "sdm_evaluation_report.json").exists():
+        prio_res = compute_investigation_priorities(db, limit=5, data_dir=eff_data)
+        top_prios = prio_res.get("priorities", [])[:5]
+        al_res = generate_evidence_based_alerts(db, data_dir=eff_data)
+        recent_alerts = al_res.get("alerts", [])[:5]
+
     obs_label = (
         f"{verified_obs} verified / {unverified_obs} unverified citizen"
         if total_obs > 0
         else "Data unavailable — awaiting GBIF/iNaturalist & citizen records"
     )
     climate_status = (
-        f"{scenario_count} CHELSA/CMIP6 scenarios & {env_count} station records aligned"
+        f"{climate_ds_count} aligned dataset(s), {scenario_count} scenario(s) & {env_count} station records"
         if scenario_count > 0
         else (
             f"{env_count} Nepal baseline station record(s) ingested (NASA POWER / DEM)"
@@ -170,12 +203,18 @@ def get_overview(db: Session = Depends(get_db)) -> OverviewResponse:
             "of invasive alien plants in Nepal, and which locations should be monitored?"
         ),
         current_phase=settings.current_phase,
-        phase_label="Phase 5 — Climate Change Intelligence & Suitability Engine",
+        phase_label="Phase 6 — Integrated Climate Change & Invasive Flora Platform",
         database_connected=db_ok,
         target_species_count=target_species,
         total_species_count=total_species,
+        supported_plant_taxa_count=7806,
         verified_observations_count=verified_obs if total_obs > 0 else None,
         unverified_citizen_reports_count=unverified_obs if total_obs > 0 else None,
+        districts_represented_count=districts_rep,
+        total_nepal_districts=total_dists,
+        climate_datasets_count=climate_ds_count,
+        suitability_available=suit_avail,
+        future_scenarios_count=max(0, scenario_count - 1) if scenario_count > 0 else 0,
         observation_status_label=obs_label,
         climate_baseline_status=climate_status,
         future_scenarios_status=(
@@ -186,6 +225,8 @@ def get_overview(db: Session = Depends(get_db)) -> OverviewResponse:
         ai_model_status=ai_status,
         ai_model_accuracy_label=ai_acc_label,
         data_sources_catalogued=sources_count,
+        top_priorities_preview=top_prios,
+        recent_alerts_preview=recent_alerts,
         modules=MODULES_REGISTRY,
         integrity_principles=INTEGRITY_PRINCIPLES,
     )
@@ -243,6 +284,87 @@ def get_species_by_id_or_slug(identifier: str, db: Session = Depends(get_db)) ->
         or 0
     )
     return _serialize_species(sp, obs_count)
+
+
+@router.get("/species/{identifier}/profile", tags=["Species"])
+def get_species_full_profile(identifier: str, db: Session = Depends(get_db)) -> dict:
+    """Return full botanical dossier: observations, sample photos, suitability baseline, and CMIP6 scenarios."""
+    if identifier.isdigit():
+        sp = db.query(Species).filter(Species.id == int(identifier)).first()
+    else:
+        sp = db.query(Species).filter(Species.slug == identifier).first()
+    if not sp:
+        raise HTTPException(status_code=404, detail=f"Species '{identifier}' was not found.")
+
+    obs_rows = db.query(Observation).filter(Observation.species_id == sp.id).all()
+    nepal_obs = [o for o in obs_rows if o.is_nepal]
+    verified_nepal = [o for o in nepal_obs if not o.is_unverified_citizen]
+    unverified_nepal = [o for o in nepal_obs if o.is_unverified_citizen]
+
+    data_root = get_data_dir()
+    eff_data = data_root if (data_root / "processed" / "images" / "dataset").exists() else ROOT_DIR / "data"
+    img_dir = eff_data / "processed" / "images" / "dataset" / sp.slug
+    photos: list[str] = []
+    if img_dir.exists():
+        for p in sorted(img_dir.glob("*.jpg"))[:6]:
+            photos.append(f"/api/species/{sp.slug}/photos/{p.name}")
+
+    # Load SDM suitability & CMIP6 scenario breakdown if trained
+    sdm_data_dir = data_root if (data_root / "processed" / "sdm" / "sdm_evaluation_report.json").exists() else ROOT_DIR / "data"
+    eval_path = sdm_data_dir / "processed" / "sdm" / "sdm_evaluation_report.json"
+    sdm_eval = None
+    if eval_path.exists():
+        with eval_path.open("r", encoding="utf-8") as f:
+            rep = json.load(f)
+        sdm_eval = next((m for m in rep.get("species_models", []) if m["slug"] == sp.slug), None)
+
+    dist_path = sdm_data_dir / "processed" / "sdm" / f"{sp.slug}_district_summaries.json"
+    top_current_districts: list[dict] = []
+    if dist_path.exists():
+        with dist_path.open("r", encoding="utf-8") as f:
+            dmap = json.load(f)
+        base_rows = [r for r in dmap.get("baseline", []) if r.get("data_sufficient")]
+        base_rows.sort(key=lambda r: float(r.get("current_suitability_mean") or 0.0), reverse=True)
+        top_current_districts = base_rows[:8]
+
+    return {
+        "species": _serialize_species(sp, len(obs_rows)).model_dump(),
+        "photos": photos,
+        "nepal_observations": {
+            "total": len(nepal_obs),
+            "verified": len(verified_nepal),
+            "unverified": len(unverified_nepal),
+            "global_total": len(obs_rows),
+        },
+        "suitability_model": sdm_eval,
+        "top_baseline_districts": top_current_districts,
+        "references": [
+            f"GBIF Backbone Taxonomy (TaxonKey: {sp.gbif_taxon_key})" if sp.gbif_taxon_key else "GBIF Occurrence Archive",
+            f"iNaturalist Community Observations (Taxon ID: {sp.inat_taxon_id})" if sp.inat_taxon_id else "iNaturalist Research-Grade Media",
+            "CHELSA v2.1 Climatologies & CMIP6 Ensembles (Karger et al., CC BY 4.0)",
+            "Copernicus DEM GLO-30 & Sentinel-2 Level-2A (ESA)",
+        ],
+        "disclaimer": (
+            "Ecological notes derive strictly from verified platform taxonomy & Nepal datasets; "
+            "habitat suitability models do not establish confirmed occurrence or invasion probability."
+        ),
+    }
+
+
+@router.get("/species/{slug}/photos/{filename}", tags=["Species"])
+def serve_species_sample_photo(slug: str, filename: str):
+    """Serve verified reference botanical photos cleanly without exposing arbitrary paths."""
+    safe_slug = Path(slug).name
+    safe_name = Path(filename).name
+    if safe_slug != slug or safe_name != filename or ".." in safe_name:
+        raise HTTPException(status_code=400, detail="Invalid filename.")
+    data_root = get_data_dir()
+    eff_data = data_root if (data_root / "processed" / "images" / "dataset").exists() else ROOT_DIR / "data"
+    target = (eff_data / "processed" / "images" / "dataset" / safe_slug / safe_name).resolve()
+    base_dir = (eff_data / "processed" / "images" / "dataset").resolve()
+    if not str(target).startswith(str(base_dir)) or not target.is_file():
+        raise HTTPException(status_code=404, detail="Sample photograph not found.")
+    return FileResponse(path=str(target), media_type="image/jpeg")
 
 
 @router.post(

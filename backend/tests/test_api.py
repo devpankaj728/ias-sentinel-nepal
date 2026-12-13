@@ -580,10 +580,10 @@ def test_phase4_map_boundaries_protected_areas_and_citizen_workflow():
 
 def test_phase5_climate_suitability_alerts_and_pathways():
     """Verify Phase 5 Climate Change Intelligence endpoints if real raster/SDM outputs exist on disk."""
-    # Check health reports phase 5
+    # Check health reports phase >= 5
     h = asyncio.run(_request("GET", "/api/health"))
     assert h.status_code == 200
-    assert h.json()["current_phase"] == 5
+    assert h.json()["current_phase"] >= 5
 
     # Variables & environmental alignment metadata
     vars_res = asyncio.run(_request("GET", "/api/climate/variables"))
@@ -657,4 +657,78 @@ def test_phase5_climate_suitability_alerts_and_pathways():
     path_res = asyncio.run(_request("GET", "/api/pathways/corridors"))
     assert path_res.status_code == 200
     assert "does not prove dispersal" in path_res.json()["disclaimer"].lower()
+
+
+def test_phase6_species_profile_reports_knowledge_and_security():
+    """Verify Phase 6 integration: overview telemetry, species dossiers, CSV/PDF reports, knowledge Q&A, and security headers."""
+    # Overview telemetry & security headers
+    ov = asyncio.run(_request("GET", "/api/overview"))
+    assert ov.status_code == 200
+    assert ov.headers.get("x-content-type-options") == "nosniff"
+    assert ov.headers.get("x-frame-options") == "SAMEORIGIN"
+    oj = ov.json()
+    assert oj["current_phase"] == 6
+    assert len(oj["modules"]) == 19
+    assert all(m["status"] == "active" for m in oj["modules"])
+    assert oj["supported_plant_taxa_count"] >= 7000
+
+    # Species detailed dossier & photo serving
+    prof = asyncio.run(_request("GET", "/api/species/ageratina-adenophora/profile"))
+    assert prof.status_code == 200
+    pj = prof.json()
+    assert pj["species"]["scientific_name"] == "Ageratina adenophora"
+    assert pj["suitability_model"] is not None
+    assert len(pj["photos"]) >= 1
+    first_photo_res = asyncio.run(_request("GET", pj["photos"][0]))
+    assert first_photo_res.status_code == 200
+
+    # Path traversal protection on species sample photos
+    trav_res = asyncio.run(_request("GET", "/api/species/ageratina-adenophora/photos/..%2F..%2Fias_sentinel.db"))
+    assert trav_res.status_code in {400, 404}
+
+    # Unauthorized retrain rejected cleanly (403)
+    unauth_retrain = asyncio.run(
+        _request(
+            "POST",
+            "/api/suitability/predict",
+            json={"species_slug": "ageratina-adenophora", "scenario_key": "ssp370__2041-2070", "retrain_models": True},
+        )
+    )
+    assert unauth_retrain.status_code == 403
+
+    # Reports catalog + CSV & PDF real exports
+    cat_res = asyncio.run(_request("GET", "/api/reports/catalog"))
+    assert cat_res.status_code == 200
+    assert len(cat_res.json()["reports"]) == 7
+
+    for rtype in ["species", "observations", "districts", "scenarios", "suitability", "datasets", "priorities"]:
+        csv_r = asyncio.run(_request("GET", f"/api/reports/export?report_type={rtype}&format=csv"))
+        assert csv_r.status_code == 200
+        assert "IAS Sentinel Nepal" in csv_r.text
+        pdf_r = asyncio.run(_request("GET", f"/api/reports/export?report_type={rtype}&format=pdf"))
+        assert pdf_r.status_code == 200
+        assert pdf_r.content.startswith(b"%PDF-")
+
+    # Knowledge Centre documents, search, and document-grounded Q&A
+    docs_res = asyncio.run(_request("GET", "/api/knowledge/documents"))
+    assert docs_res.status_code == 200
+    assert docs_res.json()["total_documents"] >= 10
+
+    search_res = asyncio.run(_request("GET", "/api/knowledge/search?q=Spatial+Block+CV+AUC"))
+    assert search_res.status_code == 200
+    assert search_res.json()["total_hits"] >= 1
+
+    ask_res = asyncio.run(
+        _request("POST", "/api/knowledge/ask", json={"question": "What Spatial Block CV AUC did Mikania achieve?"})
+    )
+    assert ask_res.status_code == 200
+    assert ask_res.json()["grounded"] is True
+    assert len(ask_res.json()["citations"]) >= 1
+
+    # Unrelated question rejects hallucination cleanly
+    ungrounded = asyncio.run(
+        _request("POST", "/api/knowledge/ask", json={"question": "What is the price of coffee in Antarctica zxq999?"})
+    )
+    assert ungrounded.status_code == 200
+    assert ungrounded.json()["grounded"] is False
 

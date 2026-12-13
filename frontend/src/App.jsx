@@ -11,12 +11,14 @@ import EnvironmentalDataExplorer from './pages/EnvironmentalDataExplorer'
 import FutureScenarios from './pages/FutureScenarios'
 import HistoricalTrends from './pages/HistoricalTrends'
 import InvestigationPriorities from './pages/InvestigationPriorities'
+import KnowledgeCentre from './pages/KnowledgeCentre'
 import NepalDistributionMap from './pages/NepalDistributionMap'
 import NewlySuitableAreas from './pages/NewlySuitableAreas'
 import OverviewDashboard from './pages/OverviewDashboard'
 import PlannedModulePage from './pages/PlannedModulePage'
 import PlantIdentification from './pages/PlantIdentification'
 import ProtectedAreaMonitoring from './pages/ProtectedAreaMonitoring'
+import ReportsDownloads from './pages/ReportsDownloads'
 import SatelliteMonitoring from './pages/SatelliteMonitoring'
 import SpeciesExplorer from './pages/SpeciesExplorer'
 import SpreadPathways from './pages/SpreadPathways'
@@ -45,6 +47,8 @@ const ACTIVE_SLUGS = new Set([
   'historical-trends',
   'satellite-monitoring',
   'spread-pathways',
+  'knowledge-centre',
+  'reports-downloads',
   'about',
 ])
 
@@ -180,6 +184,14 @@ export default function App() {
           <Route
             path="/spread-pathways"
             element={<SpreadPathways />}
+          />
+          <Route
+            path="/knowledge-centre"
+            element={<KnowledgeCentre />}
+          />
+          <Route
+            path="/reports-downloads"
+            element={<ReportsDownloads />}
           />
           <Route
             path="/about"

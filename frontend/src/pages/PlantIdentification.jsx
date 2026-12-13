@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   AlertTriangle,
   CheckCircle2,
@@ -537,6 +538,20 @@ export default function PlantIdentification({ speciesData, onObservationCreated 
                       {submittingObs ? 'Submitting...' : 'Submit Observation (Unverified)'}
                     </button>
                   </div>
+
+                  {obsSuccess && (
+                    <div className="rounded border border-[#2d6245] bg-[#142c20] p-3 text-xs text-[#a5e6be] flex flex-wrap items-center justify-between gap-2">
+                      <span>{obsSuccess}</span>
+                      <div className="flex gap-2">
+                        <Link to="/distribution-map" className="underline font-medium text-[#ece9e1]">
+                          View on Nepal Map &rarr;
+                        </Link>
+                        <Link to="/climate-analysis" className="underline font-medium text-[#8be0ac]">
+                          Climate Suitability &rarr;
+                        </Link>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             )}

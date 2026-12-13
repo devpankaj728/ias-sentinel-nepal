@@ -46,6 +46,8 @@ VERIFIED_OBS_STATUSES = {
     "gbif_human_observation",
     "gbif_preserved_specimen",
     "inat_research_grade",
+    "expert_verified_citizen_report",
+    "verified_external_record",
     "verified",
     "expert_verified",
 }

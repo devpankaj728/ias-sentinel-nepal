@@ -52,3 +52,16 @@
 - **Frontend Pages (9 Active Modules):**
   - [ClimateChangeAnalysis.jsx](file:///c:/Users/sanji/ias-sentinel-nepal/frontend/src/pages/ClimateChangeAnalysis.jsx), [CurrentSuitability.jsx](file:///c:/Users/sanji/ias-sentinel-nepal/frontend/src/pages/CurrentSuitability.jsx), [FutureScenarios.jsx](file:///c:/Users/sanji/ias-sentinel-nepal/frontend/src/pages/FutureScenarios.jsx), [NewlySuitableAreas.jsx](file:///c:/Users/sanji/ias-sentinel-nepal/frontend/src/pages/NewlySuitableAreas.jsx), [EarlyWarningSystem.jsx](file:///c:/Users/sanji/ias-sentinel-nepal/frontend/src/pages/EarlyWarningSystem.jsx), [InvestigationPriorities.jsx](file:///c:/Users/sanji/ias-sentinel-nepal/frontend/src/pages/InvestigationPriorities.jsx), [HistoricalTrends.jsx](file:///c:/Users/sanji/ias-sentinel-nepal/frontend/src/pages/HistoricalTrends.jsx), [SatelliteMonitoring.jsx](file:///c:/Users/sanji/ias-sentinel-nepal/frontend/src/pages/SatelliteMonitoring.jsx), [SpreadPathways.jsx](file:///c:/Users/sanji/ias-sentinel-nepal/frontend/src/pages/SpreadPathways.jsx).
 - **Technical Documentation:** [PHASE5_TECHNICAL_REPORT.md](file:///c:/Users/sanji/ias-sentinel-nepal/docs/PHASE5_TECHNICAL_REPORT.md).
+
+---
+
+## Phase 6 — Final Integration and Hackathon-Ready Application
+**Status:** Completed & Verified
+
+### Implemented
+- **Integrated Overview & Connected Workflow (`OverviewDashboard.jsx`, `/api/overview`, `PlantIdentification.jsx`):** Added all 10 live metrics (supported taxa, target IAS, verified/unverified records, represented Nepal districts, climate datasets, suitability availability, future CMIP6 scenarios, priority leads, and alerts), connected 13-step pipeline links, and verification promotion from citizen report to analysis-ready observations (`expert_verified_citizen_report`).
+- **Botanical Species Profiles (`GET /api/species/{id}/profile`, `SpeciesExplorer.jsx`):** Full target species dossier modal displaying verified dataset photographs, Nepal record counts, baseline suitability metrics, and CMIP6 comparisons.
+- **Reports & Scientific Downloads (`reports_service.py`, `reports_and_knowledge_routes.py`, `ReportsDownloads.jsx`):** UTF-8 CSV and vector `fpdf2` PDF generation for all 7 report types (`species`, `observations`, `districts`, `scenarios`, `suitability`, `datasets`, `priorities`) embedding sources, methods, UTC dates, and mandatory limitations.
+- **Research Knowledge Centre (`knowledge_service.py`, `KnowledgeCentre.jsx`):** Indexed project documentation search and document-grounded Q&A assistant (`POST /api/knowledge/ask`) citing verified local files without fabricating references.
+- **Security & UX Hardening (`main.py`, `climate_and_suitability_routes.py`, `Layout.jsx`, `backend/.env.example`):** Security response headers, safe internal error handling, `X-Reviewer-Token` authorization on report review and SDM model retraining, and clean async status indicators.
+- **Complete Phase 6 Documentation (`docs/`):** Added `architecture.md`, `installation.md`, `api_documentation.md`, `dataset_sources.md`, `data_licensing.md`, `climate_methodology.md`, `model_evaluation.md`, `scientific_limitations.md`, `hackathon_demo.md`, and updated `README.md`.

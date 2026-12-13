@@ -29,6 +29,8 @@ export default function HistoricalTrends() {
   const composite = np?.annual_composite || []
   const stations = np?.stations || []
   const obsSeries = data?.observation_effort_series || []
+  const speciesByDistrict = data?.species_by_district || []
+  const suitabilityShifts = data?.suitability_shift_series || []
 
   return (
     <div className="space-y-6">
@@ -87,6 +89,48 @@ export default function HistoricalTrends() {
                 <Bar dataKey="verified_records" stackId="a" name="Verified Records" fill="#22c55e" />
                 <Bar dataKey="citizen_records" stackId="a" name="Unverified Citizen Reports" fill="#f59e0b" />
               </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-[#26332c] bg-[#161e1a] p-4">
+          <h3 className="text-sm font-semibold text-[#ece9e1] mb-1">
+            Species Records by Top Represented Districts
+          </h3>
+          <p className="text-[11px] text-[#8fa195] mb-3">Reflects digitization intensity &amp; road-corridor effort alongside presence.</p>
+          <div className="h-64">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={speciesByDistrict}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#24322a" />
+                <XAxis dataKey="district" stroke="#9da89f" fontSize={10} angle={-20} textAnchor="end" height={50} />
+                <YAxis stroke="#9da89f" fontSize={11} />
+                <Tooltip contentStyle={{ backgroundColor: '#121815', border: '1px solid #2d3d33', fontSize: 12 }} />
+                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <Bar dataKey="ageratina" stackId="sp" name="Banmara" fill="#22c55e" />
+                <Bar dataKey="mikania" stackId="sp" name="Mikania" fill="#f59e0b" />
+                <Bar dataKey="lantana" stackId="sp" name="Lantana" fill="#38bdf8" />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-[#26332c] bg-[#161e1a] p-4">
+          <h3 className="text-sm font-semibold text-[#ece9e1] mb-1">
+            Projected Suitability Trajectory (% Nepal Land Area, CMIP6 SSP3-7.0)
+          </h3>
+          <p className="text-[11px] text-[#8fa195] mb-3">Baseline (1981–2010) vs CMIP6 horizons across the 3 target species.</p>
+          <div className="h-64">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={suitabilityShifts}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#24322a" />
+                <XAxis dataKey="horizon" stroke="#9da89f" fontSize={11} />
+                <YAxis stroke="#9da89f" fontSize={11} unit="%" />
+                <Tooltip contentStyle={{ backgroundColor: '#121815', border: '1px solid #2d3d33', fontSize: 12 }} />
+                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <Line type="monotone" dataKey="ageratina_ssp370" name="Banmara (SSP3-7.0)" stroke="#22c55e" strokeWidth={2} />
+                <Line type="monotone" dataKey="mikania_ssp370" name="Mikania (SSP3-7.0)" stroke="#f59e0b" strokeWidth={2} />
+                <Line type="monotone" dataKey="lantana_ssp370" name="Lantana (SSP3-7.0)" stroke="#38bdf8" strokeWidth={2} />
+              </LineChart>
             </ResponsiveContainer>
           </div>
         </div>

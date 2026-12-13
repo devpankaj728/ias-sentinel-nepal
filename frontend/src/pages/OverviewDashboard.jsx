@@ -87,62 +87,138 @@ export default function OverviewDashboard({
         </blockquote>
       </section>
 
-      {/* Honest Telemetry KPIs */}
+      {/* Honest Telemetry KPIs (10 Master Indicators) */}
       <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <div className="rounded-lg border border-[#26332c] bg-[#171f1b] p-4">
           <div className="flex items-center justify-between text-xs text-[#9da89f]">
-            <span>Target Invasive Flora</span>
+            <span>Supported Plant Taxa &amp; Target IAS</span>
             <Sprout className="h-4 w-4 text-[#62b580]" />
           </div>
           <p className="mt-2 text-2xl font-semibold text-[#ece9e1]">
-            {overview?.target_species_count ?? 0}
+            {overview?.target_species_count ?? 0} Target IAS
           </p>
           <p className="mt-1 text-xs text-[#89968c]">
-            {overview?.total_species_count ?? 0} total registered in extensible SQLite schema
+            {(overview?.supported_plant_taxa_count ?? 7806).toLocaleString()} PlantCLEF backbone taxa &middot; {overview?.total_species_count ?? 0} SQLite species
           </p>
         </div>
 
         <div className="rounded-lg border border-[#26332c] bg-[#171f1b] p-4">
           <div className="flex items-center justify-between text-xs text-[#9da89f]">
-            <span>Georeferenced Observations</span>
+            <span>Verified &amp; Citizen Observations</span>
             <FileWarning className="h-4 w-4 text-[#d98a2b]" />
           </div>
           <p className="mt-2 text-lg font-semibold text-[#e6c38d]">
-            {totalObservations > 0 ? totalObservations : 'Data unavailable'}
+            {totalObservations > 0 ? `${totalObservations} Records` : 'Data unavailable'}
           </p>
           <p className="mt-1 text-xs text-[#89968c]">
-            {overview?.observation_status_label}
+            {overview?.observation_status_label} &middot; {overview?.districts_represented_count ?? 0}/{overview?.total_nepal_districts ?? 73} districts
           </p>
         </div>
 
         <div className="rounded-lg border border-[#26332c] bg-[#171f1b] p-4">
           <div className="flex items-center justify-between text-xs text-[#9da89f]">
-            <span>Climate &amp; Suitability Layers</span>
+            <span>Climate, Suitability &amp; CMIP6</span>
             <Database className="h-4 w-4 text-[#b8a88a]" />
           </div>
-          <p className="mt-2 text-lg font-semibold text-[#e6c38d]">
-            {overview?.climate_baseline_status?.includes('Data unavailable')
-              ? 'Data unavailable'
-              : overview?.current_phase >= 5
-              ? 'CMIP6 & SDM Active'
-              : 'Baseline Ready (Suitability Pending)'}
+          <p className="mt-2 text-lg font-semibold text-[#8be0ac]">
+            {overview?.suitability_available
+              ? `${overview?.future_scenarios_count ?? 0} Future Scenarios`
+              : 'Data unavailable'}
           </p>
           <p className="mt-1 text-xs text-[#89968c]">
-            {overview?.climate_baseline_status}
+            {overview?.climate_datasets_count ?? 0} climate dataset(s) &middot; {overview?.suitability_available ? 'Baseline SDM Active' : 'Suitability Pending'}
           </p>
         </div>
 
         <div className="rounded-lg border border-[#26332c] bg-[#171f1b] p-4">
           <div className="flex items-center justify-between text-xs text-[#9da89f]">
-            <span>Catalogued Data Sources</span>
+            <span>Monitoring Priorities &amp; Alerts</span>
             <ShieldCheck className="h-4 w-4 text-[#62b580]" />
           </div>
-          <p className="mt-2 text-2xl font-semibold text-[#ece9e1]">
-            {overview?.data_sources_catalogued ?? 0}
+          <p className="mt-2 text-lg font-semibold text-[#ece9e1]">
+            {overview?.top_priorities_preview?.length ?? 0} Priority Leads &middot; {overview?.recent_alerts_preview?.length ?? 0} Alerts
           </p>
           <p className="mt-1 text-xs text-[#89968c]">
-            AI Model: {overview?.ai_model_accuracy_label}
+            Sources: {overview?.data_sources_catalogued ?? 0} &middot; {overview?.ai_model_accuracy_label}
           </p>
+        </div>
+      </section>
+
+      {/* Connected End-to-End Monitoring Pipeline Strip */}
+      <section className="rounded-lg border border-[#26332c] bg-[#161e1a] p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#9be7b9]">
+            Integrated Scientific Monitoring Workflow (13 Connected Stages)
+          </h2>
+          <Link to="/knowledge-centre" className="text-[11px] text-[#8be0ac] hover:underline">
+            Documentation &amp; Hackathon Guide &rarr;
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-[11px]">
+          {[
+            { label: '1. AI Plant ID', to: '/plant-identification' },
+            { label: '2. Citizen Submit', to: '/citizen-reporting' },
+            { label: '3. Distribution Map', to: '/distribution-map' },
+            { label: '4. Climate & SDM', to: '/climate-analysis' },
+            { label: '5. Newly Suitable', to: '/newly-suitable-areas' },
+            { label: '6. Priority Engine', to: '/priority-ranking' },
+            { label: '7. Early Warning & Export', to: '/early-warning' },
+          ].map((step) => (
+            <Link
+              key={step.to}
+              to={step.to}
+              className="rounded border border-[#2b3c32] bg-[#121815] px-2.5 py-2 text-center font-medium text-[#d7dfd9] hover:border-[#4c9a68] hover:text-[#9be7b9] transition"
+            >
+              {step.label}
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Live Previews: Investigation Priorities + Recent Alerts */}
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="rounded-lg border border-[#26332c] bg-[#161e1a] p-4 space-y-2.5 text-xs">
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm font-semibold text-[#ece9e1]">Top Field Investigation Priorities</h3>
+            <Link to="/priority-ranking" className="text-[#8be0ac] hover:underline">Full Ranking &rarr;</Link>
+          </div>
+          {(overview?.top_priorities_preview || []).length === 0 ? (
+            <p className="text-[#8fa195]">Priority rankings unavailable until suitability models finish running.</p>
+          ) : (
+            <div className="space-y-1.5">
+              {overview.top_priorities_preview.map((p) => (
+                <div key={p.district} className="flex items-center justify-between gap-2 rounded bg-[#121815] px-3 py-2 border border-[#222f28]">
+                  <div>
+                    <span className="font-semibold text-[#ece9e1]">#{p.rank} {p.district}</span>
+                    <span className="text-[#8fa195]"> ({p.province}) &middot; {p.lead_species}</span>
+                  </div>
+                  <span className="font-semibold text-amber-300">{p.priority_score}/100</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="rounded-lg border border-[#26332c] bg-[#161e1a] p-4 space-y-2.5 text-xs">
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm font-semibold text-[#ece9e1]">Recent Evidence-Based Alerts</h3>
+            <Link to="/early-warning" className="text-[#8be0ac] hover:underline">All Alerts &rarr;</Link>
+          </div>
+          {(overview?.recent_alerts_preview || []).length === 0 ? (
+            <p className="text-[#8fa195]">No evidence-based monitoring alerts generated yet.</p>
+          ) : (
+            <div className="space-y-1.5">
+              {overview.recent_alerts_preview.map((al) => (
+                <div key={al.alert_id} className="rounded bg-[#121815] px-3 py-2 border border-[#222f28]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold text-[#ece9e1] truncate">{al.title}</span>
+                    <span className="uppercase text-[10px] text-amber-300 shrink-0">{al.severity}</span>
+                  </div>
+                  <div className="text-[11px] text-[#8fa195] truncate">{al.location} &middot; {al.verification_status}</div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

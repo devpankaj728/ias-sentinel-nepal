@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { Plus, Sprout, X } from 'lucide-react'
-import { createSpecies } from '../services/api'
+import { Link } from 'react-router-dom'
+import { Eye, Plus, Sprout, X } from 'lucide-react'
+import { createSpecies, fetchSpeciesProfile } from '../services/api'
 import IntegrityBanner from '../components/IntegrityBanner'
 
 const INITIAL_FORM = {
@@ -25,6 +26,18 @@ export default function SpeciesExplorer({ speciesData, onRefresh }) {
   const [form, setForm] = useState(INITIAL_FORM)
   const [submitting, setSubmitting] = useState(false)
   const [formError, setFormError] = useState(null)
+  const [dossier, setDossier] = useState(null)
+  const [loadingDossier, setLoadingDossier] = useState(false)
+
+  async function handleOpenDossier(slug) {
+    setLoadingDossier(true)
+    try {
+      const prof = await fetchSpeciesProfile(slug)
+      setDossier(prof)
+    } finally {
+      setLoadingDossier(false)
+    }
+  }
 
   const items = (speciesData?.items || []).filter((item) =>
     filterTarget ? item.is_target_invasive : true
@@ -255,11 +268,19 @@ export default function SpeciesExplorer({ speciesData, onRefresh }) {
                 )}
               </div>
 
-              <div className="text-right text-xs text-[#9da89f] space-y-0.5">
+              <div className="text-right text-xs text-[#9da89f] space-y-1">
                 <div>
                   Family: <strong className="text-[#ece9e1]">{sp.family}</strong>
                 </div>
                 <div>Taxonomic status: {sp.taxonomic_status}</div>
+                <button
+                  type="button"
+                  onClick={() => handleOpenDossier(sp.slug)}
+                  className="inline-flex items-center gap-1 rounded border border-[#34694d] bg-[#162b20] px-2.5 py-1 text-[11px] font-medium text-[#9be7b9] hover:bg-[#1e3a2b]"
+                >
+                  <Eye className="h-3 w-3" />
+                  Open Full Profile &amp; Suitability
+                </button>
               </div>
             </div>
 
@@ -284,6 +305,114 @@ export default function SpeciesExplorer({ speciesData, onRefresh }) {
           </article>
         ))}
       </div>
+
+      {(dossier || loadingDossier) && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Species Detailed Profile">
+          <div className="max-w-4xl w-full rounded-xl border border-[#34694d] bg-[#121a16] p-6 space-y-5 text-xs shadow-2xl max-h-[90vh] overflow-y-auto">
+            {loadingDossier && !dossier ? (
+              <div className="py-12 text-center text-[#9da89f]">Loading botanical dossier, photos, and suitability projections...</div>
+            ) : (
+              dossier && (
+                <>
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h2 className="text-xl font-semibold text-[#ece9e1]">{dossier.species.common_name}</h2>
+                      <p className="text-sm italic text-[#b8a88a]">{dossier.species.scientific_name} ({dossier.species.family})</p>
+                      {dossier.species.nepali_name && <p className="text-xs text-[#9da89f]">Nepali: {dossier.species.nepali_name}</p>}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setDossier(null)}
+                      className="rounded p-1.5 text-[#9da89f] hover:bg-[#1f2c25]"
+                      aria-label="Close species profile"
+                    >
+                      <X className="h-5 w-5" />
+                    </button>
+                  </div>
+
+                  {dossier.photos?.length > 0 && (
+                    <div>
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-[#8fa195] mb-2">
+                        Verified Dataset Reference Photographs
+                      </div>
+                      <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                        {dossier.photos.map((url, idx) => (
+                          <img
+                            key={idx}
+                            src={url}
+                            alt={`${dossier.species.scientific_name} reference ${idx + 1}`}
+                            className="h-20 w-full rounded object-cover border border-[#28352e]"
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div className="rounded bg-[#0e1512] p-3 border border-[#24322a] space-y-1">
+                      <div className="font-semibold text-[#ece9e1]">Ecology, Habitat &amp; Known Distribution</div>
+                      <p className="text-[#cbd5ce]">{dossier.species.ecology_summary || 'Data unavailable'}</p>
+                      <p className="text-[#9da89f]">{dossier.species.habitat_notes || ''}</p>
+                      <p className="text-[#8fa195]">Native range: {dossier.species.native_region || 'Data unavailable'} &middot; Elevation: {dossier.species.elevation_notes || 'N/A'}</p>
+                    </div>
+                    <div className="rounded bg-[#0e1512] p-3 border border-[#24322a] space-y-1">
+                      <div className="font-semibold text-[#ece9e1]">Nepal Observations &amp; Suitability Summary</div>
+                      <p>Nepal records: <strong className="text-[#8be0ac]">{dossier.nepal_observations?.verified ?? 0} verified</strong> / <strong className="text-amber-300">{dossier.nepal_observations?.unverified ?? 0} unverified</strong> (Global dataset: {dossier.nepal_observations?.global_total ?? 0})</p>
+                      {dossier.suitability_model ? (
+                        <>
+                          <p>Spatial Block CV AUC: <strong className="text-[#8be0ac]">{dossier.suitability_model.spatial_cv_metrics?.auc}</strong> | Max TSS: {dossier.suitability_model.spatial_cv_metrics?.max_tss} ({dossier.suitability_model.validation_quality})</p>
+                          <p className="text-[#9da89f]">Top baseline districts: {(dossier.top_baseline_districts || []).slice(0, 4).map((d) => `${d.district} (${d.current_suitability_mean})`).join(', ')}</p>
+                        </>
+                      ) : (
+                        <p className="text-[#9da89f]">Habitat suitability model not yet generated for this registered species.</p>
+                      )}
+                    </div>
+                  </div>
+
+                  {dossier.suitability_model?.scenario_stats && (
+                    <div className="rounded bg-[#0e1512] p-3 border border-[#24322a] overflow-x-auto">
+                      <div className="font-semibold text-[#ece9e1] mb-2">Future CMIP6 Scenario Comparisons</div>
+                      <table className="w-full text-left text-[11px]">
+                        <thead className="text-[#8fa195] border-b border-[#222f28]">
+                          <tr>
+                            <th className="py-1 pr-3">Scenario &amp; Horizon</th>
+                            <th className="py-1 pr-3">Baseline Suitable %</th>
+                            <th className="py-1 pr-3">Future Suitable %</th>
+                            <th className="py-1 pr-3">Potentially Newly Suitable %</th>
+                            <th className="py-1">Mean Uncertainty</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#1b2620]">
+                          {Object.values(dossier.suitability_model.scenario_stats).map((sc) => (
+                            <tr key={sc.scenario_key}>
+                              <td className="py-1 pr-3 text-[#ece9e1]">{sc.ssp_label} ({sc.period})</td>
+                              <td className="py-1 pr-3">{sc.pct_nepal_currently_suitable}%</td>
+                              <td className="py-1 pr-3 text-[#8be0ac]">{sc.pct_nepal_future_suitable}%</td>
+                              <td className="py-1 pr-3 text-amber-300">+{sc.pct_nepal_potentially_newly_suitable}%</td>
+                              <td className="py-1 text-[#9da89f]">{sc.mean_uncertainty}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#24322a]">
+                    <div className="text-[10px] text-[#8fa195]">
+                      Sources: {(dossier.references || []).join(' | ')}
+                    </div>
+                    <div className="flex gap-2">
+                      <Link to="/distribution-map" className="rounded border border-[#34694d] bg-[#162b20] px-3 py-1.5 text-[#9be7b9]">Nepal Map</Link>
+                      <Link to="/climate-analysis" className="rounded border border-[#34694d] bg-[#1f4d36] px-3 py-1.5 text-white">Climate Analysis</Link>
+                      <button type="button" onClick={() => setDossier(null)} className="rounded bg-[#26332c] px-3 py-1.5 text-[#ece9e1]">Close</button>
+                    </div>
+                  </div>
+                </>
+              )
+            )}
+          </div>
+        </div>
+      )}
     </div>
   )
 }

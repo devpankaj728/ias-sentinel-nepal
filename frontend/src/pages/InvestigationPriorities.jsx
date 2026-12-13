@@ -87,7 +87,7 @@ export default function InvestigationPriorities() {
               <th className="px-3 py-2">Verified / Pending</th>
               <th className="px-3 py-2">Nearest Protected Area</th>
               <th className="px-3 py-2">Uncertainty</th>
-              <th className="px-3 py-2">Transparent Selection Rationale</th>
+              <th className="px-3 py-2">Transparent Selection Rationale &amp; Additional Info Required</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#202a24]">
@@ -113,7 +113,14 @@ export default function InvestigationPriorities() {
                   {row.nearest_protected_area ? `${row.nearest_protected_area} (${row.nearest_pa_distance_km} km)` : '—'}
                 </td>
                 <td className="px-3 py-2 text-[#9da89f]">{row.uncertainty_score} ({row.uncertainty_level})</td>
-                <td className="px-3 py-2 text-[11px] text-[#cbd5ce] max-w-md">{row.explanation}</td>
+                <td className="px-3 py-2 text-[11px] text-[#cbd5ce] max-w-md space-y-1">
+                  <div>{row.explanation}</div>
+                  {row.additional_info_required && (
+                    <div className="text-[10px] text-[#8be0ac]">
+                      <strong>Required Info:</strong> {row.additional_info_required}
+                    </div>
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>

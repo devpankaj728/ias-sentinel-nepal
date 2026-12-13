@@ -211,6 +211,16 @@ def compute_investigation_priorities(
         if unverified_cnt > 0:
             reasons.append(f"{unverified_cnt} unverified citizen report(s) pending expert review")
 
+        needs_list: list[str] = []
+        if unverified_cnt > 0:
+            needs_list.append(f"Expert verification for {unverified_cnt} pending citizen report(s)")
+        if nearby_verified == 0:
+            needs_list.append("Baseline botanical presence/absence transect along road and riparian edges")
+        else:
+            needs_list.append("Longitudinal seasonal monitoring across adjacent habitat fragments")
+        if mean_unc >= 0.40:
+            needs_list.append("Higher-resolution local microclimate and land-cover validation")
+
         ranked.append(
             {
                 "district": dname,
@@ -240,6 +250,7 @@ def compute_investigation_priorities(
                     "verified_occurrence_presence": round(c_verified * 6.0, 1),
                 },
                 "explanation": "; ".join(reasons) + ".",
+                "additional_info_required": "; ".join(needs_list) + ".",
             }
         )
 

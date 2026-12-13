@@ -1,70 +1,51 @@
 # IAS Sentinel Nepal — System Architecture
 
-## 1. Mission & Research Question
-
-**Research Question:**
-> *"How could changing climate conditions influence the potential distribution of invasive alien plants in Nepal, and which locations should be monitored?"*
-
-IAS Sentinel Nepal combines AI plant identification, biodiversity observations, climate data, GIS, environmental suitability modelling, citizen science, and early-warning decision support inside a single modular repository (`ias-sentinel-nepal/`).
-
----
-
-## 2. Repository Structure
+## 1. Overview
+IAS Sentinel Nepal integrates ecological biodiversity repositories, image-based AI recognition, climate projections, spatial GIS monitoring, explainable species distribution modelling (SDM), citizen science verification, and reproducible scientific reporting inside a unified architecture in `ias-sentinel-nepal/`.
 
 ```text
-ias-sentinel-nepal/
-├── backend/
-│   ├── app/
-│   │   ├── api/v1/          # REST endpoints mounted at /api and /api/v1
-│   │   ├── core/            # Configuration, settings, module registry, integrity charter
-│   │   ├── db/              # SQLAlchemy engine, session lifecycle, factual seed
-│   │   ├── models/          # 11 extensible ORM models
-│   │   ├── schemas/         # Pydantic v2 request/response contracts
-│   │   └── main.py          # FastAPI application entrypoint
-│   ├── tests/               # Pytest integration suite
-│   ├── pyproject.toml
-│   └── requirements.txt
-├── frontend/
-│   ├── src/
-│   │   ├── components/      # Shared layout & scientific integrity banners
-│   │   ├── data/            # Client route registry for all 19 modules
-│   │   ├── pages/           # Module views (Overview, Species Explorer, Data Explorer, About, Planned)
-│   │   ├── services/        # Axios API client
-│   │   ├── App.jsx
-│   │   ├── index.css        # Deep forest green & charcoal environmental theme
-│   │   └── main.jsx
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.js
-├── data/                    # SQLite database (ias_sentinel.db) & future raster/vector inputs
-├── ml/                      # Future Phase 2 plant recognition & Phase 5 SDM pipelines
-├── docs/                    # Architecture, data source assessments, phase log
-└── README.md
+[React + Vite + Tailwind + Leaflet + Recharts Frontend (19 Active Modules)]
+                                 |
+                        HTTP / JSON / Multipart / PNG-PDF-CSV
+                                 v
+[FastAPI Backend (/api & /api/v1) + Security Headers + Pydantic Validation]
+   |-- Identification Engine (ml/ & services/ai_identification.py)
+   |     -> PlantCLEF2024 MobileNetV4 backbone (timm) + Invasive Screener Head
+   |-- Spatial Monitoring & Citizen Workflow (spatial_monitoring.py, citizen_reports.py)
+   |     -> Ray-casting ADM1/ADM2 assignment + OSM Protected Area distance + VerificationRecord
+   |-- Climate & Geospatial Pipeline (climate_raster_pipeline.py)
+   |     -> CHELSA v2.1 1981-2010 + 9 CMIP6 Ensembles + Copernicus DEM + ESA WorldCover + Natural Earth + NASA POWER + Sentinel-2 L2A NDVI
+   |-- Habitat Suitability & Validation Engine (sdm_suitability_engine.py)
+   |     -> MaxEntQuadraticModel (L-BFGS-B) + BaggedTreeEnsembleSDM + 4-Fold Spatial Block CV
+   |-- Priority & Alert Engines (early_warning_and_priority.py)
+   |     -> Multi-criteria Priority Index + 6-category Evidence-Backed Early Warnings
+   |-- Reproducible Exports & Grounded Knowledge (reports_service.py, knowledge_service.py)
+         -> UTF-8 CSV + fpdf2 PDF Exports + TF-IDF Document-Grounded Q&A
+                                 |
+                                 v
+        [SQLite Database (data/ias_sentinel.db) + Aligned NPZ/GeoJSON Cache]
 ```
 
----
+## 2. Database Schema
+SQLAlchemy models persisted in `data/ias_sentinel.db`:
+- `species`: Extensible taxonomic registry (`slug`, `common_name`, `scientific_name`, `family`, `gbif_taxon_key`, `inat_taxon_id`, `is_target_invasive`).
+- `observations`: Cleaned GBIF/iNaturalist/citizen occurrences with `is_nepal`, `verification_status`, `is_unverified_citizen`, and source licensing.
+- `data_sources`, `dataset_inventory`, `data_quality_reports`: External data provenance and automated cleaning audits.
+- `uploaded_images`, `identification_results`, `model_versions`: Image recognition submissions, dual-level screening outputs, human review state, and active model tracking (`v1.0.0` AI + `sdm-v1.0-*` SDMs).
+- `climate_datasets`, `climate_scenarios`, `environmental_records`: Baseline `1981-2010`, CMIP6 ensemble horizons, and Nepal meteorological station records.
+- `citizen_reports`, `verification_records`: Photo-validated public reports separated from confirmed observations until reviewed with `X-Reviewer-Token`.
 
-## 3. Database Schema (11 Relational Tables)
-
-Managed via SQLAlchemy ORM in `backend/app/models/`:
-1. **`species`**: Target & reference plant species (extensible via `POST /api/species` without schema edits).
-2. **`observations`**: Georeferenced occurrence records with `source_type`, `verification_status`, and `is_unverified_citizen`.
-3. **`data_sources`**: External biodiversity, climate, image, and geospatial dataset catalog.
-4. **`uploaded_images`**: Metadata & hash tracking for uploaded plant images.
-5. **`identification_results`**: Two-tier general plant ID + target invasive screening outputs.
-6. **`model_versions`**: AI & SDM model registry with explicit evaluation status (never fabricated accuracy).
-7. **`climate_datasets`**: Staged/ingested climate & elevation datasets.
-8. **`climate_scenarios`**: Historical baseline & CMIP6/SSP future climate scenario definitions.
-9. **`environmental_records`**: Site-level or grid-cell climate/elevation/land-cover predictors.
-10. **`citizen_reports`**: Citizen field submissions separated from confirmed records until reviewed.
-11. **`verification_records`**: Expert/curator verification audit trail.
-
----
-
-## 4. Scientific Integrity Enforcement
-
-1. **No fabricated data**: Zero synthetic observations, climate readings, or model accuracies.
-2. **Explicit unavailability**: Unpopulated metrics return and render `"Data unavailable"` or `"Insufficient data"`.
-3. **Strict terminology**: Habitat suitability is never equated with confirmed occurrence or invasion probability.
-4. **Citizen science separation**: Unverified citizen submissions are labeled separately from verified records.
-5. **AI screening safeguards**: An `"Unknown or unsupported plant"` result is never treated as proof that a plant is non-invasive.
+## 3. Connected 13-Step Operational Flow
+1. Photograph uploaded (`/plant-identification`) ->
+2. General PlantCLEF2024 identification + Tier 2 invasive screening ->
+3. User submits observation or citizen report ->
+4. Stored in SQLite strictly labeled unverified ->
+5. Displayed cleanly under unverified marker styling (`/distribution-map`) ->
+6. Authorized reviewer audits via `X-Reviewer-Token` (`/citizen-reporting`) ->
+7. Approved reports promote to `expert_verified_citizen_report` in `observations` ->
+8. Verified Nepal observations feed SDM calibration (`sdm_suitability_engine.py`) ->
+9. Baseline & CMIP6 suitability analyzed (`/climate-analysis`) ->
+10. Potentially newly suitable districts flagged (`/newly-suitable-areas`) ->
+11. District priorities ranked (`/priority-ranking`) ->
+12. Evidence-based alerts generated (`/early-warning`) ->
+13. CSV/PDF reports & grounded docs served (`/reports-downloads`, `/knowledge-centre`).

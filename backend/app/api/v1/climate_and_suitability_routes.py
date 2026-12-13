@@ -9,12 +9,13 @@ import json
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query
+from fastapi import APIRouter, BackgroundTasks, Depends, Header, HTTPException, Query
 import numpy as np
 from PIL import Image
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.db.session import SessionLocal, get_db
 from app.models.climate import ClimateDataset, ClimateScenario
 from app.models.observation import Observation
@@ -38,7 +39,7 @@ from app.services.sdm_suitability_engine import (
     VERIFIED_OBS_STATUSES,
     train_and_project_all_species,
 )
-from app.services.spatial_monitoring import get_boundary_geojson
+from app.services.spatial_monitoring import find_nepal_admin, get_boundary_geojson
 
 climate_router = APIRouter(tags=["Climate & Suitability Intelligence"])
 
@@ -133,11 +134,17 @@ class SuitabilityPredictRequest(BaseModel):
 def predict_suitability(
     payload: SuitabilityPredictRequest,
     background_tasks: BackgroundTasks,
+    x_reviewer_token: str | None = Header(default=None),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
     """Return immediate experimental suitability statistics for species/scenario, or queue async model retrain."""
     data_dir = _resolve_phase5_data_dir()
     if payload.retrain_models:
+        if x_reviewer_token != settings.expert_review_token:
+            raise HTTPException(
+                status_code=403,
+                detail="Authorized admin/reviewer token required to trigger model retraining.",
+            )
         background_tasks.add_task(_run_retrain_background, data_dir)
         return {
             "status": "accepted_background_training",
@@ -521,6 +528,47 @@ def get_environmental_trends(db: Session = Depends(get_db)) -> dict[str, Any]:
             bucket["lantana"] += 1
 
     obs_series = [year_counts[y] for y in sorted(year_counts.keys()) if y >= 1990]
+
+    # Top districts by species observation records
+    district_buckets: dict[str, dict[str, Any]] = {}
+    for ob, sp in obs_rows:
+        dname = ob.province_or_district
+        if not dname:
+            adm = find_nepal_admin(float(ob.latitude), float(ob.longitude))
+            dname = adm.get("district") or "Unspecified"
+        else:
+            dname = dname.split(",")[0].strip()
+        dbkt = district_buckets.setdefault(
+            dname,
+            {"district": dname, "ageratina": 0, "mikania": 0, "lantana": 0, "total": 0},
+        )
+        dbkt["total"] += 1
+        if "ageratina" in sp.slug:
+            dbkt["ageratina"] += 1
+        elif "mikania" in sp.slug:
+            dbkt["mikania"] += 1
+        elif "lantana" in sp.slug:
+            dbkt["lantana"] += 1
+    top_districts = sorted(district_buckets.values(), key=lambda x: x["total"], reverse=True)[:12]
+
+    # Suitability trajectory across baseline -> 2011-2040 -> 2041-2070 -> 2071-2100 (SSP3-7.0 & SSP5-8.5)
+    eval_report = _load_json(data_dir / "processed" / "sdm" / "sdm_evaluation_report.json") or {}
+    suitability_shift_series: list[dict[str, Any]] = []
+    for horizon in ["baseline", "2011-2040", "2041-2070", "2071-2100"]:
+        row_pt: dict[str, Any] = {"horizon": "1981-2010" if horizon == "baseline" else horizon}
+        for sp_ev in eval_report.get("species_models", []):
+            key = sp_ev["slug"].split("-")[0]
+            if horizon == "baseline":
+                st = next(iter(sp_ev.get("scenario_stats", {}).values()), {})
+                row_pt[f"{key}_ssp370"] = st.get("pct_nepal_currently_suitable", 0)
+                row_pt[f"{key}_ssp585"] = st.get("pct_nepal_currently_suitable", 0)
+            else:
+                st370 = sp_ev.get("scenario_stats", {}).get(f"ssp370__{horizon}", {})
+                st585 = sp_ev.get("scenario_stats", {}).get(f"ssp585__{horizon}", {})
+                row_pt[f"{key}_ssp370"] = st370.get("pct_nepal_future_suitable", 0)
+                row_pt[f"{key}_ssp585"] = st585.get("pct_nepal_future_suitable", 0)
+        suitability_shift_series.append(row_pt)
+
     return {
         "reporting_bias_disclaimer": (
             "Annual observation totals strongly reflect smartphone citizen-science adoption (iNaturalist/GBIF growth after 2015) "
@@ -528,6 +576,8 @@ def get_environmental_trends(db: Session = Depends(get_db)) -> dict[str, Any]:
         ),
         "nasa_power": nasa_trends,
         "observation_effort_series": obs_series,
+        "species_by_district": top_districts,
+        "suitability_shift_series": suitability_shift_series,
     }
 
 

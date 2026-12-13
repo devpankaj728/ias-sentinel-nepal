@@ -242,4 +242,35 @@ export async function fetchSpreadPathways() {
   return data
 }
 
+// Phase 6 — Species Profile, Reports (CSV/PDF), and Research Knowledge Centre APIs
+export async function fetchSpeciesProfile(idOrSlug) {
+  const { data } = await apiClient.get(`/species/${idOrSlug}/profile`)
+  return data
+}
+
+export async function fetchReportsCatalog() {
+  const { data } = await apiClient.get('/reports/catalog')
+  return data
+}
+
+export function getReportExportUrl(reportType, format = 'csv', scenarioKey = 'ssp370__2041-2070') {
+  const base = import.meta.env.VITE_API_BASE_URL || '/api'
+  return `${base}/reports/export?report_type=${encodeURIComponent(reportType)}&format=${encodeURIComponent(format)}&scenario_key=${encodeURIComponent(scenarioKey)}`
+}
+
+export async function fetchKnowledgeDocuments() {
+  const { data } = await apiClient.get('/knowledge/documents')
+  return data
+}
+
+export async function searchKnowledge(q) {
+  const { data } = await apiClient.get('/knowledge/search', { params: { q } })
+  return data
+}
+
+export async function askKnowledge(question) {
+  const { data } = await apiClient.post('/knowledge/ask', { question })
+  return data
+}
+
 export default apiClient

@@ -2,8 +2,9 @@
 
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from app.api.v1.router import router as api_router
 from app.core.config import settings
@@ -43,6 +44,26 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    """Attach standard security headers without leaking configuration secrets."""
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "SAMEORIGIN"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    return response
+
+
+@app.exception_handler(Exception)
+async def safe_unhandled_exception_handler(_request: Request, _exc: Exception):
+    """Return safe generic message on unexpected server errors without leaking stack traces."""
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "An internal processing error occurred. Please check inputs or retry."},
+    )
+
 
 # Mount primary endpoints at /api (per Phase 1 spec) and keep /api/v1 alias
 app.include_router(api_router, prefix="/api")
