@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session, joinedload
 
 from app.api.v1.data_routes import data_router
 from app.api.v1.identification_routes import id_router
+from app.api.v1.map_and_report_routes import map_report_router
 from app.core.config import settings
 from app.core.registry import INTEGRITY_PRINCIPLES, MODULES_REGISTRY
 from app.db.session import get_db
@@ -24,10 +25,12 @@ from app.schemas.observation import (
 )
 from app.schemas.species import SpeciesCreate, SpeciesListResponse, SpeciesRead
 from app.schemas.system import HealthResponse, OverviewResponse
+from app.services.data_cleaning import is_within_nepal_bbox
 
 router = APIRouter()
 router.include_router(data_router)
 router.include_router(id_router)
+router.include_router(map_report_router)
 
 
 def _serialize_species(sp: Species, obs_count: int) -> SpeciesRead:
@@ -160,7 +163,7 @@ def get_overview(db: Session = Depends(get_db)) -> OverviewResponse:
             "of invasive alien plants in Nepal, and which locations should be monitored?"
         ),
         current_phase=settings.current_phase,
-        phase_label="Phase 3 — Two-Level AI Plant Identification & Invasive Screening",
+        phase_label="Phase 4 — Nepal Distribution Map, Protected Areas & Citizen Monitoring",
         database_connected=db_ok,
         target_species_count=target_species,
         total_species_count=total_species,
@@ -320,6 +323,7 @@ def create_observation(
         else "unverified_citizen_report"
     )
 
+    in_nepal = is_within_nepal_bbox(payload.latitude, payload.longitude)
     obs = Observation(
         species_id=payload.species_id,
         source_type=payload.source_type,
@@ -329,6 +333,8 @@ def create_observation(
         coordinate_uncertainty_m=payload.coordinate_uncertainty_m,
         elevation_m=payload.elevation_m,
         province_or_district=payload.province_or_district,
+        country_code="NP" if in_nepal else None,
+        is_nepal=in_nepal,
         observed_at=payload.observed_at,
         verification_status=verification_status,
         is_unverified_citizen=not is_external_verified,

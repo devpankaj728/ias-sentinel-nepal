@@ -3,33 +3,33 @@
 ## Phase 1 — Foundation, Database Schema, API & Scientific Shell
 **Status:** Completed & Verified
 
----
-
 ## Phase 2 — Real Data Collection and Management
 **Status:** Completed & Verified
 
-- Collected and cleaned 735 plant occurrences (516 Nepal, 219 broader) from GBIF & iNaturalist.
-- Audited Pl@ntNet-300K-v2 (1,000 taxa, 306,087 image entries) confirming 0/3 target invasive species are covered.
-- Collected NASA POWER climatology + Open-Meteo elevation across 6 Nepal stations, 11 OSM Nepal protected areas, and verified HTTP 200 access to WorldClim v2.1, CMIP6 SSP2-4.5/SSP5-8.5, CHELSA v2.1, and ESA WorldCover 10m.
+## Phase 3 — Two-Level AI Plant Identification & Invasive Screening
+**Status:** Completed & Verified
 
 ---
 
-## Phase 3 — Two-Level AI Plant Identification & Invasive Screening
-**Status:** Completed & Verified (waiting for user approval before Phase 4)
+## Phase 4 — Nepal Distribution Map and Field Monitoring
+**Status:** Completed & Verified (waiting for user approval before Phase 5)
 
 ### Implemented
-- **Real Botanical Image Dataset (`ml/prepare_image_dataset.py`):**
-  - Downloaded and preprocessed 320 CC-licensed Research-Grade image candidates across *Ageratina adenophora*, *Mikania micrantha*, *Lantana camara*, and `non_target_flora` (*Rhododendron arboreum*, *Bidens pilosa*, *Ageratum conyzoides*, *Artemisia vulgaris*, *Ficus religiosa*).
-  - Removed 1 exact SHA-256 duplicate and 6 perceptual dHash duplicates -> **313 unique valid images**.
-  - Stratified split: `train=219`, `val=47`, `test=47`.
-- **Two-Level Recognition Architecture (`ml/train_and_evaluate.py` & `plant_identification.py`):**
-  - **Tier 1 (General Recognition):** Pretrained `PlantNet/mobilenetv4-hybrid-m-plantclef2024` (Apache-2.0, **7,806 botanical species** with scientific name, genus, family, top-5 alternatives, and `Unknown / Needs Expert Verification` fallback below `25%` confidence).
-  - **Tier 2 (Target Invasive Screening):** Standardized transfer-learning linear head + cosine out-of-distribution floor (`0.6654`) trained on extracted MobileNetV4 botanical embeddings, distinguishing all 5 required states (`High-confidence model match`, `Possible invasive match`, `Uncertain identification`, `No target invasive match detected`, `Unknown or unsupported plant`).
-  - Held-out `test` split (`n=47`): accuracy `1.0` (`47/47`), macro-F1 `1.0`, per-class precision/recall/F1 and confusion matrix saved in `ml/artifacts/v1_mobilenetv4_plantclef/evaluation_report.json` and registered in SQLite `model_versions` (`v1.0.0`).
-- **Backend APIs (`backend/app/api/v1/identification_routes.py`):**
-  - `POST /api/identify`, `GET /api/identifications`, `GET /api/identifications/{id}/image`, `POST /api/identifications/{id}/verify` (human verification), `GET /api/models`, and `POST /api/observations` integration.
-- **Frontend (`frontend/src/pages/PlantIdentification.jsx`):**
-  - Image upload & preview, optional GPS coordinates & district, Tier 1 + Tier 2 result cards, uncertainty & non-invasive safeguards, `Submit Observation (Unverified)` button, identification history with human verification actions, and model precision/recall/confusion matrix tab.
+- **Master Dataset Sources Reference:** Added standalone machine-readable [dataset_sources_registry.json](file:///c:/Users/sanji/ias-sentinel-nepal/data/metadata/dataset_sources_registry.json) and [DATASET_SOURCES_REFERENCE.md](file:///c:/Users/sanji/ias-sentinel-nepal/docs/DATASET_SOURCES_REFERENCE.md).
+- **Nepal GIS Boundaries & Protected Areas:**
+  - Downloaded and simplified geoBoundaries Nepal `ADM0` (national), `ADM1` (7 provinces), and `ADM2` (75 polygons / 73 unique district names) GeoJSONs under `data/processed/geospatial/`.
+  - Extracted 15 Nepal protected-area polygon boundaries from OpenStreetMap Overpass API (`Langtang NP`, `Sagarmatha NP`, `Chitwan NP`, `Bardiya NP`, `Annapurna CA`, `Parsa NP`, `Koshi Tappu WR`, `Shukla Phanta NP`, etc.) into `data/processed/geospatial/nepal_protected_areas.geojson`.
+- **Spatial Monitoring & Protected-Area Proximity (`backend/app/services/spatial_monitoring.py`, `geospatial_utils.py`):**
+  - Pure-Python point-in-polygon province/district assignment and geodesic protected-area boundary distance calculations.
+  - Strict separation of 3 marker categories: `verified`, `unverified_report`, and `ai_suggestion`.
+- **Citizen Reporting & Authorized Expert Verification (`backend/app/services/citizen_reports.py`):**
+  - Photo validation (`<= 10 MB`, image verification, EXIF normalization, SHA-256 duplicate blocking), coordinate & spatio-temporal duplicate validation, reporter privacy masking, precision rounding, and `X-Reviewer-Token`-protected review workflow (`approve`, `reject`, `request_more_info`, `correct_identification`) with full `VerificationRecord` audit trail.
+- **Backend APIs (`backend/app/api/v1/map_and_report_routes.py`):**
+  - `GET /api/map/observations`, `GET /api/map/protected-areas`, `GET /api/map/boundaries`, `GET /api/map/statistics`, `GET /api/map/districts`, `POST /api/reports`, `GET /api/reports`, `GET /api/reports/{id}`, `GET /api/reports/{id}/photo`, `PUT /api/reports/{id}/review`, `GET /api/protected-areas/monitoring`.
+- **Frontend Modules:**
+  - [NepalDistributionMap.jsx](file:///c:/Users/sanji/ias-sentinel-nepal/frontend/src/pages/NepalDistributionMap.jsx): React Leaflet + OpenStreetMap map with distinct SVG icons for verified / unverified / AI markers, province/district/species/date/source/tier filters, boundary & protected-area overlays, rich popups with source links & photos, monitoring statistics, reporting trends, and district coverage/survey-gap cards.
+  - [ProtectedAreaMonitoring.jsx](file:///c:/Users/sanji/ias-sentinel-nepal/frontend/src/pages/ProtectedAreaMonitoring.jsx): Interactive protected-area map + proximity table with explicit safeguard that proximity != ecological damage.
+  - [CitizenReporting.jsx](file:///c:/Users/sanji/ias-sentinel-nepal/frontend/src/pages/CitizenReporting.jsx): Geolocation-assisted citizen submission form + authorized expert review queue.
 
 ### Remaining / Pending Subsequent Phases
-- **Phase 4+** (Interactive Nepal distribution GIS map, climate raster clipping & spatial suitability modelling, CMIP6 future scenario comparisons, protected-area exposure, citizen reporting portal, early warning, and exports) — awaiting user approval.
+- **Phase 5+** (Climate Change Analysis, Current Habitat Suitability Modelling, Future CMIP6/SSP Scenarios, Newly Suitable Areas, Early Warning, Investigation Priorities, Satellite Vegetation Monitoring, Spread Pathways, Reports) — awaiting user approval.

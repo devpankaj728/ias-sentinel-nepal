@@ -3,10 +3,13 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import { MODULE_ROUTES } from './data/modules'
 import AboutProject from './pages/AboutProject'
+import CitizenReporting from './pages/CitizenReporting'
 import EnvironmentalDataExplorer from './pages/EnvironmentalDataExplorer'
+import NepalDistributionMap from './pages/NepalDistributionMap'
 import OverviewDashboard from './pages/OverviewDashboard'
 import PlannedModulePage from './pages/PlannedModulePage'
 import PlantIdentification from './pages/PlantIdentification'
+import ProtectedAreaMonitoring from './pages/ProtectedAreaMonitoring'
 import SpeciesExplorer from './pages/SpeciesExplorer'
 import {
   fetchDataSources,
@@ -20,6 +23,9 @@ const ACTIVE_SLUGS = new Set([
   'overview',
   'plant-identification',
   'species-explorer',
+  'distribution-map',
+  'protected-areas',
+  'citizen-reporting',
   'environmental-data',
   'about',
 ])
@@ -92,6 +98,23 @@ export default function App() {
               <SpeciesExplorer
                 speciesData={speciesData}
                 onRefresh={loadAll}
+              />
+            }
+          />
+          <Route
+            path="/distribution-map"
+            element={<NepalDistributionMap speciesData={speciesData} />}
+          />
+          <Route
+            path="/protected-areas"
+            element={<ProtectedAreaMonitoring />}
+          />
+          <Route
+            path="/citizen-reporting"
+            element={
+              <CitizenReporting
+                speciesData={speciesData}
+                onReportUpdated={loadAll}
               />
             }
           />

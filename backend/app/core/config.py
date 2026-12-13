@@ -24,8 +24,9 @@ class Settings(BaseSettings):
         "http://localhost:4173",
         "http://127.0.0.1:4173",
     ]
-    current_phase: int = 3
+    current_phase: int = 4
     environment: str = "development"
+    expert_review_token: str = "IAS-EXPERT-REVIEW-2026"
 
     model_config = SettingsConfigDict(
         env_file=".env",

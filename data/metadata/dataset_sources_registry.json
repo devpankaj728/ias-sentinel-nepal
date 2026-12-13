@@ -1,0 +1,145 @@
+{
+  "registry_version": "1.0.0",
+  "project": "IAS Sentinel Nepal",
+  "target_species": [
+    {
+      "slug": "ageratina-adenophora",
+      "common_name": "Banmara (Crofton weed)",
+      "scientific_name": "Ageratina adenophora",
+      "family": "Asteraceae",
+      "gbif_taxon_key": 5400613,
+      "inat_taxon_id": 64114
+    },
+    {
+      "slug": "mikania-micrantha",
+      "common_name": "Mikania (Mile-a-minute weed)",
+      "scientific_name": "Mikania micrantha",
+      "family": "Asteraceae",
+      "gbif_taxon_key": 5398421,
+      "inat_taxon_id": 165389
+    },
+    {
+      "slug": "lantana-camara",
+      "common_name": "Lantana (Common lantana)",
+      "scientific_name": "Lantana camara",
+      "family": "Verbenaceae",
+      "gbif_taxon_key": 2925303,
+      "inat_taxon_id": 50333
+    }
+  ],
+  "dataset_sources": [
+    {
+      "code": "gbif",
+      "name": "GBIF (Global Biodiversity Information Facility)",
+      "domain": "Plant Observations & Media",
+      "portal_url": "https://www.gbif.org/",
+      "api_endpoint": "https://api.gbif.org/v1/occurrence/search",
+      "docs_url": "https://techdocs.gbif.org/en/openapi/",
+      "license": "Record-level CC0 / CC-BY / CC-BY-NC (per-dataset attribution required)",
+      "future_use": "Continuous Nepal occurrence updates, historical bias analysis, and image media links"
+    },
+    {
+      "code": "inaturalist",
+      "name": "iNaturalist Open Data & API",
+      "domain": "Plant Observations & Citizen Science",
+      "portal_url": "https://www.inaturalist.org/",
+      "api_endpoint": "https://api.inaturalist.org/v1/observations",
+      "docs_url": "https://www.inaturalist.org/api",
+      "license": "Observer-selected CC0 / CC-BY / CC-BY-NC / All rights reserved",
+      "future_use": "Research-Grade vs Needs-ID occurrence updates and CC-licensed botanical training photos"
+    },
+    {
+      "code": "plantnet_300k_v2",
+      "name": "Pl@ntNet-300K-v2 (Zenodo 10419064)",
+      "domain": "Plant Image Datasets",
+      "portal_url": "https://zenodo.org/records/10419064",
+      "api_endpoint": "https://zenodo.org/api/records/10419064",
+      "docs_url": "https://github.com/plantnet/PlantNet-300K",
+      "license": "Zenodo metadata CC-BY-4.0; individual images CC-BY-SA / CC-BY-NC / CC-BY-NC-SA",
+      "future_use": "Benchmark multi-species plant dataset (note: 0/3 target Nepal IAS covered in 1,000 classes)"
+    },
+    {
+      "code": "plantnet_plantclef2024_hf",
+      "name": "PlantNet MobileNetV4-Hybrid-M (PlantCLEF2024)",
+      "domain": "Pretrained Botanical Models",
+      "portal_url": "https://huggingface.co/PlantNet/mobilenetv4-hybrid-m-plantclef2024",
+      "api_endpoint": "hf-hub:PlantNet/mobilenetv4-hybrid-m-plantclef2024",
+      "license": "Apache-2.0",
+      "future_use": "7,806-species SW European botanical backbone and embedding extractor for transfer learning"
+    },
+    {
+      "code": "nasa_power",
+      "name": "NASA POWER (Prediction of Worldwide Energy Resources)",
+      "domain": "Historical Climate",
+      "portal_url": "https://power.larc.nasa.gov/",
+      "api_endpoint": "https://power.larc.nasa.gov/api/temporal/climatology/point",
+      "license": "US Federal Public Domain (17 U.S.C. § 105)",
+      "future_use": "Historical temperature & precipitation time series and trend analysis across Nepal"
+    },
+    {
+      "code": "worldclim_v21_cmip6",
+      "name": "WorldClim v2.1 & CMIP6 Downscaled Futures",
+      "domain": "Bioclimatic & Future Climate Scenarios",
+      "portal_url": "https://www.worldclim.org/",
+      "api_endpoint": "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_10m_bio.zip",
+      "cmip6_ssp245_sample_url": "https://geodata.ucdavis.edu/cmip6/10m/MIROC6/ssp245/wc2.1_10m_bioc_MIROC6_ssp245_2041-2060.tif",
+      "cmip6_ssp585_sample_url": "https://geodata.ucdavis.edu/cmip6/10m/MIROC6/ssp585/wc2.1_10m_bioc_MIROC6_ssp585_2041-2060.tif",
+      "license": "Free for academic and non-commercial research (commercial redistribution restricted)",
+      "future_use": "Current & CMIP6 SSP bioclimatic predictors (BIO1-BIO19) clipped to Nepal for SDM"
+    },
+    {
+      "code": "chelsa_v21",
+      "name": "CHELSA v2.1 High-Resolution Climatologies",
+      "domain": "Mountain-Corrected Climate",
+      "portal_url": "https://chelsa-climate.org/",
+      "api_endpoint": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio1_1981-2010_V.2.1.tif",
+      "license": "CC BY 4.0",
+      "future_use": "1 km orographic-precipitation-corrected climate rasters for Himalayan suitability modeling"
+    },
+    {
+      "code": "usgs_earthexplorer",
+      "name": "USGS EarthExplorer (SRTM DEM / Landsat)",
+      "domain": "Elevation & Satellite Remote Sensing",
+      "portal_url": "https://earthexplorer.usgs.gov/",
+      "api_endpoint": "https://m2m.cr.usgs.gov/",
+      "license": "USGS Public Domain / Open Data (free registration required for bulk M2M downloads)",
+      "future_use": "30m SRTM elevation tiles and Landsat surface reflectance for NDVI/EVI monitoring"
+    },
+    {
+      "code": "open_meteo_elevation",
+      "name": "Open-Meteo Elevation API (Copernicus/SRTM DEM)",
+      "domain": "Elevation",
+      "portal_url": "https://open-meteo.com/en/docs/elevation-api",
+      "api_endpoint": "https://api.open-meteo.com/v1/elevation",
+      "license": "CC BY 4.0",
+      "future_use": "Point-level DEM elevation extraction for field observations and weather stations"
+    },
+    {
+      "code": "esa_worldcover",
+      "name": "ESA WorldCover 10m v200 (2021)",
+      "domain": "Land Cover",
+      "portal_url": "https://esa-worldcover.org/",
+      "api_endpoint": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27E084_Map.tif",
+      "license": "CC BY 4.0",
+      "future_use": "10m Nepal land-cover classes (forest, shrubland, cropland, built-up) for suitability & corridors"
+    },
+    {
+      "code": "geoboundaries_nepal",
+      "name": "geoBoundaries Nepal Administrative Boundaries (ADM0, ADM1, ADM2)",
+      "domain": "Administrative GIS Boundaries",
+      "portal_url": "https://www.geoboundaries.org/",
+      "api_endpoint": "https://www.geoboundaries.org/api/current/gbOpen/NPL/",
+      "license": "CC BY 4.0",
+      "future_use": "Official Nepal national, 7-province, and 77-district GeoJSON boundaries for spatial aggregation"
+    },
+    {
+      "code": "openstreetmap_overpass",
+      "name": "OpenStreetMap Overpass API (Protected Areas, Roads, Rivers)",
+      "domain": "Geospatial & Protected Areas",
+      "portal_url": "https://www.openstreetmap.org/",
+      "api_endpoint": "https://overpass-api.de/api/interpreter",
+      "license": "Open Database License (ODbL)",
+      "future_use": "Nepal protected area boundaries, road corridors, and river dispersal pathway networks"
+    }
+  ]
+}

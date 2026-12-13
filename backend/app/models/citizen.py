@@ -14,9 +14,11 @@ class CitizenReport(Base):
     __tablename__ = "citizen_reports"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    report_ref: Mapped[str | None] = mapped_column(String(64), unique=True, nullable=True, index=True)
     reported_species_id: Mapped[int | None] = mapped_column(
         ForeignKey("species.id"), nullable=True, index=True
     )
+    reported_species_name: Mapped[str | None] = mapped_column(String(200), nullable=True)
     uploaded_image_id: Mapped[int | None] = mapped_column(
         ForeignKey("uploaded_images.id"), nullable=True, index=True
     )
@@ -28,6 +30,11 @@ class CitizenReport(Base):
     longitude: Mapped[float] = mapped_column(Float, nullable=False)
     location_description: Mapped[str | None] = mapped_column(String(240), nullable=True)
     province_or_district: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    province_name: Mapped[str | None] = mapped_column(String(100), nullable=True, index=True)
+    district_name: Mapped[str | None] = mapped_column(String(100), nullable=True, index=True)
+    photo_path: Mapped[str | None] = mapped_column(String(400), nullable=True)
+    photo_sha256: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    allow_photo_public: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     observed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     field_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     verification_status: Mapped[str] = mapped_column(
@@ -52,6 +59,9 @@ class VerificationRecord(Base):
     )
     observation_id: Mapped[int | None] = mapped_column(
         ForeignKey("observations.id"), nullable=True, index=True
+    )
+    corrected_species_id: Mapped[int | None] = mapped_column(
+        ForeignKey("species.id"), nullable=True, index=True
     )
     reviewer_name: Mapped[str] = mapped_column(String(160), nullable=False)
     reviewer_role: Mapped[str | None] = mapped_column(String(120), nullable=True)

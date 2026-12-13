@@ -433,3 +433,147 @@ def test_phase3_identification_duplicate_check_and_human_verification(monkeypatc
     mods_resp = asyncio.run(_request("GET", "/api/models"))
     assert mods_resp.status_code == 200
 
+
+def test_phase4_map_boundaries_protected_areas_and_citizen_workflow():
+    from PIL import Image
+    from app.core.config import settings
+
+    # 1. Boundaries & Protected areas GeoJSON endpoints
+    adm1 = asyncio.run(_request("GET", "/api/map/boundaries?level=adm1"))
+    assert adm1.status_code == 200
+    assert len(adm1.json()["features"]) == 7
+
+    adm2 = asyncio.run(_request("GET", "/api/map/boundaries?level=adm2"))
+    assert adm2.status_code == 200
+    assert len(adm2.json()["features"]) == 75
+
+    pa_geo = asyncio.run(_request("GET", "/api/map/protected-areas"))
+    assert pa_geo.status_code == 200
+    assert len(pa_geo.json()["features"]) >= 10
+
+    # 2. Seed a verified Nepal observation near Chitwan National Park & an unverified report
+    sp_res = asyncio.run(_request("GET", "/api/species"))
+    banmara_id = sp_res.json()["items"][0]["id"]
+    mikania_id = sp_res.json()["items"][1]["id"]
+
+    # Verified external observation inside/near Chitwan
+    obs_v = asyncio.run(
+        _request(
+            "POST",
+            "/api/observations",
+            json={
+                "species_id": banmara_id,
+                "source_type": "inat_research_grade",
+                "latitude": 27.55,
+                "longitude": 84.42,
+                "province_or_district": "Chitwan",
+                "notes": "Verified sample",
+            },
+        )
+    )
+    assert obs_v.status_code == 201
+
+    # 3. Citizen report submission with valid photo upload & privacy masking
+    img_buf = io.BytesIO()
+    Image.new("RGB", (80, 80), color=(40, 140, 60)).save(img_buf, format="JPEG")
+    img_bytes = img_buf.getvalue()
+
+    rep_res = asyncio.run(
+        _request(
+            "POST",
+            "/api/reports",
+            files={"photo": ("field_sighting.jpg", img_bytes, "image/jpeg")},
+            data={
+                "latitude": "27.7172",
+                "longitude": "85.3240",
+                "reported_species_name": "Unknown",
+                "observed_at": "2026-08-15",
+                "notes": "Roadside patch near Kathmandu",
+                "reporter_label": "sanjay@example.org",
+                "allow_photo_public": "true",
+            },
+        )
+    )
+    assert rep_res.status_code == 201
+    rep = rep_res.json()
+    assert rep["report_ref"].startswith("IAS-NP-")
+    assert rep["is_unverified"] is True
+    assert rep["verification_status"] == "unverified_citizen_report"
+    assert "@" not in rep["reporter_display"]  # Email masked for privacy
+    assert rep["district"] in {"Kathmandu", "Lalitpur", "Bhaktapur"}
+
+    # Duplicate photo submission blocked
+    dup_res = asyncio.run(
+        _request(
+            "POST",
+            "/api/reports",
+            files={"photo": ("dup.jpg", img_bytes, "image/jpeg")},
+            data={"latitude": "27.72", "longitude": "85.33"},
+        )
+    )
+    assert dup_res.status_code == 400
+
+    # Photo serving endpoint works
+    photo_res = asyncio.run(_request("GET", f"/api/reports/{rep['id']}/photo"))
+    assert photo_res.status_code == 200
+
+    # 4. Review authorization enforced
+    unauth = asyncio.run(
+        _request(
+            "PUT",
+            f"/api/reports/{rep['id']}/review",
+            json={
+                "decision": "approve",
+                "reviewer_name": "Unauthorized User",
+                "corrected_species_id": mikania_id,
+            },
+        )
+    )
+    assert unauth.status_code == 403
+
+    # Authorized expert review corrects identification & approves
+    auth_rev = asyncio.run(
+        _request(
+            "PUT",
+            f"/api/reports/{rep['id']}/review",
+            headers={"X-Reviewer-Token": settings.expert_review_token},
+            json={
+                "decision": "correct_identification",
+                "reviewer_name": "Dr. Expert Botanist",
+                "reviewer_role": "Senior Taxonomist",
+                "corrected_species_id": mikania_id,
+                "expert_notes": "Confirmed Mikania micrantha from leaf venation",
+            },
+        )
+    )
+    assert auth_rev.status_code == 200
+    rev_json = auth_rev.json()
+    assert rev_json["verification_status"] == "approved"
+    assert rev_json["is_unverified"] is False
+    assert rev_json["reported_species_name"] == "Mikania micrantha"
+    assert len(rev_json["review_history"]) == 1
+
+    # 5. Map observations filters & monitoring statistics
+    map_all = asyncio.run(_request("GET", "/api/map/observations"))
+    assert map_all.status_code == 200
+    assert map_all.json()["counts"]["verified"] == 2  # obs_v + promoted citizen report
+
+    map_filtered = asyncio.run(
+        _request("GET", f"/api/map/observations?species_id={mikania_id}&verification_category=verified")
+    )
+    assert map_filtered.status_code == 200
+    assert map_filtered.json()["counts"]["verified"] == 1
+
+    stats_res = asyncio.run(_request("GET", "/api/map/statistics"))
+    assert stats_res.status_code == 200
+    assert stats_res.json()["district_summary"]["total_districts"] == 73
+
+    dist_res = asyncio.run(_request("GET", "/api/map/districts"))
+    assert dist_res.status_code == 200
+    assert "do NOT necessarily mean" in dist_res.json()["survey_gap_disclaimer"]
+
+    pa_mon = asyncio.run(_request("GET", "/api/protected-areas/monitoring"))
+    assert pa_mon.status_code == 200
+    assert pa_mon.json()["total_protected_areas"] >= 10
+    assert "do NOT prove ecological damage" in pa_mon.json()["scientific_disclaimer"]
+

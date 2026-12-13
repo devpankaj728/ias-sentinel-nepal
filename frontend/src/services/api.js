@@ -128,4 +128,55 @@ export async function fetchModelsEvaluation() {
   return data
 }
 
+export async function fetchMapObservations(params = {}) {
+  const { data } = await apiClient.get('/map/observations', { params })
+  return data
+}
+
+export async function fetchMapBoundaries(level = 'adm1') {
+  const { data } = await apiClient.get('/map/boundaries', { params: { level } })
+  return data
+}
+
+export async function fetchMapProtectedAreas() {
+  const { data } = await apiClient.get('/map/protected-areas')
+  return data
+}
+
+export async function fetchMapStatistics() {
+  const { data } = await apiClient.get('/map/statistics')
+  return data
+}
+
+export async function fetchMapDistricts() {
+  const { data } = await apiClient.get('/map/districts')
+  return data
+}
+
+export async function fetchProtectedAreasMonitoring() {
+  const { data } = await apiClient.get('/protected-areas/monitoring')
+  return data
+}
+
+export async function fetchCitizenReports(statusFilter = null) {
+  const { data } = await apiClient.get('/reports', {
+    params: statusFilter ? { status: statusFilter } : {},
+  })
+  return data
+}
+
+export async function submitCitizenReport(formData) {
+  const { data } = await apiClient.post('/reports', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  })
+  return data
+}
+
+export async function reviewCitizenReport(reportId, payload, reviewerToken) {
+  const { data } = await apiClient.put(`/reports/${reportId}/review`, payload, {
+    headers: { 'X-Reviewer-Token': reviewerToken },
+  })
+  return data
+}
+
 export default apiClient
