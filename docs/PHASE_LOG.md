@@ -2,14 +2,14 @@
 
 ## Phase 1 — Foundation, Database Schema, API & Scientific Shell
 
-**Status:** Completed (awaiting user verification & approval to start Phase 2)
+**Status:** Completed & Verified (waiting for user approval before Phase 2)
 
 ### Implemented
 - Unified repository layout (`backend/`, `frontend/`, `data/`, `ml/`, `docs/`).
-- FastAPI + SQLAlchemy + SQLite backend with extensible `species`, `observations`, and `data_sources` tables.
-- Factual seeding of the 3 initial target invasive species (*Ageratina adenophora*, *Mikania micrantha*, *Lantana camara*) with verified GBIF `taxonKey` and iNaturalist `taxon_id` references, plus 8 external data sources.
-- Dynamic `POST /api/v1/species` endpoint enabling new species registration without schema changes.
-- React + Vite + Tailwind CSS v4 frontend featuring a deep forest green / charcoal environmental theme, responsive navigation across all 19 modules, live `Overview Dashboard`, live `Invasive Species Explorer`, live `Environmental Data Explorer`, `About the Project`, and integrity-compliant views for Phases 2–7 modules.
+- FastAPI + SQLAlchemy + SQLite backend with all 11 relational tables: `species`, `observations`, `data_sources`, `uploaded_images`, `identification_results`, `environmental_records`, `climate_datasets`, `climate_scenarios`, `citizen_reports`, `verification_records`, and `model_versions`.
+- Factual seeding of the 3 initial target invasive species (*Ageratina adenophora*, *Mikania micrantha*, *Lantana camara*) plus 8 external data sources.
+- Endpoints mounted at `/api` (with `/api/v1` alias): `GET /api/health`, `GET /api/overview`, `GET /api/species`, `GET /api/species/{id}`, `POST /api/species`, `GET /api/observations`, `POST /api/observations`, and `GET /api/data-sources`.
+- React + Vite + Tailwind CSS v4 frontend with deep forest green / charcoal theme, responsive navigation across all 19 modules (covering all 15 Phase 1 navigation targets plus 4 master modules), factual Recharts charts, live `Overview Dashboard`, live `Invasive Species Explorer`, live `Environmental Data Explorer`, `About the Project`, and integrity-compliant views for upcoming phases.
 
 ### Remaining / Pending Subsequent Phases
 - **Phase 2:** Two-level AI plant identification & target invasive screening service.

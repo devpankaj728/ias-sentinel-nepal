@@ -7,9 +7,25 @@ import {
   ShieldCheck,
   Sprout,
 } from 'lucide-react'
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts'
 import IntegrityBanner from '../components/IntegrityBanner'
 
-export default function OverviewDashboard({ overview, speciesData, loading, error }) {
+export default function OverviewDashboard({
+  overview,
+  speciesData,
+  dataSources,
+  observationsData,
+  loading,
+  error,
+}) {
   if (loading) {
     return (
       <div className="rounded-lg border border-[#24322a] bg-[#161e1a] p-6 text-sm text-[#9da89f]">
@@ -22,13 +38,30 @@ export default function OverviewDashboard({ overview, speciesData, loading, erro
     return (
       <IntegrityBanner
         title="Backend connection unavailable"
-        message={`Unable to load /api/v1/overview (${error}). Start the FastAPI server on port 8000 and refresh.`}
+        message={`Unable to load /api/overview (${error}). Start the FastAPI server on port 8000 and refresh.`}
       />
     )
   }
 
   const modules = overview?.modules || []
   const activeCount = modules.filter((m) => m.status === 'active').length
+
+  // Build factual Recharts dataset strictly from live SQLite records (no synthetic values)
+  const categoryMap = {}
+  for (const src of dataSources?.items || []) {
+    categoryMap[src.category] = (categoryMap[src.category] || 0) + 1
+  }
+  const sourceChartData = Object.entries(categoryMap).map(([category, count]) => ({
+    category,
+    count,
+  }))
+
+  const speciesChartData = (speciesData?.items || []).map((sp) => ({
+    name: sp.scientific_name.split(' ').slice(0, 2).join(' '),
+    observations: sp.observation_count || 0,
+  }))
+
+  const totalObservations = observationsData?.total ?? 0
 
   return (
     <div className="space-y-6">
@@ -75,7 +108,7 @@ export default function OverviewDashboard({ overview, speciesData, loading, erro
             <FileWarning className="h-4 w-4 text-[#d98a2b]" />
           </div>
           <p className="mt-2 text-lg font-semibold text-[#e6c38d]">
-            {overview?.verified_observations_count ?? 'Data unavailable'}
+            {totalObservations > 0 ? totalObservations : 'Data unavailable'}
           </p>
           <p className="mt-1 text-xs text-[#89968c]">
             {overview?.observation_status_label}
@@ -109,8 +142,70 @@ export default function OverviewDashboard({ overview, speciesData, loading, erro
 
       <IntegrityBanner
         title="Scientific Integrity & Phase 1 Scope Notice"
-        message="This Phase 1 build establishes the live FastAPI + SQLite architecture, taxonomic species registry, and dataset audit. No plant observations, climate values, or model accuracies are simulated or fabricated; unpopulated indicators explicitly show 'Data unavailable'."
+        message="This Phase 1 build establishes the live FastAPI + SQLite architecture (11 relational tables), taxonomic species registry, observation persistence API, and dataset audit. No plant observations, climate predictions, or model accuracies are fabricated."
       />
+
+      {/* Factual Recharts Telemetry */}
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="rounded-lg border border-[#26332c] bg-[#161e1a] p-5">
+          <h2 className="text-sm font-semibold text-[#ece9e1]">
+            Catalogued External Data Sources by Domain
+          </h2>
+          <p className="text-xs text-[#8fa195] mt-0.5 mb-4">
+            Counts reflect verified entries in the SQLite <code className="text-[#9be7b9]">data_sources</code> table.
+          </p>
+          <div className="h-56 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={sourceChartData} margin={{ top: 8, right: 12, left: -16, bottom: 8 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#243029" />
+                <XAxis dataKey="category" tick={{ fill: '#9da89f', fontSize: 11 }} />
+                <YAxis allowDecimals={false} tick={{ fill: '#9da89f', fontSize: 11 }} />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: '#111614',
+                    borderColor: '#2c3831',
+                    color: '#ece9e1',
+                    fontSize: '12px',
+                  }}
+                />
+                <Bar dataKey="count" name="Datasets" fill="#4c9a68" radius={[4, 4, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-[#26332c] bg-[#161e1a] p-5">
+          <h2 className="text-sm font-semibold text-[#ece9e1]">
+            Stored Observation Records per Registered Species
+          </h2>
+          <p className="text-xs text-[#8fa195] mt-0.5 mb-4">
+            Live SQLite record counts (0 indicates no records ingested/submitted yet — never padded).
+          </p>
+          <div className="h-56 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={speciesChartData} margin={{ top: 8, right: 12, left: -16, bottom: 8 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#243029" />
+                <XAxis dataKey="name" tick={{ fill: '#9da89f', fontSize: 11 }} />
+                <YAxis allowDecimals={false} tick={{ fill: '#9da89f', fontSize: 11 }} />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: '#111614',
+                    borderColor: '#2c3831',
+                    color: '#ece9e1',
+                    fontSize: '12px',
+                  }}
+                />
+                <Bar
+                  dataKey="observations"
+                  name="Observations"
+                  fill="#b8a88a"
+                  radius={[4, 4, 0, 0]}
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      </section>
 
       {/* Initial Target Species Preview */}
       <section className="rounded-lg border border-[#26332c] bg-[#161e1a] p-5">

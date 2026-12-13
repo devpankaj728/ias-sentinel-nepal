@@ -1,10 +1,10 @@
-"""API v1 router for IAS Sentinel Nepal."""
+"""API router for IAS Sentinel Nepal (mounted at /api and /api/v1)."""
 
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import func, text
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 
 from app.core.config import settings
 from app.core.registry import INTEGRITY_PRINCIPLES, MODULES_REGISTRY
@@ -13,6 +13,11 @@ from app.models.data_source import DataSource
 from app.models.observation import Observation
 from app.models.species import Species
 from app.schemas.data_source import DataSourceListResponse, DataSourceRead
+from app.schemas.observation import (
+    ObservationCreate,
+    ObservationListResponse,
+    ObservationRead,
+)
 from app.schemas.species import SpeciesCreate, SpeciesListResponse, SpeciesRead
 from app.schemas.system import HealthResponse, OverviewResponse
 
@@ -45,6 +50,27 @@ def _serialize_species(sp: Species, obs_count: int) -> SpeciesRead:
         observation_count=obs_count,
         observation_data_status=obs_status,
         created_at=sp.created_at,
+    )
+
+
+def _serialize_observation(obs: Observation) -> ObservationRead:
+    return ObservationRead(
+        id=obs.id,
+        species_id=obs.species_id,
+        species_scientific_name=obs.species.scientific_name,
+        species_common_name=obs.species.common_name,
+        source_type=obs.source_type,
+        external_record_id=obs.external_record_id,
+        latitude=obs.latitude,
+        longitude=obs.longitude,
+        coordinate_uncertainty_m=obs.coordinate_uncertainty_m,
+        elevation_m=obs.elevation_m,
+        province_or_district=obs.province_or_district,
+        observed_at=obs.observed_at,
+        verification_status=obs.verification_status,
+        is_unverified_citizen=obs.is_unverified_citizen,
+        notes=obs.notes,
+        created_at=obs.created_at,
     )
 
 
@@ -101,7 +127,7 @@ def get_overview(db: Session = Depends(get_db)) -> OverviewResponse:
     obs_label = (
         f"{verified_obs} verified / {unverified_obs} unverified citizen"
         if total_obs > 0
-        else "Data unavailable — awaiting Phase 3 GBIF/iNaturalist & citizen ingestion"
+        else "Data unavailable — awaiting GBIF/iNaturalist & citizen records"
     )
 
     return OverviewResponse(
@@ -155,19 +181,23 @@ def list_species(
         target_invasive_count=target_count,
         data_note=(
             "Taxonomic metadata is seeded from GBIF Backbone & iNaturalist references. "
-            "Occurrence records will populate in Phase 3 without synthetic placeholders."
+            "Observations reflect only real records stored in SQLite."
         ),
     )
 
 
-@router.get("/species/{slug}", response_model=SpeciesRead, tags=["Species"])
-def get_species_by_slug(slug: str, db: Session = Depends(get_db)) -> SpeciesRead:
-    """Fetch detailed species profile by URL slug."""
-    sp = db.query(Species).filter(Species.slug == slug).first()
+@router.get("/species/{identifier}", response_model=SpeciesRead, tags=["Species"])
+def get_species_by_id_or_slug(identifier: str, db: Session = Depends(get_db)) -> SpeciesRead:
+    """Fetch detailed species profile by numeric ID or URL slug."""
+    if identifier.isdigit():
+        sp = db.query(Species).filter(Species.id == int(identifier)).first()
+    else:
+        sp = db.query(Species).filter(Species.slug == identifier).first()
+
     if not sp:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"Species with slug '{slug}' was not found.",
+            detail=f"Species '{identifier}' was not found.",
         )
     obs_count = (
         db.query(func.count(Observation.id))
@@ -205,6 +235,92 @@ def create_species(payload: SpeciesCreate, db: Session = Depends(get_db)) -> Spe
     db.commit()
     db.refresh(sp)
     return _serialize_species(sp, 0)
+
+
+@router.get("/observations", response_model=ObservationListResponse, tags=["Observations"])
+def list_observations(
+    species_id: int | None = Query(default=None, gt=0),
+    source_type: str | None = Query(default=None),
+    unverified_only: bool = Query(default=False),
+    db: Session = Depends(get_db),
+) -> ObservationListResponse:
+    """List georeferenced plant observations stored in SQLite."""
+    query = db.query(Observation).options(joinedload(Observation.species))
+    if species_id is not None:
+        query = query.filter(Observation.species_id == species_id)
+    if source_type is not None:
+        query = query.filter(Observation.source_type == source_type)
+    if unverified_only:
+        query = query.filter(Observation.is_unverified_citizen.is_(True))
+
+    rows = query.order_by(Observation.created_at.desc(), Observation.id.desc()).all()
+    items = [_serialize_observation(row) for row in rows]
+    verified_count = sum(1 for item in items if not item.is_unverified_citizen)
+    unverified_count = sum(1 for item in items if item.is_unverified_citizen)
+
+    note = (
+        f"{len(items)} record(s) persisted in SQLite ({verified_count} verified, "
+        f"{unverified_count} unverified citizen)."
+        if items
+        else "Data unavailable — no plant observations have been recorded or ingested yet."
+    )
+    return ObservationListResponse(
+        items=items,
+        total=len(items),
+        verified_count=verified_count,
+        unverified_citizen_count=unverified_count,
+        data_note=note,
+    )
+
+
+@router.post(
+    "/observations",
+    response_model=ObservationRead,
+    status_code=status.HTTP_201_CREATED,
+    tags=["Observations"],
+)
+def create_observation(
+    payload: ObservationCreate, db: Session = Depends(get_db)
+) -> ObservationRead:
+    """Store a georeferenced observation record without fabricating expert verification."""
+    sp = db.query(Species).filter(Species.id == payload.species_id).first()
+    if not sp:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Species with id={payload.species_id} was not found.",
+        )
+
+    is_external_verified = payload.source_type in {"gbif_research_grade", "inat_research_grade", "herbarium_verified"}
+    verification_status = (
+        "verified_external_record"
+        if is_external_verified
+        else "unverified_citizen_report"
+    )
+
+    obs = Observation(
+        species_id=payload.species_id,
+        source_type=payload.source_type,
+        external_record_id=payload.external_record_id,
+        latitude=payload.latitude,
+        longitude=payload.longitude,
+        coordinate_uncertainty_m=payload.coordinate_uncertainty_m,
+        elevation_m=payload.elevation_m,
+        province_or_district=payload.province_or_district,
+        observed_at=payload.observed_at,
+        verification_status=verification_status,
+        is_unverified_citizen=not is_external_verified,
+        notes=payload.notes,
+    )
+    db.add(obs)
+    db.commit()
+    db.refresh(obs)
+    obs_with_species = (
+        db.query(Observation)
+        .options(joinedload(Observation.species))
+        .filter(Observation.id == obs.id)
+        .first()
+    )
+    return _serialize_observation(obs_with_species)
 
 
 @router.get("/data-sources", response_model=DataSourceListResponse, tags=["Data Sources"])

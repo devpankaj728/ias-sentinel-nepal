@@ -10,6 +10,7 @@ import SpeciesExplorer from './pages/SpeciesExplorer'
 import {
   fetchDataSources,
   fetchHealth,
+  fetchObservations,
   fetchOverview,
   fetchSpecies,
 } from './services/api'
@@ -26,6 +27,7 @@ export default function App() {
   const [overview, setOverview] = useState(null)
   const [speciesData, setSpeciesData] = useState(null)
   const [dataSources, setDataSources] = useState(null)
+  const [observationsData, setObservationsData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
@@ -33,16 +35,18 @@ export default function App() {
     setLoading(true)
     setError(null)
     try {
-      const [h, ov, sp, ds] = await Promise.all([
+      const [h, ov, sp, ds, obs] = await Promise.all([
         fetchHealth(),
         fetchOverview(),
         fetchSpecies(false),
         fetchDataSources(),
+        fetchObservations(),
       ])
       setHealth(h)
       setOverview(ov)
       setSpeciesData(sp)
       setDataSources(ds)
+      setObservationsData(obs)
     } catch (err) {
       setError(err?.message || 'API request failed')
     } finally {
@@ -64,6 +68,8 @@ export default function App() {
               <OverviewDashboard
                 overview={overview}
                 speciesData={speciesData}
+                dataSources={dataSources}
+                observationsData={observationsData}
                 loading={loading}
                 error={error}
               />

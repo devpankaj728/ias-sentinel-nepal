@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1.router import router as api_v1_router
+from app.api.v1.router import router as api_router
 from app.core.config import settings
 from app.db.seed import seed_reference_data
 from app.db.session import Base, SessionLocal, engine
@@ -42,7 +42,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(api_v1_router, prefix=settings.api_v1_prefix)
+# Mount primary endpoints at /api (per Phase 1 spec) and keep /api/v1 alias
+app.include_router(api_router, prefix="/api")
+app.include_router(api_router, prefix=settings.api_v1_prefix, include_in_schema=False)
 
 
 @app.get("/", tags=["Root"])
@@ -52,5 +54,5 @@ def read_root() -> dict[str, str]:
         "service": settings.app_name,
         "version": settings.app_version,
         "docs_url": "/docs",
-        "api_prefix": settings.api_v1_prefix,
+        "api_prefix": "/api",
     }

@@ -15,10 +15,10 @@ IAS Sentinel Nepal combines AI plant identification, biodiversity observations, 
 ias-sentinel-nepal/
 ├── backend/
 │   ├── app/
-│   │   ├── api/v1/          # Versioned REST endpoints (/api/v1/...)
+│   │   ├── api/v1/          # REST endpoints mounted at /api and /api/v1
 │   │   ├── core/            # Configuration, settings, module registry, integrity charter
 │   │   ├── db/              # SQLAlchemy engine, session lifecycle, factual seed
-│   │   ├── models/          # Extensible ORM models (Species, DataSource, Observation)
+│   │   ├── models/          # 11 extensible ORM models
 │   │   ├── schemas/         # Pydantic v2 request/response contracts
 │   │   └── main.py          # FastAPI application entrypoint
 │   ├── tests/               # Pytest integration suite
@@ -44,12 +44,20 @@ ias-sentinel-nepal/
 
 ---
 
-## 3. Database Extensibility Design
+## 3. Database Schema (11 Relational Tables)
 
-The SQLite schema (managed via SQLAlchemy ORM) separates:
-- **`species`**: Stores common name, Nepali name, scientific name, family, GBIF `taxonKey`, iNaturalist `taxon_id`, target invasive flag, priority tier, and ecological notes. New invasive species can be added via `POST /api/v1/species` or data migrations without altering the schema.
-- **`observations`**: Stores georeferenced records linked to `species.id` with explicit `source_type`, `verification_status`, and `is_unverified_citizen` flags so unverified citizen submissions are never conflated with verified records.
-- **`data_sources`**: Tracks external datasets, licensing terms, geographic coverage, access methods, and current integration status.
+Managed via SQLAlchemy ORM in `backend/app/models/`:
+1. **`species`**: Target & reference plant species (extensible via `POST /api/species` without schema edits).
+2. **`observations`**: Georeferenced occurrence records with `source_type`, `verification_status`, and `is_unverified_citizen`.
+3. **`data_sources`**: External biodiversity, climate, image, and geospatial dataset catalog.
+4. **`uploaded_images`**: Metadata & hash tracking for uploaded plant images.
+5. **`identification_results`**: Two-tier general plant ID + target invasive screening outputs.
+6. **`model_versions`**: AI & SDM model registry with explicit evaluation status (never fabricated accuracy).
+7. **`climate_datasets`**: Staged/ingested climate & elevation datasets.
+8. **`climate_scenarios`**: Historical baseline & CMIP6/SSP future climate scenario definitions.
+9. **`environmental_records`**: Site-level or grid-cell climate/elevation/land-cover predictors.
+10. **`citizen_reports`**: Citizen field submissions separated from confirmed records until reviewed.
+11. **`verification_records`**: Expert/curator verification audit trail.
 
 ---
 
